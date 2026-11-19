@@ -1,6 +1,4 @@
 ---
-import HireIcon from './HireIcon.astro';
-import { waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
@@ -11,16 +9,14 @@ const { content } = Astro.props;
 
 <a
   class="h-sticky"
-  href={waLink(content, 'general')}
-  target="_blank"
-  rel="noopener noreferrer"
-  data-cta="sticky-wa"
+  href={`#${content.form.anchor}`}
+  data-form-cta
+  data-offer={content.form.defaultOffer}
+  data-cta="sticky-form"
   data-sticky
   data-visible="false"
   tabindex="-1"
   aria-hidden="true"
 >
-  <HireIcon name="whatsapp" size={20} />
-  {content.ui.stickyWhatsapp}
-  <span class="h-sr">{content.ui.newTab}</span>
+  {content.ui.stickyCta}
 </a>

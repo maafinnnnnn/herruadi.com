@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   );
 
   return rss({
-    title: 'Herru Adi — Field Notes',
+    title: 'Herru Adi · Field Notes',
     description: 'Design, business, and the conversations worth having.',
     site: context.site ?? 'https://herruadi.com',
     items: sorted.map((post) => ({

@@ -2,14 +2,13 @@
 import { Image } from 'astro:assets';
 import portrait from '../../assets/hire/herru-portrait.jpg';
 import HireIcon from './HireIcon.astro';
-import { waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
   content: HireContent;
 }
 const { content } = Astro.props;
-const { faq, ui } = content;
+const { faq } = content;
 ---
 
 <section class="h-section" aria-labelledby="hire-faq">
@@ -56,10 +55,8 @@ const { faq, ui } = content;
       />
       <h3>{faq.cardTitle}</h3>
       <p>{faq.cardBody}</p>
-      <a class="sig-link h-cta" href={waLink(content, 'general')} target="_blank" rel="noopener noreferrer" data-cta="faq-wa">
-        <HireIcon name="whatsapp" size={20} />
+      <a class="sig-link h-cta" href={`#${content.form.anchor}`} data-form-cta data-offer={content.form.defaultOffer} data-cta="faq-form">
         {faq.cardCta}
-        <span class="h-sr">{ui.newTab}</span>
       </a>
     </aside>
   </div>

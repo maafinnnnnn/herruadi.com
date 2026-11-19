@@ -1,6 +1,5 @@
 ---
 import HireIcon from './HireIcon.astro';
-import { packageWaLink, waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
@@ -31,13 +30,13 @@ const { pricing, compare, ui } = content;
         <p class="h-pkg-for">{pkg.forWhom}</p>
         <a
           class:list={['h-btn', pkg.popular ? 'h-btn--acc' : 'h-btn--ink']}
-          href={packageWaLink(content, pkg)}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`#${content.form.anchor}`}
+          data-form-cta
+          data-offer={pkg.name}
           data-cta={`pkg-${pkg.id}`}
         >
           {ui.choosePackage}
-          <span class="h-sr"> {pkg.name} {ui.newTab}</span>
+          <span class="h-sr"> {pkg.name}</span>
         </a>
         <p class="h-pkg-incl-label mono">{ui.includes}</p>
         <ul class="h-checks">
@@ -68,19 +67,17 @@ const { pricing, compare, ui } = content;
     <div class="h-banner-col">
       <h3>{pricing.freelance.title}</h3>
       <p>{pricing.freelance.body}</p>
-      <a class="h-btn h-btn--ghost" href={waLink(content, 'freelance')} target="_blank" rel="noopener noreferrer" data-cta="freelance">
+      <a class="h-btn h-btn--ghost" href={`#${content.form.anchor}`} data-form-cta data-offer={pricing.freelance.title} data-cta="freelance">
         {pricing.freelance.cta}
         <HireIcon name="arrow" size={16} />
-        <span class="h-sr">{ui.newTab}</span>
       </a>
     </div>
     <div class="h-banner-col">
       <h3>{pricing.custom.title}</h3>
       <p>{pricing.custom.body}</p>
-      <a class="h-btn h-btn--ghost" href={waLink(content, 'custom')} target="_blank" rel="noopener noreferrer" data-cta="custom">
+      <a class="h-btn h-btn--ghost" href={`#${content.form.anchor}`} data-form-cta data-offer={pricing.custom.title} data-cta="custom">
         {pricing.custom.cta}
         <HireIcon name="arrow" size={16} />
-        <span class="h-sr">{ui.newTab}</span>
       </a>
     </div>
   </div>

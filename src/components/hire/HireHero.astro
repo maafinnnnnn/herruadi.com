@@ -1,6 +1,5 @@
 ---
 import HireIcon from './HireIcon.astro';
-import { waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
@@ -25,14 +24,12 @@ const headlineParts = hero.headline.split(/(mid-level)/);
       <a
         class="sig-link h-cta"
         id="hero-cta"
-        href={waLink(content, 'general')}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cta="hero-wa"
+        href={`#${content.form.anchor}`}
+        data-form-cta
+        data-offer={content.form.defaultOffer}
+        data-cta="hero-form"
       >
-        <HireIcon name="whatsapp" size={20} />
         {hero.primaryCta}
-        <span class="h-sr">{ui.newTab}</span>
       </a>
       <a class="h-textlink" href="/work/" target="_blank" rel="noopener noreferrer" data-cta="hero-portfolio">
         {hero.secondaryCta}

@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import HireIcon from './HireIcon.astro';
-import { waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
@@ -92,10 +91,8 @@ const cards = proof.portfolio.map((item) => {
   </ul>
 
   <div class="h-after">
-    <a class="sig-link h-cta" href={waLink(content, 'general')} target="_blank" rel="noopener noreferrer" data-cta="proof-wa">
-      <HireIcon name="whatsapp" size={20} />
+    <a class="sig-link h-cta" href={`#${content.form.anchor}`} data-form-cta data-offer={content.form.defaultOffer} data-cta="proof-form">
       {proof.cta}
-      <span class="h-sr">{ui.newTab}</span>
     </a>
   </div>
 </section>

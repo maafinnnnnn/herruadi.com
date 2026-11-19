@@ -30,6 +30,11 @@
   --acc: oklch(0.7 0.19 42);
   --acc-ink: oklch(0.52 0.18 38);
 
+  /* hero type scale: shared by .verdict (homepage, /services) and .page-title */
+  --hero-size: clamp(3.4rem, 8.6vw, 7.4rem);
+  --hero-leading: 0.88;
+  --hero-tracking: -0.015em;
+
   /* type */
   --sans: 'Archivo', system-ui, sans-serif;
   --mono: 'Martian Mono', ui-monospace, monospace;
@@ -356,6 +361,65 @@ nav.tb-nav a.cta:hover {
   }
 }
 
+/* ============ HOME-STYLE HERO (homepage, /services) ============
+   .verdict is the reference hero type scale; .page-title below matches it. */
+.hero {
+  padding: 64px 0 56px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+.hero-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+.hero-grid > .hero-main {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+@media (max-width: 900px) {
+  .hero-grid {
+    flex-direction: column;
+  }
+}
+.verdict {
+  font-family: var(--sans);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: var(--hero-size);
+  line-height: var(--hero-leading);
+  letter-spacing: var(--hero-tracking);
+  text-transform: uppercase;
+  margin-top: 36px;
+  max-width: 12ch;
+}
+.hero-side {
+  flex: 0 1 260px;
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--rule-strong);
+}
+.hero-side .block {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-side .block:last-child {
+  border-bottom: none;
+}
+.hero-side .block-yrs {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.hero-side .block p:not(.tb-label) {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+.hero-side .block .tb-label {
+  margin-bottom: 6px;
+}
+
 /* ============ PAGE HERO (About / Work / Blog / Contact / Case) ============ */
 .page-hero {
   padding: 56px 0 44px;
@@ -365,9 +429,9 @@ nav.tb-nav a.cta:hover {
   font-family: var(--sans);
   font-stretch: 62%;
   font-weight: 850;
-  font-size: clamp(4.4rem, 13vw, 10.5rem);
-  line-height: 0.82;
-  letter-spacing: -0.01em;
+  font-size: var(--hero-size);
+  line-height: var(--hero-leading);
+  letter-spacing: var(--hero-tracking);
   text-transform: uppercase;
   max-width: none;
   margin-top: 14px;
@@ -978,6 +1042,26 @@ nav.tb-nav a.cta:hover {
   transform: translateY(0);
   box-shadow: 0 0 0 var(--ink);
 }
+.sig-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+/* Secondary text link next to a .sig-link (same look as .case-link). */
+.sig-textlink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+  border-bottom: 2px solid var(--acc);
+}
+.sig-textlink:hover {
+  color: var(--acc-ink);
+}
 .sig-sub {
   font-family: var(--mono);
   font-size: 10.5px;
@@ -1107,6 +1191,106 @@ button.sig-link {
   width: 1px;
   height: 1px;
   opacity: 0;
+}
+
+/* ---- inquiry form (/services, /hire): select, checkbox, states ---- */
+.select-wrap {
+  position: relative;
+}
+.select-wrap::after {
+  content: '';
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.form-field select {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--rule-strong);
+  border-radius: 0;
+  padding: 10px 28px 10px 2px;
+  font-family: var(--sans);
+  font-size: 15.5px;
+  color: var(--ink);
+  outline: none;
+  cursor: pointer;
+  transition: border-color 150ms ease;
+}
+.form-field select:focus {
+  border-color: var(--acc);
+}
+.form-field select option {
+  background: var(--bg);
+  color: var(--ink);
+}
+.form-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  cursor: pointer;
+  min-height: 44px;
+  padding-top: 4px;
+}
+.form-check input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--acc);
+  cursor: pointer;
+}
+.inquiry-form:focus {
+  outline: none;
+}
+.inquiry-success {
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--ink);
+  padding: 22px 0 22px 18px;
+  border-left: 3px solid var(--acc);
+}
+.inquiry-success:focus {
+  outline: none;
+}
+.inquiry-alt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink3);
+}
+.inquiry-alt a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--acc);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.inquiry-alt a:hover {
+  color: var(--acc-ink);
+}
+.inquiry-alt .sep {
+  opacity: 0.5;
 }
 button.sig-link:disabled {
   opacity: 0.6;
@@ -1417,5 +1601,100 @@ footer.page-foot {
     flex-direction: column;
     align-items: flex-start;
     gap: 14px;
+  }
+}
+
+/* ---- inquiry modal (native <dialog>) ---- */
+html.inq-lock {
+  overflow: hidden;
+}
+.inq-modal {
+  width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 48px);
+  /* Tailwind's preflight zeroes margins; dialogs need auto to centre. */
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 10px 0 var(--ink);
+}
+.inq-modal::backdrop {
+  background: rgba(15, 18, 17, 0.55);
+}
+.inq-modal-box {
+  padding: 0 28px 28px;
+}
+.inq-modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px 0 18px;
+  margin-bottom: 22px;
+  background: var(--bg);
+  border-bottom: 2px solid var(--rule-strong);
+}
+.inq-modal-title {
+  font-family: var(--sans);
+  font-stretch: 66%;
+  font-weight: 850;
+  font-size: clamp(1.7rem, 4vw, 2.2rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+.inq-modal-title:focus {
+  outline: none;
+}
+.inq-modal-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -6px -8px 0 0;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.inq-modal-close:hover {
+  background: var(--chrome-hover);
+}
+.inq-modal .submit-row {
+  margin-top: 24px;
+}
+@media (max-width: 640px) {
+  .inq-modal {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .inq-modal-box {
+    padding: 0 20px calc(28px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (min-width: 641px) and (prefers-reduced-motion: no-preference) {
+  .inq-modal[open] {
+    animation: inq-pop 180ms ease-out;
+  }
+}
+@keyframes inq-pop {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }

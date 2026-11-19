@@ -1,0 +1,244 @@
+---
+// Inquiry form used on /services (English) and /hire (Indonesian), rendered
+// twice per page: inline at the bottom and inside InquiryModal's <dialog>.
+// Same fields, styling and Web3Forms wiring as /contact; copy comes in as props.
+//
+// Any link with `data-form-cta` opens the modal (or, if a page has no modal,
+// scrolls to its `href="#<section id>"`) and preselects `data-offer`, plus the
+// Indonesia checkbox when `data-indonesia` is set.
+// Tracking: cta_click (on open), generate_lead (either form), whatsapp_click.
+import { CONTACT_EMAIL, WEB3FORMS_KEY, waUrl, type InquiryFormCopy } from '../config/site';
+
+interface Props {
+  page: 'services' | 'hire';
+  offers: string[];
+  defaultOffer: string;
+  copy: InquiryFormCopy;
+  variant?: 'inline' | 'modal';
+}
+
+const { page, offers, defaultOffer, copy, variant = 'inline' } = Astro.props;
+const uid = `inq-${page}-${variant}`;
+---
+
+<div class="inquiry" data-inquiry={variant} data-page={page} data-subject-prefix={copy.subjectPrefix}>
+  <form
+    class="inquiry-form"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    tabindex="-1"
+    data-sending={copy.sending}
+  >
+    <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
+    <input type="hidden" name="subject" value={`${copy.subjectPrefix}${defaultOffer}`} />
+    <input type="hidden" name="from_name" value={copy.fromName} />
+    <input type="hidden" name="page" value={page} />
+    <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+    <div class="form-field">
+      <label for={`${uid}-name`}>{copy.labels.name} <span class="required" aria-hidden="true">*</span></label>
+      <input id={`${uid}-name`} name="name" type="text" required autocomplete="name" />
+    </div>
+
+    <div class="form-field">
+      <label for={`${uid}-contact`}>{copy.labels.contact} <span class="required" aria-hidden="true">*</span></label>
+      <input
+        id={`${uid}-contact`}
+        name="contact"
+        type="text"
+        required
+        autocomplete="email"
+        placeholder={copy.contactPlaceholder}
+      />
+    </div>
+
+    <div class="form-field">
+      <label for={`${uid}-offer`}>{copy.labels.offer}</label>
+      <div class="select-wrap">
+        <select id={`${uid}-offer`} name="offer" data-offer-select>
+          {offers.map((offer) => (
+            <option value={offer} selected={offer === defaultOffer}>{offer}</option>
+          ))}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for={`${uid}-message`}>{copy.labels.message} <span class="required" aria-hidden="true">*</span></label>
+      <textarea id={`${uid}-message`} name="message" required rows="4" placeholder={copy.messagePlaceholder}></textarea>
+    </div>
+
+    {copy.labels.indonesia && (
+      <label class="form-check">
+        <input type="checkbox" name="indonesia" value="Yes" data-indonesia-check />
+        <span>{copy.labels.indonesia}</span>
+      </label>
+    )}
+
+    <div class="submit-row">
+      <button type="submit" class="sig-link" data-submit>{copy.submit}</button>
+      <p class="form-footnote">{copy.footnote}</p>
+      <p class="form-error" role="alert" hidden data-error>{copy.error}</p>
+    </div>
+  </form>
+
+  <p class="inquiry-success" tabindex="-1" role="status" hidden data-success>{copy.success}</p>
+
+  <p class="inquiry-alt">
+    <a href={waUrl(copy.waMessage)} target="_blank" rel="noopener noreferrer">{copy.waPrompt}</a>
+    <span class="sep" aria-hidden="true">·</span>
+    <span>{CONTACT_EMAIL}</span>
+  </p>
+</div>
+
+<script>
+  import { submitToWeb3Forms, track } from '../lib/client/web3forms';
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  const modal = document.querySelector<HTMLDialogElement>('dialog[data-inquiry-modal]');
+  const inlineRoot = document.querySelector<HTMLElement>('[data-inquiry="inline"]');
+
+  /** Preselect the offer (and Indonesia box) a CTA asked for. Returns the chosen offer. */
+  function preselect(root: HTMLElement, cta: HTMLElement): string | undefined {
+    const offer = cta.dataset.offer;
+    const select = root.querySelector<HTMLSelectElement>('[data-offer-select]');
+    if (select && offer && Array.from(select.options).some((o) => o.value === offer)) select.value = offer;
+    const indo = root.querySelector<HTMLInputElement>('[data-indonesia-check]');
+    if (indo && cta.hasAttribute('data-indonesia')) indo.checked = true;
+    return select?.value ?? offer;
+  }
+
+  // ---------- modal ----------
+  let opener: HTMLElement | null = null;
+
+  function openModal(cta: HTMLElement) {
+    if (!modal) return;
+    const root = modal.querySelector<HTMLElement>('[data-inquiry]');
+    if (!root) return;
+    const offer = preselect(root, cta);
+    opener = cta;
+    modal.showModal();
+    document.documentElement.classList.add('inq-lock');
+    modal.scrollTop = 0;
+    // Pointer devices land in the first field; touch devices get the dialog
+    // title so the keyboard doesn't jump up over the sheet.
+    const first = window.matchMedia('(pointer: fine)').matches
+      ? root.querySelector<HTMLElement>('form:not([hidden]) input:not([type="hidden"]):not(.botcheck)')
+      : null;
+    (first ?? modal.querySelector<HTMLElement>('[data-modal-title]'))?.focus();
+    track('cta_click', { offer, page: root.dataset.page, cta_id: cta.dataset.cta });
+  }
+
+  if (modal) {
+    modal.addEventListener('close', () => {
+      document.documentElement.classList.remove('inq-lock');
+      opener?.focus({ preventScroll: true });
+      opener = null;
+    });
+    // Backdrop click: the dialog box itself has no padding, so a click whose
+    // target is the <dialog> element landed on the ::backdrop.
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+    modal.querySelectorAll('[data-modal-close]').forEach((btn) => btn.addEventListener('click', () => modal.close()));
+    // Keep Tab inside the dialog (showModal already makes the page inert;
+    // this stops focus escaping to the browser chrome).
+    modal.addEventListener('keydown', (event) => {
+      if (event.key !== 'Tab') return;
+      const items = Array.from(modal.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  // ---------- CTA + WhatsApp clicks ----------
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+
+    const cta = target?.closest<HTMLAnchorElement>('a[data-form-cta]');
+    if (cta) {
+      event.preventDefault();
+      if (modal) {
+        openModal(cta);
+        return;
+      }
+      // No modal on this page: scroll to the inline form instead.
+      const section = cta.hash ? document.getElementById(cta.hash.slice(1)) : null;
+      if (!section || !inlineRoot) return;
+      const offer = preselect(inlineRoot, cta);
+      track('cta_click', { offer, page: inlineRoot.dataset.page, cta_id: cta.dataset.cta });
+      section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      history.replaceState(null, '', cta.hash);
+      return;
+    }
+
+    const wa = target?.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
+    if (wa) {
+      const root = wa.closest<HTMLElement>('[data-inquiry]') ?? inlineRoot;
+      track('whatsapp_click', {
+        page: root?.dataset.page,
+        offer: root?.querySelector<HTMLSelectElement>('[data-offer-select]')?.value,
+      });
+    }
+  });
+
+  // ---------- submit (inline and modal forms alike) ----------
+  document.querySelectorAll<HTMLElement>('[data-inquiry]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('form');
+    const button = root.querySelector<HTMLButtonElement>('[data-submit]');
+    const errorBox = root.querySelector<HTMLElement>('[data-error]');
+    const successBox = root.querySelector<HTMLElement>('[data-success]');
+    if (!form || !button || !errorBox || !successBox) return;
+    const idleLabel = button.textContent ?? '';
+
+    // Native validation runs first (required fields), so this only fires on a valid form.
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorBox.hidden = true;
+
+      const data = new FormData(form);
+      const offer = String(data.get('offer') ?? '');
+      data.set('subject', `${root.dataset.subjectPrefix ?? ''}${offer}`);
+      data.set('form_location', root.dataset.inquiry ?? '');
+
+      const contact = String(data.get('contact') ?? '').trim();
+      if (EMAIL_RE.test(contact)) data.set('replyto', contact);
+
+      const indoBox = form.querySelector<HTMLInputElement>('[data-indonesia-check]');
+      if (indoBox) data.set('indonesia', indoBox.checked ? 'Yes' : 'No');
+
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? idleLabel;
+
+      try {
+        await submitToWeb3Forms(data);
+        form.hidden = true;
+        successBox.hidden = false;
+        successBox.focus();
+        track('generate_lead', {
+          offer,
+          page: root.dataset.page,
+          form_location: root.dataset.inquiry,
+          ...(indoBox ? { indonesia: indoBox.checked } : {}),
+        });
+      } catch (_) {
+        errorBox.hidden = false;
+        button.disabled = false;
+        button.textContent = idleLabel;
+      }
+    });
+  });
+</script>

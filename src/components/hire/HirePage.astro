@@ -8,6 +8,7 @@ import HireVersus from './HireVersus.astro';
 import HireProof from './HireProof.astro';
 import HireProcess from './HireProcess.astro';
 import HireFaq from './HireFaq.astro';
+import HireForm from './HireForm.astro';
 import HireClosing from './HireClosing.astro';
 import HireSticky from './HireSticky.astro';
 import { hireSchemas } from '../../config/hire/schema';
@@ -41,6 +42,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <HireProof content={content} />
     <HireProcess content={content} />
     <HireFaq content={content} />
+    <HireForm content={content} />
     <HireClosing content={content} />
   </div>
   <HireSticky content={content} />
@@ -58,8 +60,9 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 
   // CTA clicks: every button carries data-cta="<id>".
   document.addEventListener('click', (event) => {
+    // Form CTAs are tracked as cta_click by InquiryForm; this covers the rest.
     const el = (event.target as Element | null)?.closest<HTMLElement>('[data-cta]');
-    if (!el || el.hasAttribute('data-compare-toggle')) return;
+    if (!el || el.hasAttribute('data-compare-toggle') || el.hasAttribute('data-form-cta')) return;
     track('hire_cta_click', {
       cta_id: el.dataset.cta,
       link_url: (el as HTMLAnchorElement).href || undefined,
@@ -115,10 +118,10 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
     revealEls.forEach((el) => io.observe(el));
   }
 
-  // Sticky WhatsApp (mobile only, hidden by CSS on larger screens). It shows
-  // once the hero CTA has scrolled away and hides whenever another WhatsApp
-  // button, the closing CTA or the footer is on screen, so it never sits on
-  // top of a button.
+  // Sticky CTA (mobile only, hidden by CSS on larger screens). It shows once
+  // the hero CTA has scrolled away and hides whenever another form CTA, the
+  // form itself, the closing CTA or the footer is on screen, so it never sits
+  // on top of a button.
   const sticky = document.querySelector<HTMLElement>('[data-sticky]');
   const heroCta = document.getElementById('hero-cta');
   if (sticky && heroCta && 'IntersectionObserver' in window) {
@@ -142,7 +145,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
       apply();
     });
     document
-      .querySelectorAll('a[data-cta][href^="https://wa.me/"]:not([data-sticky]), [data-hide-sticky], footer')
+      .querySelectorAll('a[data-form-cta]:not([data-sticky]), [data-hide-sticky], footer')
       .forEach((el) => blockIo.observe(el));
   }
 

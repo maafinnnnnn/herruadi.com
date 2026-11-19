@@ -1,0 +1,20 @@
+---
+import InquiryForm from '../InquiryForm.astro';
+import type { HireContent } from '../../config/hire/types';
+
+interface Props {
+  content: HireContent;
+}
+const { content } = Astro.props;
+const { form } = content;
+---
+
+<section class="h-section h-form" id={form.anchor} aria-labelledby="hire-form" data-hide-sticky>
+  <div class="h-form-grid">
+    <div class="h-head">
+      <p class="h-label">{form.eyebrow}</p>
+      <h2 id="hire-form" class="h-h2 reveal">{form.title}</h2>
+    </div>
+    <InquiryForm page="hire" offers={form.offers} defaultOffer={form.defaultOffer} copy={form.copy} />
+  </div>
+</section>

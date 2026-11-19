@@ -1,5 +1,6 @@
 import dribbbleThumb from '../../assets/hire/dribbble-thumb.png';
 import type { HireContent } from './types';
+import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 
 // Indonesian copy for /hire. Entries tagged DRAFT were written by Claude
 // (not supplied in the brief) and are listed for review in the hand-off.
@@ -22,18 +23,9 @@ export const hireId: HireContent = {
   },
 
   contact: {
-    email: 'hello@herruadi.com',
-    whatsappNumber: '6281319862989',
+    email: CONTACT_EMAIL,
+    whatsappNumber: WHATSAPP_NUMBER,
     location: 'Bandung',
-  },
-
-  wa: {
-    package:
-      'Halo Herru, saya tertarik dengan paket *{name}* (mulai dari {price}) dari herruadi.com/hire. Saya dari [nama perusahaan/tim], kebutuhan kami: ',
-    freelance: 'Halo Herru, saya tertarik dengan *Proyek lepas* dari herruadi.com/hire. Proyeknya tentang: ',
-    custom:
-      'Halo Herru, saya mau diskusi *paket custom* dari herruadi.com/hire. Kebutuhan kami (jam per minggu, durasi, remote/onsite): ',
-    general: 'Halo Herru, saya mau diskusi soal dedicated designer dari herruadi.com/hire.',
   },
 
   ui: {
@@ -43,10 +35,9 @@ export const hireId: HireContent = {
     perMonth: '/bulan',
     includes: 'Termasuk',
     choosePackage: 'Pilih paket ini',
-    whatsapp: 'Chat di WhatsApp',
     compareShow: 'Lihat perbandingan lengkap',
     compareHide: 'Sembunyikan perbandingan',
-    stickyWhatsapp: 'Chat WhatsApp',
+    stickyCta: 'Ceritakan kebutuhanmu',
     email: 'Email',
   },
 
@@ -55,7 +46,7 @@ export const hireId: HireContent = {
     word: 'Designer',
     headline: 'Pengalaman 9+ tahun dengan tarif mid-level. Tanpa margin outsourcing, tanpa beban BPJS dan THR.',
     sub: 'Saya product designer (UI/UX) dengan 9+ tahun pengalaman yang bisa kamu rekrut langsung per bulan, tanpa outsourcing.',
-    primaryCta: 'Chat di WhatsApp',
+    primaryCta: 'Ceritakan kebutuhanmu →',
     secondaryCta: 'Lihat portfolio',
     proof: '9+ tahun · SaaS, fintech, enterprise',
     modelNote: 'Kontrak dedicated per bulan, bukan lowongan karyawan full-time.', // DRAFT wording of a brief requirement
@@ -271,7 +262,7 @@ export const hireId: HireContent = {
         direct: 'Belum, invoice pribadi dengan kontrak tertulis',
       },
     ],
-    cta: 'Chat di WhatsApp',
+    cta: 'Ceritakan kebutuhanmu →',
   },
 
   proof: {
@@ -341,7 +332,7 @@ export const hireId: HireContent = {
         body: 'Prototyping cepat dengan AI tools untuk memvalidasi ide sebelum masuk ke pengembangan.', // DRAFT tail clause
       },
     ],
-    cta: 'Chat di WhatsApp',
+    cta: 'Ceritakan kebutuhanmu →',
   },
 
   // DRAFT: lead and the one-line body of each step
@@ -411,13 +402,41 @@ export const hireId: HireContent = {
     ],
     cardTitle: 'Masih ada pertanyaan?',
     cardBody: 'Chat langsung, biasanya dibalas di hari yang sama di jam kerja.',
-    cardCta: 'Chat di WhatsApp',
+    cardCta: 'Ceritakan kebutuhanmu →',
   },
 
   closing: {
     title: 'Siap mulai?',
     lead: 'Ceritakan kebutuhan tim kamu. Biasanya dibalas di hari yang sama di jam kerja.',
-    primaryCta: 'Chat di WhatsApp',
+    primaryCta: 'Ceritakan kebutuhanmu →',
     secondaryCta: 'Kirim email',
+  },
+
+  form: {
+    anchor: 'mulai',
+    // DRAFT: eyebrow and title (not in SERVICES.md). Field copy below is verbatim.
+    eyebrow: 'Mulai',
+    title: 'Ceritakan kebutuhanmu',
+    offers: ['Remote Part-time', 'Remote Full-time', 'Hybrid', 'Onsite', 'Proyek lepas', 'Paket custom', 'Belum yakin'],
+    defaultOffer: 'Belum yakin',
+    copy: {
+      fromName: 'herruadi.com hire form',
+      subjectPrefix: 'New inquiry: ',
+      labels: {
+        name: 'Nama',
+        contact: 'Kamu enaknya dihubungi lewat mana?',
+        offer: 'Paket',
+        message: 'Ceritakan singkat kebutuhan tim kamu',
+      },
+      contactPlaceholder: 'Email atau nomor WhatsApp',
+      messagePlaceholder: 'Beberapa kalimat cukup. Produknya apa, dan butuh bantuan di bagian mana?',
+      submit: 'Kirim →',
+      sending: 'Mengirim…',
+      footnote: 'Nggak perlu brief lengkap. Saya balas di hari kerja yang sama atau besoknya.',
+      success: 'Sudah saya terima. Saya baca dulu, lalu balas paling lambat 1 hari kerja.',
+      error: 'Ada kendala di sisi saya. Kirim email ke hello@herruadi.com ya.',
+      waPrompt: 'Lebih enak lewat WhatsApp?',
+      waMessage: 'Halo Herru, saya mau tanya-tanya dulu soal jasa desainnya.',
+    },
   },
 };

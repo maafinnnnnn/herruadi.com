@@ -1,13 +1,11 @@
 ---
-import HireIcon from './HireIcon.astro';
-import { waLink } from '../../config/hire/wa';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
   content: HireContent;
 }
 const { content } = Astro.props;
-const { versus, ui } = content;
+const { versus } = content;
 ---
 
 <section class="h-section" aria-labelledby="hire-versus">
@@ -38,10 +36,8 @@ const { versus, ui } = content;
   </table>
 
   <div class="h-after">
-    <a class="sig-link h-cta" href={waLink(content, 'general')} target="_blank" rel="noopener noreferrer" data-cta="versus-wa">
-      <HireIcon name="whatsapp" size={20} />
+    <a class="sig-link h-cta" href={`#${content.form.anchor}`} data-form-cta data-offer={content.form.defaultOffer} data-cta="versus-form">
       {versus.cta}
-      <span class="h-sr">{ui.newTab}</span>
     </a>
   </div>
 </section>

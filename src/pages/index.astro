@@ -12,25 +12,6 @@ import { personSchema } from '../config/person';
 >
   <StructuredData schema={{ '@context': 'https://schema.org', ...personSchema }} />
   <style>
-    .hero {
-      padding: 64px 0 56px;
-      border-bottom: 2px solid var(--rule-strong);
-    }
-    .hero-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 48px;
-      align-items: flex-start;
-    }
-    .hero-grid > .hero-main {
-      flex: 1 1 480px;
-      min-width: 0;
-    }
-    @media (max-width: 900px) {
-      .hero-grid {
-        flex-direction: column;
-      }
-    }
     .brief-label {
       font-family: var(--mono);
       font-size: 10.5px;
@@ -55,41 +36,6 @@ import { personSchema } from '../config/person';
       font-weight: 500;
       color: var(--acc-ink);
       margin-top: 18px;
-    }
-    .verdict {
-      font-family: var(--sans);
-      font-stretch: 62%;
-      font-weight: 850;
-      font-size: clamp(3.4rem, 8.6vw, 7.4rem);
-      line-height: 0.88;
-      letter-spacing: -0.015em;
-      text-transform: uppercase;
-      margin-top: 36px;
-      max-width: 12ch;
-    }
-    .hero-side {
-      flex: 0 1 260px;
-      display: flex;
-      flex-direction: column;
-      border-top: 2px solid var(--rule-strong);
-    }
-    .hero-side .block {
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .hero-side .block:last-child {
-      border-bottom: none;
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .hero-side .block p:not(.tb-label) {
-      font-size: 14.5px;
-      line-height: 1.5;
-      color: var(--ink2);
-    }
-    .hero-side .block .tb-label {
-      margin-bottom: 6px;
     }
     .yrs-num {
       font-family: var(--sans);
@@ -148,7 +94,7 @@ import { personSchema } from '../config/person';
           <p class="tb-label">Method</p>
           <p>Two modes: interrogate the brief, or execute it with precision once it holds up. One standard either way, make it count.</p>
         </div>
-        <div class="block">
+        <div class="block block-yrs">
           <span class="yrs-num">9</span>
           <span class="yrs-label">YRS PRACTICE</span>
         </div>
@@ -248,7 +194,7 @@ import { personSchema } from '../config/person';
     </a>
   </section>
 
-  <RedlineCTA />
+  <RedlineCTA servicesLinkPage="home" />
 </RedlineLayout>
 
 <script is:inline>

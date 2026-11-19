@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 import { isPlaceholderSummary } from '../lib/content';
 import { personSchema } from '../config/person';
+import { servicesMeta } from '../config/services';
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();
 
@@ -24,6 +25,7 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     `- [About](${base}/about/): Who I am and how I work`,
     `- [Work](${base}/work/): Case studies`,
+    `- [Services](${base}/services/): ${servicesMeta.summary}`,
     `- [Blog](${base}/blog/): Articles on product design, service design and strategy`,
     `- [Hire](${base}/hire/): Hire Herru Adi directly as a dedicated product designer, monthly packages (page is in Indonesian)`,
     `- [Contact](${base}/contact/): How to start a conversation`,

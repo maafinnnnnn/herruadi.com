@@ -1,0 +1,33 @@
+---
+// Native <dialog> holding a second InquiryForm. Opened by any `data-form-cta`
+// link (controller lives in InquiryForm's script). Esc and backdrop click close
+// it; body scroll is locked while open; full-height sheet on small screens.
+import InquiryForm from './InquiryForm.astro';
+import type { InquiryFormCopy } from '../config/site';
+
+interface Props {
+  page: 'services' | 'hire';
+  offers: string[];
+  defaultOffer: string;
+  copy: InquiryFormCopy;
+  title: string;
+  closeLabel: string;
+}
+
+const { page, offers, defaultOffer, copy, title, closeLabel } = Astro.props;
+const titleId = `inq-modal-title-${page}`;
+---
+
+<dialog class="inq-modal" data-inquiry-modal aria-labelledby={titleId}>
+  <div class="inq-modal-box">
+    <div class="inq-modal-head">
+      <h2 class="inq-modal-title" id={titleId} tabindex="-1" data-modal-title>{title}</h2>
+      <button type="button" class="inq-modal-close" aria-label={closeLabel} data-modal-close>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <InquiryForm page={page} offers={offers} defaultOffer={defaultOffer} copy={copy} variant="modal" />
+  </div>
+</dialog>

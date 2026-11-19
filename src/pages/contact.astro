@@ -1,6 +1,7 @@
 ---
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import { socialLinks } from '../config/social';
+import { WEB3FORMS_KEY } from '../config/site';
 
 const expectations = [
   "I'll respond within 1-2 business days",
@@ -90,7 +91,7 @@ const contactSocialLinks = order.map((name) => {
     <!-- ─── Right column: form ──────────────────────────────────── -->
     <div>
       <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
-        <input type="hidden" name="access_key" value="300403c4-ddf2-4986-a35d-55bf68d27dc4" />
+        <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
         <input type="hidden" name="subject" value="New inquiry from herruadi.com" />
         <input type="hidden" name="from_name" value="herruadi.com contact form" />
         <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -137,6 +138,8 @@ const contactSocialLinks = order.map((name) => {
 </RedlineLayout>
 
 <script>
+  import { submitToWeb3Forms } from '../lib/client/web3forms';
+
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
   const errorBox = document.getElementById('form-error');
@@ -146,34 +149,14 @@ const contactSocialLinks = order.map((name) => {
     e.preventDefault();
     if (!submitBtn || !errorBox) return;
 
-    const formData = new FormData(form);
-    const accessKey = String(formData.get('access_key') ?? '');
-
     errorBox.hidden = true;
-
-    if (!accessKey || accessKey.startsWith('YOUR_')) {
-      errorBox.textContent = "This form isn't connected yet, add a Web3Forms access key to finish setup.";
-      errorBox.hidden = false;
-      return;
-    }
-
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
-      });
-      const json = await res.json();
-
-      if (json.success) {
-        form.hidden = true;
-        if (successBox) successBox.hidden = false;
-      } else {
-        throw new Error(json.message || 'Something went wrong.');
-      }
+      await submitToWeb3Forms(new FormData(form));
+      form.hidden = true;
+      if (successBox) successBox.hidden = false;
     } catch (err) {
       errorBox.textContent = "Couldn't send, sorry. Try again, or email me directly.";
       errorBox.hidden = false;

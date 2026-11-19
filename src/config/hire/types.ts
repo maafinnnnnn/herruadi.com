@@ -1,4 +1,5 @@
 import type { ImageMetadata } from 'astro';
+import type { InquiryFormCopy } from '../site';
 
 // Shape of the /hire landing page content. The Indonesian page (id.ts)
 // fills it in; /hire/global can ship an `en.ts` with the same shape and
@@ -81,14 +82,6 @@ export interface HireContent {
 
   contact: { email: string; whatsappNumber: string; location: string };
 
-  /** WhatsApp message templates. Tokens: {name}, {price}. */
-  wa: {
-    package: string;
-    freelance: string;
-    custom: string;
-    general: string;
-  };
-
   ui: {
     newTab: string;
     popular: string;
@@ -96,10 +89,10 @@ export interface HireContent {
     perMonth: string;
     includes: string;
     choosePackage: string;
-    whatsapp: string;
     compareShow: string;
     compareHide: string;
-    stickyWhatsapp: string;
+    /** Mobile sticky button that scrolls to the form. */
+    stickyCta: string;
     email: string;
   };
 
@@ -181,6 +174,19 @@ export interface HireContent {
     cardTitle: string;
     cardBody: string;
     cardCta: string;
+  };
+
+  /** Inline inquiry form. Every CTA on the page scrolls here. */
+  form: {
+    /** Section id, without the #. */
+    anchor: string;
+    eyebrow: string;
+    title: string;
+    /** Select options. Package names must match `pricing.packages[].name`,
+     *  `pricing.freelance.title` and `pricing.custom.title`. */
+    offers: string[];
+    defaultOffer: string;
+    copy: InquiryFormCopy;
   };
 
   closing: {
