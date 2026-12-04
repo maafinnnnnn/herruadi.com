@@ -12,7 +12,7 @@ tags:
   - design-leadership
   - ab-testing
 heroImage: /images/uploads/unsplash_cfrDqH6PK8U.png
-heroImageAlt: ''
+heroImageAlt: Hand-painted color swatches in green, orange, yellow, blue and red arranged in a loose grid
 ---
 
 The owner of a company I once worked with had strong feelings about color.
@@ -23,8 +23,7 @@ So when it was time to design the product's interface, the brief was clear: use 
 
 In that office, I was the only one who said, "I don't think we can."
 
-
-![A fan of paint swatches with one green card pulled out from the rest](/images/uploads/unsplash_KBuWq5B6R9E.png)
+![Several hands reaching across a table covered in colorful pattern samples, each pointing at a different option](/images/uploads/unsplash_KBuWq5B6R9E.png)
 
 ## Why do beliefs and taste end up deciding UI?
 
@@ -63,8 +62,7 @@ Looking back honestly, my evidence was decent, not great. It helps to think of e
 4. **Real users.** A handful of people from your target market. Nielsen Norman Group's research suggests that testing with just five users uncovers most usability problems.
 5. **Live experiments.** Testing variations on the real product with real traffic.
 
-
-![An evidence ladder with five steps, from belief or taste at the bottom, through internal opinion, borrowed evidence, and real users, to live experiments at the top](/images/uploads/Unsplash.png)
+![An evidence ladder with five steps, from belief or taste at the bottom, through internal opinion, borrowed evidence, and real users, to live experiments at the top](/images/uploads/evidence-ladder.png)
 
 
 The top of the ladder is where things get humbling. In 2012, someone at Microsoft's Bing suggested a small change to how ad headlines were displayed: make the title line longer by pulling in text from the line below. It didn't look important, so it sat in the backlog for more than six months.
