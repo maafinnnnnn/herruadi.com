@@ -21,6 +21,11 @@ So when it was time to design the product's interface, the brief was clear: use 
 
 In that office, I was the only one who said, "I don't think we can."
 
+<!-- IMAGE 1 (ganti komentar ini dengan baris di bawah, sesuaikan nama file)
+Keyword: green paint swatches / color swatch fan deck / paint samples on wall
+![A fan of paint swatches with one green card pulled out from the rest](/images/uploads/green-brings-luck-swatches.jpg)
+-->
+
 ## Why do beliefs and taste end up deciding UI?
 
 Nobody in that room was being unreasonable. That's the part worth understanding.
@@ -57,6 +62,11 @@ Looking back honestly, my evidence was decent, not great. It helps to think of e
 3. **Borrowed evidence.** Competitors, personas, market data. This is where I was.
 4. **Real users.** A handful of people from your target market. Nielsen Norman Group's research suggests that testing with just five users uncovers most usability problems.
 5. **Live experiments.** Testing variations on the real product with real traffic.
+
+<!-- IMAGE 2 (ganti komentar ini dengan baris di bawah, sesuaikan nama file)
+Diagram tangga bukti 5 anak tangga, gaya diagram situs (Archivo + Martian Mono), anak tangga 3 ditandai "where I was"
+![An evidence ladder with five steps, from belief or taste at the bottom, through internal opinion, borrowed evidence, and real users, to live experiments at the top](/images/uploads/evidence-ladder.png)
+-->
 
 The top of the ladder is where things get humbling. In 2012, someone at Microsoft's Bing suggested a small change to how ad headlines were displayed: make the title line longer by pulling in text from the line below. It didn't look important, so it sat in the backlog for more than six months.
 
