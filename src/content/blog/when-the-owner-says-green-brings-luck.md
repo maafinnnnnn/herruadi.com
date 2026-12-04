@@ -1,5 +1,5 @@
 ---
-title: "When the Owner Says Green Brings Luck"
+title: When the Owner Says Green Brings Luck
 description: Beliefs and taste quietly decide a lot of UI. How one color decision moved from belief to evidence, and a simple ladder any team can climb.
 summary: Many UI decisions are made by belief or taste instead of evidence. Teams do not need Bing-scale experiments to fix this. Climbing one or two steps up an evidence ladder, from opinion to competitor and persona data to five real users, is usually enough to make a safer call.
 pubDate: 2026-12-04
@@ -11,6 +11,8 @@ tags:
   - stakeholder-management
   - design-leadership
   - ab-testing
+heroImage: /images/uploads/unsplash_cfrDqH6PK8U.png
+heroImageAlt: ''
 ---
 
 The owner of a company I once worked with had strong feelings about color.
@@ -21,10 +23,8 @@ So when it was time to design the product's interface, the brief was clear: use 
 
 In that office, I was the only one who said, "I don't think we can."
 
-<!-- IMAGE 1 (ganti komentar ini dengan baris di bawah, sesuaikan nama file)
-Keyword: green paint swatches / color swatch fan deck / paint samples on wall
-![A fan of paint swatches with one green card pulled out from the rest](/images/uploads/green-brings-luck-swatches.jpg)
--->
+
+![A fan of paint swatches with one green card pulled out from the rest](/images/uploads/unsplash_KBuWq5B6R9E.png)
 
 ## Why do beliefs and taste end up deciding UI?
 
@@ -63,10 +63,9 @@ Looking back honestly, my evidence was decent, not great. It helps to think of e
 4. **Real users.** A handful of people from your target market. Nielsen Norman Group's research suggests that testing with just five users uncovers most usability problems.
 5. **Live experiments.** Testing variations on the real product with real traffic.
 
-<!-- IMAGE 2 (ganti komentar ini dengan baris di bawah, sesuaikan nama file)
-Diagram tangga bukti 5 anak tangga, gaya diagram situs (Archivo + Martian Mono), anak tangga 3 ditandai "where I was"
-![An evidence ladder with five steps, from belief or taste at the bottom, through internal opinion, borrowed evidence, and real users, to live experiments at the top](/images/uploads/evidence-ladder.png)
--->
+
+![An evidence ladder with five steps, from belief or taste at the bottom, through internal opinion, borrowed evidence, and real users, to live experiments at the top](/images/uploads/Unsplash.png)
+
 
 The top of the ladder is where things get humbling. In 2012, someone at Microsoft's Bing suggested a small change to how ad headlines were displayed: make the title line longer by pulling in text from the line below. It didn't look important, so it sat in the backlog for more than six months.
 
