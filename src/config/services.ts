@@ -202,6 +202,8 @@ export interface Testimonial {
   company: string;
   photo?: ImageMetadata | null;
   logo?: ImageMetadata;
+  /** Optional outbound link. Only rendered where the page opts in (/jasa-website); /services ignores it. */
+  href?: string;
 }
 
 export const testimonials = {
@@ -213,6 +215,7 @@ export const testimonials = {
       name: 'Adib Rosli',
       title: 'CEO & Co-founder',
       company: 'AYCE',
+      href: 'https://ayce.app/',
       photo: adibPhoto,
       logo: ayceLogo,
     },
@@ -222,6 +225,7 @@ export const testimonials = {
       name: 'Christoph',
       title: 'Founder',
       company: 'Bamou',
+      href: 'https://dribbble.com/herruadi/reviews',
       photo: null, // no photo on purpose: initials avatar
       logo: bamouLogo,
     },
@@ -231,6 +235,7 @@ export const testimonials = {
       name: 'Kingsley Hause',
       title: 'Founder',
       company: 'Vantagelab',
+      href: 'https://vantagelab.app/',
       // The only photo we have is a wide scenic shot; at 48px the face isn't
       // recognisable, so use initials until a proper headshot arrives.
       photo: null,

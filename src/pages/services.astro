@@ -5,6 +5,7 @@ import StructuredData from '../components/StructuredData.astro';
 import { Image } from 'astro:assets';
 import InquiryForm from '../components/InquiryForm.astro';
 import InquiryModal from '../components/InquiryModal.astro';
+import Testimonials from '../components/Testimonials.astro';
 import portrait from '../assets/hire/herru-portrait.jpg';
 import { personSchema } from '../config/person';
 import {
@@ -33,10 +34,6 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 // Hero: the trailing words get the orange highlight block.
 const heroLead = hero.headline.slice(0, hero.headline.length - hero.highlight.length);
 
-// Initials for the avatar fallback (no photo, on purpose or missing).
-const initials = (name: string, company: string) =>
-  (name.split(/\s+/).filter((w) => /^\p{L}[\p{L}'.-]*$/u.test(w)).map((w) => w[0]).join('').slice(0, 2) || company[0]).toUpperCase();
-const quotes = testimonials.items.map((t) => ({ ...t, initials: initials(t.name, t.company) }));
 const PERSON_ID = 'https://herruadi.com/#person';
 
 const schema = [
@@ -272,44 +269,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   {SHOW_TESTIMONIALS && (
     <section class="svc-section" aria-labelledby="svc-quotes">
       <h2 id="svc-quotes" class="svc-h2">{testimonials.title}</h2>
-      <ul class="svc-quotes">
-        {quotes.map((t) => (
-          <li class="svc-quote">
-            <div class="svc-quote-logo">
-              {t.logo ? (
-                <Image src={t.logo} alt={t.company} height={20} loading="lazy" decoding="async" class="svc-quote-logo-img" />
-              ) : (
-                <span>{t.company}</span>
-              )}
-            </div>
-            <blockquote>
-              <p>{`\u201C${t.quote}\u201D`}</p>
-            </blockquote>
-            <div class="svc-quote-who">
-              {t.photo ? (
-                <Image
-                  src={t.photo}
-                  alt={`Photo of ${t.name}`}
-                  width={48}
-                  height={48}
-                  densities={[1, 2]}
-                  fit="cover"
-                  position="top"
-                  loading="lazy"
-                  decoding="async"
-                  class="svc-quote-photo svc-quote-img"
-                />
-              ) : (
-                <span class="svc-quote-photo svc-quote-initials" aria-hidden="true">{t.initials}</span>
-              )}
-              <p>
-                <span class="svc-quote-name">{t.name}</span>
-                <span class="svc-quote-role">{t.title}, {t.company}</span>
-              </p>
-            </div>
-          </li>
-        ))}
-      </ul>
+      <Testimonials />
     </section>
   )}
 
@@ -781,117 +741,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     white-space: nowrap;
   }
 
-  /* ---------- 6b. testimonials ---------- */
-  .svc-quotes {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  @media (max-width: 900px) {
-    .svc-quotes {
-      grid-template-columns: 1fr;
-    }
-  }
-  .svc-quote {
-    display: flex;
-    flex-direction: column;
-    padding: 24px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-  }
-  .svc-quote-logo {
-    display: flex;
-    align-items: center;
-    height: 20px;
-  }
-  .svc-quote-logo :global(img) {
-    display: block;
-    height: auto;
-    max-height: 20px;
-    width: auto;
-    max-width: 140px;
-    /* monochrome: near-black in light mode, white in dark mode */
-    filter: grayscale(1) brightness(0);
-    opacity: 0.85;
-  }
-  :global(.dark) .svc-quote-logo :global(img) {
-    filter: grayscale(1) brightness(0) invert(1);
-    opacity: 0.9;
-  }
-  .svc-quote-logo span {
-    font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-  .svc-quote blockquote {
-    margin: 18px 0 0;
-    flex: 1;
-  }
-  .svc-quote blockquote p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--ink);
-  }
-  .svc-quote-who {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
-  }
-  .svc-quote-who :global(.svc-quote-photo) {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    object-fit: cover;
-    object-position: center top;
-  }
-  /* Photos: grayscale by default; full colour on card hover (pointer devices only). */
-  .svc-quote-who :global(.svc-quote-img) {
-    filter: grayscale(100%);
-    transition: filter 150ms ease;
-  }
-  @media (hover: hover) {
-    .svc-quote:hover :global(.svc-quote-img) {
-      filter: grayscale(0%);
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .svc-quote-who :global(.svc-quote-img) {
-      transition: none;
-    }
-  }
-  /* Initials avatar: neutral grey, never orange. */
-  .svc-quote-initials {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--bg2);
-    border: 1px solid var(--rule);
-    font-family: var(--mono);
-    font-size: 13px;
-    color: var(--ink2);
-  }
-  .svc-quote-who p {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.35;
-  }
-  .svc-quote-name {
-    font-weight: 700;
-    font-size: 15px;
-  }
-  .svc-quote-role {
-    font-size: 13.5px;
-    color: var(--ink2);
-  }
   .svc-recent {
     margin-top: 32px;
   }

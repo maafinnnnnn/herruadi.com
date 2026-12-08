@@ -6,6 +6,8 @@ import HireAudience from './HireAudience.astro';
 import HirePricing from './HirePricing.astro';
 import HireVersus from './HireVersus.astro';
 import HireProof from './HireProof.astro';
+import Testimonials from '../Testimonials.astro';
+import { SHOW_TESTIMONIALS, testimonials } from '../../config/services';
 import HireProcess from './HireProcess.astro';
 import HireFaq from './HireFaq.astro';
 import HireForm from './HireForm.astro';
@@ -40,6 +42,14 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
     <HirePricing content={content} />
     <HireVersus content={content} />
     <HireProof content={content} />
+    {content.testimonials && SHOW_TESTIMONIALS && (
+      <section class="h-section" aria-labelledby="hire-quotes">
+        <div class="h-head">
+          <h2 id="hire-quotes" class="h-h2 reveal">{testimonials.title}</h2>
+        </div>
+        <Testimonials linked trackPage="jasa-website" />
+      </section>
+    )}
     <HireProcess content={content} />
     <HireFaq content={content} />
     <HireForm content={content} />
@@ -67,6 +77,13 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
       cta_id: el.dataset.cta,
       page: document.querySelector<HTMLElement>('[data-hire]')?.dataset.trackPage,
       link_url: (el as HTMLAnchorElement).href || undefined,
+    });
+  });
+
+  // Testimonial links (logo and name line) open the company site in a new tab.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-testimonial-link]').forEach((link) => {
+    link.addEventListener('click', () => {
+      track('cta_click', { offer: 'testimonial_link', page: link.dataset.page, company: link.dataset.testimonialLink });
     });
   });
 

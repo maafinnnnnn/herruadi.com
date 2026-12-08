@@ -15,6 +15,7 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 
 export const jasaId: HireContent = {
   page: 'jasa',
+  testimonials: true,
   schema: { serviceType: 'Jasa pembuatan website dan aplikasi web' },
   lang: 'id',
   ogLocale: 'id_ID',

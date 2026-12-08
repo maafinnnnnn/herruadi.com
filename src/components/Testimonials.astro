@@ -1,0 +1,270 @@
+---
+// "What founders say" testimonial cards, shared by /services and /jasa-website.
+// Copy and images come from src/config/services.ts. The surrounding <section>
+// and heading belong to each page, so the cards sit in that page's rhythm.
+//
+// `linked` turns on outbound links for items that carry an `href`: the logo
+// and the name/title line become links (new tab), the quote stays plain text
+// so it can be selected. Off by default, so /services is unchanged.
+// Clicks are tracked by the page that opts in (see HirePage.astro), so
+// /services ships no extra script.
+import { Image } from 'astro:assets';
+import { testimonials } from '../config/services';
+
+interface Props {
+  linked?: boolean;
+  /** GA4 `page` parameter sent with the link's cta_click. */
+  trackPage?: string;
+}
+const { linked = false, trackPage } = Astro.props;
+
+// Initials for the avatar fallback (no photo, on purpose or missing).
+const initials = (name: string, company: string) =>
+  (name.split(/\s+/).filter((w) => /^\p{L}[\p{L}'.-]*$/u.test(w)).map((w) => w[0]).join('').slice(0, 2) || company[0]).toUpperCase();
+const quotes = testimonials.items.map((t) => ({
+  ...t,
+  initials: initials(t.name, t.company),
+  link: linked ? t.href : undefined,
+}));
+---
+
+<ul class="svc-quotes">
+  {quotes.map((t) => (
+    <li class="svc-quote">
+      <div class="svc-quote-logo">
+        {t.link ? (
+          <a
+            class="svc-quote-link svc-quote-logo-link"
+            href={t.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testimonial-link={t.company}
+            data-page={trackPage}
+            aria-label={`${t.company} (opens in a new tab)`}
+          >
+            {t.logo ? (
+              <Image src={t.logo} alt={t.company} height={20} loading="lazy" decoding="async" class="svc-quote-logo-img" />
+            ) : (
+              <span>{t.company}</span>
+            )}
+          </a>
+        ) : t.logo ? (
+          <Image src={t.logo} alt={t.company} height={20} loading="lazy" decoding="async" class="svc-quote-logo-img" />
+        ) : (
+          <span>{t.company}</span>
+        )}
+      </div>
+      <blockquote>
+        <p>{`“${t.quote}”`}</p>
+      </blockquote>
+      <div class="svc-quote-who">
+        {t.photo ? (
+          <Image
+            src={t.photo}
+            alt={`Photo of ${t.name}`}
+            width={48}
+            height={48}
+            densities={[1, 2]}
+            fit="cover"
+            position="top"
+            loading="lazy"
+            decoding="async"
+            class="svc-quote-photo svc-quote-img"
+          />
+        ) : (
+          <span class="svc-quote-photo svc-quote-initials" aria-hidden="true">{t.initials}</span>
+        )}
+        {t.link ? (
+          <a
+            class="svc-quote-link svc-quote-who-link"
+            href={t.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testimonial-link={t.company}
+            data-page={trackPage}
+          >
+            <span class="svc-quote-name">
+              {t.name}
+              <svg class="svc-quote-ext" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5L5 15" /></svg>
+            </span>
+            <span class="svc-quote-role">{t.title}, {t.company}</span>
+            <span class="svc-quote-sr">(opens in a new tab)</span>
+          </a>
+        ) : (
+          <p>
+            <span class="svc-quote-name">{t.name}</span>
+            <span class="svc-quote-role">{t.title}, {t.company}</span>
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .svc-quotes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (max-width: 900px) {
+    .svc-quotes {
+      grid-template-columns: 1fr;
+    }
+  }
+  .svc-quote {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .svc-quote-logo {
+    display: flex;
+    align-items: center;
+    height: 20px;
+  }
+  .svc-quote-logo :global(img) {
+    display: block;
+    height: auto;
+    max-height: 20px;
+    width: auto;
+    max-width: 140px;
+    /* monochrome: near-black in light mode, white in dark mode */
+    filter: grayscale(1) brightness(0);
+    opacity: 0.85;
+  }
+  :global(.dark) .svc-quote-logo :global(img) {
+    filter: grayscale(1) brightness(0) invert(1);
+    opacity: 0.9;
+  }
+  .svc-quote-logo span {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .svc-quote blockquote {
+    margin: 18px 0 0;
+    flex: 1;
+  }
+  .svc-quote blockquote p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+  .svc-quote-who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--rule);
+  }
+  .svc-quote-who :global(.svc-quote-photo) {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  /* Photos: grayscale by default; full colour on card hover (pointer devices only). */
+  .svc-quote-who :global(.svc-quote-img) {
+    filter: grayscale(100%);
+    transition: filter 150ms ease;
+  }
+  @media (hover: hover) {
+    .svc-quote:hover :global(.svc-quote-img) {
+      filter: grayscale(0%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-quote-who :global(.svc-quote-img) {
+      transition: none;
+    }
+  }
+  /* Initials avatar: neutral grey, never orange. */
+  .svc-quote-initials {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg2);
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink2);
+  }
+  .svc-quote-who p {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+  }
+  .svc-quote-name {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .svc-quote-role {
+    font-size: 13.5px;
+    color: var(--ink2);
+  }
+
+  /* ---------- outbound links (only rendered when `linked`) ---------- */
+  .svc-quote-link {
+    color: inherit;
+    border-radius: 2px;
+  }
+  .svc-quote-logo-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 20px;
+  }
+  .svc-quote-logo-link :global(img) {
+    transition: opacity 150ms ease;
+  }
+  .svc-quote-logo-link:hover :global(img) {
+    opacity: 1;
+  }
+  .svc-quote-who-link {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.35;
+    min-height: 44px;
+    justify-content: center;
+  }
+  .svc-quote-who-link .svc-quote-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: flex-start;
+    border-bottom: 2px solid var(--acc);
+    transition: color 150ms ease;
+  }
+  .svc-quote-who-link:hover .svc-quote-name {
+    color: var(--acc-ink);
+  }
+  .svc-quote-ext {
+    flex-shrink: 0;
+  }
+  .svc-quote-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-quote-logo-link :global(img),
+    .svc-quote-who-link .svc-quote-name {
+      transition: none;
+    }
+  }
+</style>

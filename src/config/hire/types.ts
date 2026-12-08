@@ -72,6 +72,8 @@ export interface HireDisplay {
 export interface HireContent {
   /** Which page this content renders. Drives form tagging and nav state. Defaults to 'hire'. */
   page?: 'hire' | 'jasa';
+  /** Show the /services "What founders say" cards after the proof section, with outbound links. */
+  testimonials?: boolean;
   /** JSON-LD overrides. /hire sells monthly contracts; /jasa-website sells fixed projects. */
   schema?: { serviceType: string; unitText?: string };
   lang: string;
