@@ -48,7 +48,7 @@ const cards = proof.portfolio.map((item) => {
   </dl>
 
   <h3 class="h-h3">{proof.portfolioTitle}</h3>
-  <ul class="h-cards">
+  <ul class:list={['h-cards', { 'h-cards--3': cards.length % 3 === 0 && cards.length % 4 !== 0 }]}>
     {cards.map((card) => (
       <li class="h-card reveal">
         <a href={card.href} target="_blank" rel="noopener noreferrer" data-cta={card.ctaId}>
@@ -67,6 +67,7 @@ const cards = proof.portfolio.map((item) => {
             )}
           </span>
           <span class="h-card-body">
+            {'badge' in card && card.badge && <span class="h-card-badge mono">{card.badge}</span>}
             <span class="h-card-title">{card.title}</span>
             <span class="h-card-desc">{card.descriptor}</span>
           </span>

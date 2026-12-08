@@ -26,7 +26,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
 <RedlineLayout
   title={content.meta.title}
   description={content.meta.description}
-  active="hire"
+  active={content.page === 'jasa' ? '' : 'hire'}
   image={ogImage}
   lang={content.lang}
   locale={content.ogLocale}
@@ -34,7 +34,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <script is:inline slot="head">document.documentElement.classList.add('hire-js');</script>
   <StructuredData schema={hireSchemas(content, pageUrl)} />
 
-  <div class="hire" data-hire>
+  <div class="hire" data-hire data-track-page={content.page ?? 'hire'}>
     <HireHero content={content} />
     <HireAudience content={content} />
     <HirePricing content={content} />
@@ -65,6 +65,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
     if (!el || el.hasAttribute('data-compare-toggle') || el.hasAttribute('data-form-cta')) return;
     track('hire_cta_click', {
       cta_id: el.dataset.cta,
+      page: document.querySelector<HTMLElement>('[data-hire]')?.dataset.trackPage,
       link_url: (el as HTMLAnchorElement).href || undefined,
     });
   });

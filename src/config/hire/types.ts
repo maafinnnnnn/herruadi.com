@@ -52,6 +52,8 @@ export interface HirePortfolioExternal {
   ctaId: string;
   thumb: ImageMetadata;
   thumbAlt: string;
+  /** Small label shown above the title, e.g. "Produk sendiri". */
+  badge?: string;
 }
 
 export interface HireExperience {
@@ -68,6 +70,10 @@ export interface HireDisplay {
 }
 
 export interface HireContent {
+  /** Which page this content renders. Drives form tagging and nav state. Defaults to 'hire'. */
+  page?: 'hire' | 'jasa';
+  /** JSON-LD overrides. /hire sells monthly contracts; /jasa-website sells fixed projects. */
+  schema?: { serviceType: string; unitText?: string };
   lang: string;
   /** Open Graph locale, e.g. id_ID. */
   ogLocale: string;

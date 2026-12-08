@@ -16,7 +16,7 @@ const { pricing, compare, ui } = content;
     {pricing.lead && <p class="h-lead reveal">{pricing.lead}</p>}
   </div>
 
-  <ul class="h-pkgs">
+  <ul class:list={['h-pkgs', { 'h-pkgs--3': pricing.packages.length === 3 }]}>
     {pricing.packages.map((pkg) => (
       <li class:list={['h-pkg', 'reveal', { 'is-popular': pkg.popular }]}>
         {pkg.popular && <span class="h-pkg-flag">{ui.popular}</span>}

@@ -22,7 +22,7 @@ export function hireService(content: HireContent, pageUrl: string) {
   return {
     '@type': 'Service',
     name: content.meta.title,
-    serviceType: 'Dedicated product design (UI/UX)',
+    serviceType: content.schema?.serviceType ?? 'Dedicated product design (UI/UX)',
     description: content.meta.description,
     url: pageUrl,
     inLanguage: content.lang,
@@ -40,7 +40,7 @@ export function hireService(content: HireContent, pageUrl: string) {
           '@type': 'PriceSpecification',
           minPrice: pkg.priceFrom,
           priceCurrency: pkg.currency,
-          unitText: 'MON',
+          ...(content.schema ? (content.schema.unitText ? { unitText: content.schema.unitText } : {}) : { unitText: 'MON' }),
         },
         url: pageUrl,
       })),

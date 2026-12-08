@@ -28,6 +28,7 @@ export const GET: APIRoute = async ({ site }) => {
     `- [Services](${base}/services/): ${servicesMeta.summary}`,
     `- [Blog](${base}/blog/): Articles on product design, service design and strategy`,
     `- [Hire](${base}/hire/): Hire Herru Adi directly as a dedicated product designer, monthly packages (page is in Indonesian)`,
+    `- [Jasa Website & Aplikasi](${base}/jasa-website/): Website and small business web apps, designed and built by Herru Adi, fixed project packages for Indonesian SMEs (page is in Indonesian)`,
     `- [Contact](${base}/contact/): How to start a conversation`,
     '',
     '## Articles',

@@ -1346,3 +1346,40 @@
 .h-form .h-head {
   margin-bottom: 0;
 }
+
+/* Three-package layout (/jasa-website): one row of three on desktop and
+   small laptops, stacked below 900px so cards never get cramped. */
+.h-pkgs.h-pkgs--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .h-pkgs.h-pkgs--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Portfolio cards with transparent mockup thumbnails (/jasa-website).
+   The thumb sits on a theme-aware surface so one PNG works in light and dark. */
+.h-card-thumb {
+  background: var(--bg2, var(--bg));
+}
+.h-card-badge {
+  align-self: flex-start;
+  margin-bottom: 4px;
+  padding: 3px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink2);
+}
+.h-cards.h-cards--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1100px) {
+  .h-cards.h-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .h-cards.h-cards--3 { grid-template-columns: 1fr; }
+}

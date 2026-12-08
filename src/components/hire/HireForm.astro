@@ -15,6 +15,6 @@ const { form } = content;
       <p class="h-label">{form.eyebrow}</p>
       <h2 id="hire-form" class="h-h2 reveal">{form.title}</h2>
     </div>
-    <InquiryForm page="hire" offers={form.offers} defaultOffer={form.defaultOffer} copy={form.copy} />
+    <InquiryForm page={content.page ?? 'hire'} offers={form.offers} defaultOffer={form.defaultOffer} copy={form.copy} />
   </div>
 </section>
