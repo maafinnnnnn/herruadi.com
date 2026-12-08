@@ -15,7 +15,11 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 
 export const jasaId: HireContent = {
   page: 'jasa',
-  testimonials: true,
+  testimonials: {
+    eyebrow: 'Kata klien',
+    title: 'Kata founder yang pernah kerja bareng saya',
+    lead: 'Ulasan asli, ditulis langsung oleh mereka dalam bahasa Inggris. Klik nama atau logonya untuk cek sendiri.',
+  },
   schema: { serviceType: 'Jasa pembuatan website dan aplikasi web' },
   lang: 'id',
   ogLocale: 'id_ID',

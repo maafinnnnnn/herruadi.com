@@ -15,8 +15,10 @@ interface Props {
   linked?: boolean;
   /** GA4 `page` parameter sent with the link's cta_click. */
   trackPage?: string;
+  /** Screen-reader hint for the outbound links, in the page's language. */
+  newTabLabel?: string;
 }
-const { linked = false, trackPage } = Astro.props;
+const { linked = false, trackPage, newTabLabel = '(opens in a new tab)' } = Astro.props;
 
 // Initials for the avatar fallback (no photo, on purpose or missing).
 const initials = (name: string, company: string) =>
@@ -40,7 +42,7 @@ const quotes = testimonials.items.map((t) => ({
             rel="noopener noreferrer"
             data-testimonial-link={t.company}
             data-page={trackPage}
-            aria-label={`${t.company} (opens in a new tab)`}
+            aria-label={`${t.company} ${newTabLabel}`}
           >
             {t.logo ? (
               <Image src={t.logo} alt={t.company} height={20} loading="lazy" decoding="async" class="svc-quote-logo-img" />
@@ -88,7 +90,7 @@ const quotes = testimonials.items.map((t) => ({
               <svg class="svc-quote-ext" width="12" height="12" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5h8v8M15 5L5 15" /></svg>
             </span>
             <span class="svc-quote-role">{t.title}, {t.company}</span>
-            <span class="svc-quote-sr">(opens in a new tab)</span>
+            <span class="svc-quote-sr">{newTabLabel}</span>
           </a>
         ) : (
           <p>

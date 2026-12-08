@@ -7,7 +7,7 @@ import HirePricing from './HirePricing.astro';
 import HireVersus from './HireVersus.astro';
 import HireProof from './HireProof.astro';
 import Testimonials from '../Testimonials.astro';
-import { SHOW_TESTIMONIALS, testimonials } from '../../config/services';
+import { SHOW_TESTIMONIALS } from '../../config/services';
 import HireProcess from './HireProcess.astro';
 import HireFaq from './HireFaq.astro';
 import HireForm from './HireForm.astro';
@@ -45,9 +45,11 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
     {content.testimonials && SHOW_TESTIMONIALS && (
       <section class="h-section" aria-labelledby="hire-quotes">
         <div class="h-head">
-          <h2 id="hire-quotes" class="h-h2 reveal">{testimonials.title}</h2>
+          <p class="h-label">{content.testimonials.eyebrow}</p>
+          <h2 id="hire-quotes" class="h-h2 reveal">{content.testimonials.title}</h2>
+          {content.testimonials.lead && <p class="h-lead reveal">{content.testimonials.lead}</p>}
         </div>
-        <Testimonials linked trackPage="jasa-website" />
+        <Testimonials linked trackPage="jasa-website" newTabLabel={content.ui.newTab} />
       </section>
     )}
     <HireProcess content={content} />
