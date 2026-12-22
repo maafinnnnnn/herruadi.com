@@ -183,6 +183,32 @@ const quotes = quotesContent && { ...quotesContent, trackPage: isJasa ? 'jasa-we
       .forEach((el) => blockIo.observe(el));
   }
 
+  // Opening a #section link directly: the browser jumps while the page can
+  // still change height above the target (web fonts, the display type fit,
+  // the collapsible compare table and FAQ), which can leave the visitor a
+  // section too low. Line the target up again once things have settled, unless
+  // the visitor has already started moving. Reloads and back/forward keep the
+  // browser's own scroll position.
+  const target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+  if (target && (!nav || nav.type === 'navigate')) {
+    let moved = false;
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((type) =>
+      addEventListener(type, () => (moved = true), { once: true, passive: true })
+    );
+    const loaded = new Promise<void>((resolve) => {
+      if (document.readyState === 'complete') resolve();
+      else addEventListener('load', () => resolve(), { once: true });
+    });
+    loaded
+      .then(() => document.fonts?.ready)
+      // Longer than the 350ms collapse transition.
+      .then(() => new Promise((resolve) => setTimeout(resolve, 450)))
+      .then(() => {
+        if (!moved) target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      });
+  }
+
   // Display type: size the longer line to the column once the font is ready.
   // The server-rendered --h-fit value is the fallback until then.
   const display = document.querySelector<HTMLElement>('[data-fit-display]');
