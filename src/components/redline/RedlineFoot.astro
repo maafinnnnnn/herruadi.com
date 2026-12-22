@@ -1,6 +1,11 @@
 ---
 import { socialLinks } from '../../config/social';
 
+interface Props {
+  hideServices?: boolean;
+}
+const { hideServices = false } = Astro.props;
+
 const year = new Date().getFullYear();
 
 // Only platforms we have a footer icon for render here; adding an
@@ -41,8 +46,12 @@ const footerSocialLinks = order.map((name) => {
         <span class="sep">·</span>
         <a href="/blog/">Blog</a>
         <span class="sep">·</span>
-        <a href="/services/">Services</a>
-        <span class="sep">·</span>
+        {!hideServices && (
+          <>
+            <a href="/services/">Services</a>
+            <span class="sep">·</span>
+          </>
+        )}
         <a href="/contact/">Contact</a>
       </nav>
     </div>

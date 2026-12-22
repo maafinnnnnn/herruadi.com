@@ -25,9 +25,13 @@ export interface InquiryFormCopy {
     contact: string;
     offer: string;
     message: string;
-    /** Omit to hide the "based in Indonesia" checkbox. */
-    indonesia?: string;
   };
+  /** Extra optional "when do you need to start" select. Omit to hide it. */
+  startDate?: { label: string; placeholder: string; options: string[] };
+  /** Makes the message field optional. */
+  messageOptional?: boolean;
+  /** Label of the WhatsApp link shown when sending fails. */
+  errorWa: string;
   contactPlaceholder: string;
   messagePlaceholder: string;
   submit: string;

@@ -1,7 +1,9 @@
 ---
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import { socialLinks } from '../config/social';
-import { WEB3FORMS_KEY } from '../config/site';
+import { WEB3FORMS_KEY, waUrl } from '../config/site';
+
+const whatsappHref = waUrl('Hi Herru, I tried the contact form on your website and would like to chat.');
 
 const expectations = [
   "I'll respond within 1-2 business days",
@@ -125,7 +127,10 @@ const contactSocialLinks = order.map((name) => {
         <div class="submit-row">
           <button type="submit" class="sig-link" id="contact-submit">Send message →</button>
           <p class="form-footnote">Powered by Web3Forms</p>
-          <p id="form-error" class="form-error" role="alert" hidden></p>
+          <p id="form-error" class="form-error" role="alert" hidden>
+            Couldn't send, sorry. Try again, email hello@herruadi.com, or
+            <a href={whatsappHref} target="_blank" rel="noopener noreferrer">message me on WhatsApp</a>.
+          </p>
         </div>
       </form>
 
@@ -138,7 +143,7 @@ const contactSocialLinks = order.map((name) => {
 </RedlineLayout>
 
 <script>
-  import { submitToWeb3Forms } from '../lib/client/web3forms';
+  import { submitToWeb3Forms, track } from '../lib/client/web3forms';
 
   const form = document.getElementById('contact-form') as HTMLFormElement | null;
   const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
@@ -157,8 +162,8 @@ const contactSocialLinks = order.map((name) => {
       await submitToWeb3Forms(new FormData(form));
       form.hidden = true;
       if (successBox) successBox.hidden = false;
+      track('generate_lead', { form_page: 'contact' });
     } catch (err) {
-      errorBox.textContent = "Couldn't send, sorry. Try again, or email me directly.";
       errorBox.hidden = false;
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send message →';

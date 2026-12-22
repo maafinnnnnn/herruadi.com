@@ -23,6 +23,9 @@ interface Props {
 }
 const { content, ogImage } = Astro.props;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
+const isJasa = content.page === 'jasa';
+const quotesContent = SHOW_TESTIMONIALS ? content.testimonials : undefined;
+const quotes = quotesContent && { ...quotesContent, trackPage: isJasa ? 'jasa-website' : 'hire' };
 ---
 
 <RedlineLayout
@@ -32,6 +35,7 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
   image={ogImage}
   lang={content.lang}
   locale={content.ogLocale}
+  hideServices
 >
   <script is:inline slot="head">document.documentElement.classList.add('hire-js');</script>
   <StructuredData schema={hireSchemas(content, pageUrl)} />
@@ -39,17 +43,27 @@ const pageUrl = new URL(Astro.url.pathname, Astro.site).toString();
   <div class="hire" data-hire data-track-page={content.page ?? 'hire'}>
     <HireHero content={content} />
     <HireAudience content={content} />
+    {!isJasa && quotes && (
+      <section class="h-section" aria-labelledby="hire-quotes">
+        <div class="h-head">
+          <p class="h-label">{quotes.eyebrow}</p>
+          <h2 id="hire-quotes" class="h-h2 reveal">{quotes.title}</h2>
+          {quotes.lead && <p class="h-lead reveal">{quotes.lead}</p>}
+        </div>
+        <Testimonials linked trackPage={quotes.trackPage} newTabLabel={content.ui.newTab} />
+      </section>
+    )}
     <HirePricing content={content} />
     <HireVersus content={content} />
     <HireProof content={content} />
-    {content.testimonials && SHOW_TESTIMONIALS && (
+    {isJasa && quotes && (
       <section class="h-section" aria-labelledby="hire-quotes">
         <div class="h-head">
-          <p class="h-label">{content.testimonials.eyebrow}</p>
-          <h2 id="hire-quotes" class="h-h2 reveal">{content.testimonials.title}</h2>
-          {content.testimonials.lead && <p class="h-lead reveal">{content.testimonials.lead}</p>}
+          <p class="h-label">{quotes.eyebrow}</p>
+          <h2 id="hire-quotes" class="h-h2 reveal">{quotes.title}</h2>
+          {quotes.lead && <p class="h-lead reveal">{quotes.lead}</p>}
         </div>
-        <Testimonials linked trackPage="jasa-website" newTabLabel={content.ui.newTab} />
+        <Testimonials linked trackPage={quotes.trackPage} newTabLabel={content.ui.newTab} />
       </section>
     )}
     <HireProcess content={content} />

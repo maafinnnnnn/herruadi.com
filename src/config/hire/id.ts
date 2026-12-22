@@ -7,6 +7,11 @@ import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 // Everything else follows the brief word for word.
 
 export const hireId: HireContent = {
+  testimonials: {
+    eyebrow: 'Kata klien',
+    title: 'Kata founder yang pernah kerja bareng saya',
+    lead: 'Ulasan asli, ditulis langsung oleh mereka dalam bahasa Inggris. Klik nama atau logonya untuk cek sendiri.',
+  },
   lang: 'id',
   ogLocale: 'id_ID',
   roleLabel: 'Product Designer (UI/UX)',
@@ -37,7 +42,7 @@ export const hireId: HireContent = {
     choosePackage: 'Pilih paket ini',
     compareShow: 'Lihat perbandingan lengkap',
     compareHide: 'Sembunyikan perbandingan',
-    stickyCta: 'Ceritakan kebutuhanmu',
+    stickyCta: 'Tanya ketersediaan',
     email: 'Email',
   },
 
@@ -46,7 +51,7 @@ export const hireId: HireContent = {
     word: 'Designer',
     headline: 'Pengalaman 9+ tahun dengan tarif mid-level. Tanpa margin outsourcing, tanpa beban BPJS dan THR.',
     sub: 'Saya product designer (UI/UX) dengan 9+ tahun pengalaman yang bisa kamu rekrut langsung per bulan, tanpa outsourcing.',
-    primaryCta: 'Ceritakan kebutuhanmu →',
+    primaryCta: 'Tanya ketersediaan →',
     secondaryCta: 'Lihat portfolio',
     proof: '9+ tahun · SaaS, fintech, enterprise',
     modelNote: 'Kontrak dedicated per bulan, bukan lowongan karyawan full-time.', // DRAFT wording of a brief requirement
@@ -262,7 +267,7 @@ export const hireId: HireContent = {
         direct: 'Belum, invoice pribadi dengan kontrak tertulis',
       },
     ],
-    cta: 'Ceritakan kebutuhanmu →',
+    cta: 'Tanya ketersediaan →',
   },
 
   proof: {
@@ -332,7 +337,7 @@ export const hireId: HireContent = {
         body: 'Prototyping cepat dengan AI tools untuk memvalidasi ide sebelum masuk ke pengembangan.', // DRAFT tail clause
       },
     ],
-    cta: 'Ceritakan kebutuhanmu →',
+    cta: 'Tanya ketersediaan →',
   },
 
   // DRAFT: lead and the one-line body of each step
@@ -402,13 +407,13 @@ export const hireId: HireContent = {
     ],
     cardTitle: 'Masih ada pertanyaan?',
     cardBody: 'Chat langsung, biasanya dibalas di hari yang sama di jam kerja.',
-    cardCta: 'Ceritakan kebutuhanmu →',
+    cardCta: 'Tanya ketersediaan →',
   },
 
   closing: {
     title: 'Siap mulai?',
     lead: 'Ceritakan kebutuhan tim kamu. Biasanya dibalas di hari yang sama di jam kerja.',
-    primaryCta: 'Ceritakan kebutuhanmu →',
+    primaryCta: 'Tanya ketersediaan →',
     secondaryCta: 'Kirim email',
   },
 
@@ -425,14 +430,21 @@ export const hireId: HireContent = {
       labels: {
         name: 'Nama',
         contact: 'Kamu enaknya dihubungi lewat mana?',
-        offer: 'Paket',
-        message: 'Ceritakan singkat kebutuhan tim kamu',
+        offer: 'Paket (opsional)',
+        message: 'Ceritakan singkat kebutuhan tim kamu (opsional)',
       },
+      startDate: {
+        label: 'Butuh mulai kapan? (opsional)',
+        placeholder: 'Pilih salah satu',
+        options: ['Secepatnya', 'Bulan depan', 'Masih cari info'],
+      },
+      messageOptional: true,
+      errorWa: 'Chat lewat WhatsApp',
       contactPlaceholder: 'Email atau nomor WhatsApp',
       messagePlaceholder: 'Beberapa kalimat cukup. Produknya apa, dan butuh bantuan di bagian mana?',
       submit: 'Kirim →',
       sending: 'Mengirim…',
-      footnote: 'Nggak perlu brief lengkap. Saya balas di hari kerja yang sama atau besoknya.',
+      footnote: 'Aku balas di hari kerja yang sama atau besoknya. Belum ada komitmen apa pun.',
       success: 'Sudah saya terima. Saya baca dulu, lalu balas paling lambat 1 hari kerja.',
       error: 'Ada kendala di sisi saya. Kirim email ke hello@herruadi.com ya.',
       waPrompt: 'Lebih enak lewat WhatsApp?',

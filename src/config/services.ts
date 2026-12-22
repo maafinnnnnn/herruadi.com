@@ -149,16 +149,6 @@ export const auditStrip = {
   cta: 'Request an audit →',
 };
 
-/** Indonesian audience (Indonesian on purpose). The hero line scrolls to the
- *  block, which sits right after the "Which one fits you" table at #indonesia. */
-export const indonesia = {
-  heroLine: 'Tim di Indonesia? Ada tarif lokal →',
-  label: 'Untuk tim di Indonesia',
-  title: 'Ada tarif lokal untuk tim di Indonesia',
-  body: 'Audit, Sprint, Diagnosis, atau Design Partner, dengan scope dan harga yang disesuaikan.',
-  cta: 'Tanya tarif lokal →',
-};
-
 export const fitTable = {
   title: 'Which one fits you',
   columns: ['AI Feature Sprint', 'Design Partner', 'Service Diagnosis'],
@@ -289,10 +279,6 @@ export const faq = {
       answer:
         'The free one is a short video walkthrough I record when I spot something worth fixing in your product. The paid Product Audit is a full written diagnosis, with prioritized problems and wireframe directions your team can act on.',
     },
-    {
-      question: 'Do you offer rates for Indonesian teams?',
-      answer: "Yes. Teams based in Indonesia can ask for local rates, with scope adjusted to match. Get in touch and I'll send them over.",
-    },
   ],
 };
 
@@ -319,7 +305,6 @@ export const servicesForm: { offers: string[]; defaultOffer: string; copy: Inqui
       contact: 'How should I reach you?',
       offer: 'Offer',
       message: 'What are you trying to solve?',
-      indonesia: "I'm based in Indonesia (ask about local rates)",
     },
     contactPlaceholder: 'Email or WhatsApp number',
     messagePlaceholder: "A few sentences is enough. What's broken, and what happens if it stays that way?",
@@ -328,6 +313,7 @@ export const servicesForm: { offers: string[]; defaultOffer: string; copy: Inqui
     footnote: "No pitch deck needed. I'll reply within 2 business days.",
     success: "Got it. I'll read it properly and reply within 2 business days. If it's urgent, message me on WhatsApp.",
     error: 'Something went wrong on my side. Email me at hello@herruadi.com instead.',
+    errorWa: 'Message me on WhatsApp',
     waPrompt: 'Prefer WhatsApp?',
     waMessage: 'Hi Herru, I have a quick question about your services.',
   },
