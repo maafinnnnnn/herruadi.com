@@ -92,7 +92,7 @@ const contactSocialLinks = order.map((name) => {
 
     <!-- ─── Right column: form ──────────────────────────────────── -->
     <div>
-      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+      <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value={WEB3FORMS_KEY} />
         <input type="hidden" name="subject" value="New inquiry from herruadi.com" />
         <input type="hidden" name="from_name" value="herruadi.com contact form" />
@@ -100,12 +100,14 @@ const contactSocialLinks = order.map((name) => {
 
         <div class="form-field">
           <label for="name">Name <span class="required" aria-hidden="true">*</span></label>
-          <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your full name" />
+          <input id="name" name="name" type="text" required autocomplete="name" placeholder="Your full name" aria-describedby="name-error" />
+          <p class="field-error" id="name-error" data-error-text="Please enter your name." hidden></p>
         </div>
 
         <div class="form-field">
           <label for="email">Email <span class="required" aria-hidden="true">*</span></label>
-          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" />
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="you@company.com" aria-describedby="email-error" />
+          <p class="field-error" id="email-error" data-error-text="Please enter your email." data-invalid-text="Please enter a valid email, like you@company.com." hidden></p>
         </div>
 
         <div class="form-field">
@@ -116,7 +118,9 @@ const contactSocialLinks = order.map((name) => {
             required
             rows="4"
             placeholder="Tell me about your product, team, and where you're at right now..."
+            aria-describedby="project-error"
           ></textarea>
+          <p class="field-error" id="project-error" data-error-text="Please tell me what you're working on." hidden></p>
         </div>
 
         <div class="form-field">
@@ -150,9 +154,44 @@ const contactSocialLinks = order.map((name) => {
   const errorBox = document.getElementById('form-error');
   const successBox = document.getElementById('form-success');
 
+  // Our own messages under each field replace the browser bubbles. Without
+  // JavaScript the native `required` / type="email" checks still apply.
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const fields = Array.from(form?.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]') ?? []);
+  if (form) form.noValidate = true;
+
+  /** Show or clear one field's message. Returns true when the field is fine. */
+  function check(field: HTMLInputElement | HTMLTextAreaElement): boolean {
+    const box = document.getElementById(`${field.id}-error`);
+    const value = field.value.trim();
+    let message = '';
+    if (!value) message = box?.dataset.errorText ?? '';
+    else if (field.type === 'email' && !EMAIL_RE.test(value)) message = box?.dataset.invalidText ?? '';
+    field.setAttribute('aria-invalid', String(Boolean(message)));
+    if (box) {
+      box.textContent = message;
+      box.hidden = !message;
+    }
+    return !message;
+  }
+
+  // Once a field has been flagged, re-check it as the visitor types.
+  fields.forEach((field) =>
+    field.addEventListener('input', () => {
+      if (field.getAttribute('aria-invalid') === 'true') check(field);
+    })
+  );
+
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!submitBtn || !errorBox) return;
+
+    const invalid = fields.filter((field) => !check(field));
+    if (invalid.length) {
+      errorBox.hidden = true;
+      invalid[0].focus();
+      return;
+    }
 
     errorBox.hidden = true;
     submitBtn.disabled = true;

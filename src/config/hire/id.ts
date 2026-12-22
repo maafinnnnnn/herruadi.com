@@ -444,7 +444,7 @@ export const hireId: HireContent = {
       messagePlaceholder: 'Beberapa kalimat cukup. Produknya apa, dan butuh bantuan di bagian mana?',
       submit: 'Kirim →',
       sending: 'Mengirim…',
-      footnote: 'Aku balas di hari kerja yang sama atau besoknya. Belum ada komitmen apa pun.',
+      footnote: 'Saya balas di hari kerja yang sama atau besoknya. Belum ada komitmen apa pun.',
       success: 'Sudah saya terima. Saya baca dulu, lalu balas paling lambat 1 hari kerja.',
       error: 'Ada kendala di sisi saya. Kirim email ke hello@herruadi.com ya.',
       waPrompt: 'Lebih enak lewat WhatsApp?',

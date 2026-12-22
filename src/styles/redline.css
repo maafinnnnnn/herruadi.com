@@ -1185,6 +1185,12 @@ button.sig-link {
   color: var(--acc-ink);
   margin-top: 14px;
 }
+.field-error {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--acc-ink);
+  margin-top: 8px;
+}
 .form-error a {
   text-decoration: underline;
   text-underline-offset: 3px;
