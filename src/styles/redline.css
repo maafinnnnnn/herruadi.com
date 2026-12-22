@@ -1185,6 +1185,10 @@ button.sig-link {
   color: var(--acc-ink);
   margin-top: 14px;
 }
+.form-error a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .botcheck {
   position: absolute;
   left: -9999px;

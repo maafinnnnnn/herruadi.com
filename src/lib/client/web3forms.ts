@@ -24,3 +24,19 @@ export function track(name: string, params: Record<string, unknown> = {}): void 
     (window as unknown as { gtag?: Gtag }).gtag?.('event', name, params);
   } catch (_) {}
 }
+
+/** One delegated listener for every WhatsApp link on the site. Sends only the
+ *  page key and the selected offer, never anything the visitor typed. */
+export function initWhatsappTracking(): void {
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest('a[href^="https://wa.me/"]');
+    if (!link) return;
+    const inquiry =
+      link.closest<HTMLElement>('[data-inquiry]') ?? document.querySelector<HTMLElement>('[data-inquiry="inline"]');
+    const offer = inquiry?.querySelector<HTMLSelectElement>('[data-offer-select]')?.value;
+    track('whatsapp_click', {
+      page: inquiry?.dataset.page ?? (location.pathname.replace(/^\/|\/$/g, '') || 'home'),
+      ...(offer ? { offer } : {}),
+    });
+  });
+}

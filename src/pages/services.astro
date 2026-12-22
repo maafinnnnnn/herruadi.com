@@ -15,7 +15,6 @@ import {
   fit,
   offers,
   auditStrip,
-  indonesia,
   fitTable,
   process,
   proof,
@@ -102,9 +101,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           <a class="sig-link" href="#start" data-form-cta data-offer={OFFERS.sprint} data-cta="hero">{hero.primaryCta}</a>
           <a class="svc-textlink" href="#ways">{hero.secondaryCta}</a>
         </div>
-        <p class="svc-local" lang="id">
-          <a href="#indonesia">{indonesia.heroLine}</a>
-        </p>
       </div>
       <aside class="hero-side">
         {hero.side.map((item) => (
@@ -178,7 +174,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       ))}
     </div>
 
-    <div class="svc-audit" aria-labelledby="svc-audit-title">
+    <div class="svc-audit svc-anchor" id="audit" aria-labelledby="svc-audit-title">
       <div class="svc-audit-head">
         <p class="eyebrow">{auditStrip.label}</p>
         <h3 class="svc-audit-title" id="svc-audit-title">{auditStrip.title}</h3>
@@ -209,14 +205,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
           ))}
         </tbody>
       </table>
-    </div>
-    <div class="svc-id svc-anchor" id="indonesia" lang="id" aria-labelledby="svc-id-title">
-      <div>
-        <p class="eyebrow">{indonesia.label}</p>
-        <h3 class="svc-id-title" id="svc-id-title">{indonesia.title}</h3>
-        <p class="svc-id-body">{indonesia.body}</p>
-      </div>
-      <a class="sig-link svc-id-cta" href="#start" data-form-cta data-offer={OFFERS.unsure} data-indonesia data-cta="indonesia">{indonesia.cta}</a>
     </div>
   </section>
 
@@ -305,6 +293,10 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     </div>
   </section>
 
+  <p class="svc-id-note" lang="id">
+    Bisnis kamu di Indonesia? <a href="/jasa-website/">Lihat halaman ini</a>
+  </p>
+
   <InquiryModal page="services" {...servicesForm} title={servicesModal.title} closeLabel={servicesModal.close} />
 </RedlineLayout>
 
@@ -321,26 +313,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     margin-top: 18px;
     max-width: 16ch;
   }
-  .svc-local {
-    margin-top: 18px;
-    font-size: 14.5px;
-    color: var(--ink2);
-  }
-  .svc-local a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: underline;
-    text-decoration-color: var(--acc);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
-  }
-  .svc-local a:hover {
-    color: var(--acc-ink);
-  }
-  /* Smooth in-page jumps (hero to #indonesia / #ways), unless reduced motion. */
+  /* Smooth in-page jumps (hero to #ways), unless reduced motion. */
   @media (prefers-reduced-motion: no-preference) {
     :global(html:has(.svc-hero)) {
       scroll-behavior: smooth;
@@ -552,48 +525,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
 
   /* ---------- 4. table ---------- */
-  /* Indonesian audience block: tinted, bordered, smaller than an offer card. */
-  .svc-id {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px 32px;
-    max-width: 860px;
-    margin-top: 28px;
-    padding: 22px 24px;
-    border: 1.5px solid var(--acc);
-    border-radius: 8px;
-    background: color-mix(in oklab, var(--acc) 8%, transparent);
-  }
-  .svc-id > div {
-    flex: 1 1 380px;
-  }
-  .svc-id-title {
-    font-family: var(--sans);
-    font-stretch: 70%;
-    font-weight: 850;
-    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
-    line-height: 1;
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-  .svc-id-body {
-    margin-top: 10px;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--ink2);
-  }
-  .svc-id-cta {
-    min-height: 52px;
-    font-size: 16px;
-    white-space: nowrap;
-  }
-  @media (max-width: 560px) {
-    .svc-id-cta {
-      width: 100%;
-    }
-  }
   .svc-table-wrap {
     overflow-x: auto;
     border-top: 2px solid var(--rule-strong);
@@ -822,6 +753,22 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     line-height: 1.65;
     color: var(--ink2);
     max-width: 68ch;
+  }
+
+  .svc-id-note {
+    padding: 20px 0;
+    font-size: 14px;
+    color: var(--ink2);
+  }
+  .svc-id-note a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
   }
 
   /* ---------- 8. closing ---------- */

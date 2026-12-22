@@ -377,6 +377,7 @@ export const jasaId: HireContent = {
       footnote: 'Gratis dan tanpa kewajiban. Saya balas di hari kerja yang sama atau besoknya.',
       success: 'Sudah saya terima. Saya baca dulu, lalu balas paling lambat 1 hari kerja.',
       error: 'Ada kendala di sisi saya. Kirim email ke hello@herruadi.com atau chat WhatsApp ya.',
+      errorWa: 'Chat lewat WhatsApp',
       waPrompt: 'Lebih enak lewat WhatsApp?',
       waMessage: 'Halo Herru, saya lihat halaman jasa website kamu. Saya mau konsultasi soal website/aplikasi untuk bisnis saya.',
     },

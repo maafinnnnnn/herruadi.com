@@ -4,9 +4,9 @@
 // Same fields, styling and Web3Forms wiring as /contact; copy comes in as props.
 //
 // Any link with `data-form-cta` opens the modal (or, if a page has no modal,
-// scrolls to its `href="#<section id>"`) and preselects `data-offer`, plus the
-// Indonesia checkbox when `data-indonesia` is set.
-// Tracking: cta_click (on open), generate_lead (either form), whatsapp_click.
+// scrolls to its `href="#<section id>"`) and preselects `data-offer`.
+// Tracking: cta_click (on open), generate_lead (either form, only after
+// Web3Forms confirms). whatsapp_click is handled site-wide by the layout.
 import { CONTACT_EMAIL, WEB3FORMS_KEY, waUrl, type InquiryFormCopy } from '../config/site';
 
 interface Props {
@@ -63,22 +63,30 @@ const uid = `inq-${page}-${variant}`;
       </div>
     </div>
 
-    <div class="form-field">
-      <label for={`${uid}-message`}>{copy.labels.message} <span class="required" aria-hidden="true">*</span></label>
-      <textarea id={`${uid}-message`} name="message" required rows="4" placeholder={copy.messagePlaceholder}></textarea>
-    </div>
-
-    {copy.labels.indonesia && (
-      <label class="form-check">
-        <input type="checkbox" name="indonesia" value="Yes" data-indonesia-check />
-        <span>{copy.labels.indonesia}</span>
-      </label>
+    {copy.startDate && (
+      <div class="form-field">
+        <label for={`${uid}-start`}>{copy.startDate.label}</label>
+        <div class="select-wrap">
+          <select id={`${uid}-start`} name="start_date">
+            <option value="">{copy.startDate.placeholder}</option>
+            {copy.startDate.options.map((option) => <option value={option}>{option}</option>)}
+          </select>
+        </div>
+      </div>
     )}
+
+    <div class="form-field">
+      <label for={`${uid}-message`}>{copy.labels.message} {!copy.messageOptional && <span class="required" aria-hidden="true">*</span>}</label>
+      <textarea id={`${uid}-message`} name="message" required={!copy.messageOptional} rows="4" placeholder={copy.messagePlaceholder}></textarea>
+    </div>
 
     <div class="submit-row">
       <button type="submit" class="sig-link" data-submit>{copy.submit}</button>
       <p class="form-footnote">{copy.footnote}</p>
-      <p class="form-error" role="alert" hidden data-error>{copy.error}</p>
+      <p class="form-error" role="alert" hidden data-error>
+        {copy.error}{' '}
+        <a href={waUrl(copy.waMessage)} target="_blank" rel="noopener noreferrer">{copy.errorWa}</a>
+      </p>
     </div>
   </form>
 
@@ -101,13 +109,11 @@ const uid = `inq-${page}-${variant}`;
   const modal = document.querySelector<HTMLDialogElement>('dialog[data-inquiry-modal]');
   const inlineRoot = document.querySelector<HTMLElement>('[data-inquiry="inline"]');
 
-  /** Preselect the offer (and Indonesia box) a CTA asked for. Returns the chosen offer. */
+  /** Preselect the offer a CTA asked for. Returns the chosen offer. */
   function preselect(root: HTMLElement, cta: HTMLElement): string | undefined {
     const offer = cta.dataset.offer;
     const select = root.querySelector<HTMLSelectElement>('[data-offer-select]');
     if (select && offer && Array.from(select.options).some((o) => o.value === offer)) select.value = offer;
-    const indo = root.querySelector<HTMLInputElement>('[data-indonesia-check]');
-    if (indo && cta.hasAttribute('data-indonesia')) indo.checked = true;
     return select?.value ?? offer;
   }
 
@@ -164,7 +170,7 @@ const uid = `inq-${page}-${variant}`;
     });
   }
 
-  // ---------- CTA + WhatsApp clicks ----------
+  // ---------- CTA clicks ----------
   document.addEventListener('click', (event) => {
     const target = event.target as Element | null;
 
@@ -182,16 +188,6 @@ const uid = `inq-${page}-${variant}`;
       track('cta_click', { offer, page: inlineRoot.dataset.page, cta_id: cta.dataset.cta });
       section.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
       history.replaceState(null, '', cta.hash);
-      return;
-    }
-
-    const wa = target?.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]');
-    if (wa) {
-      const root = wa.closest<HTMLElement>('[data-inquiry]') ?? inlineRoot;
-      track('whatsapp_click', {
-        page: root?.dataset.page,
-        offer: root?.querySelector<HTMLSelectElement>('[data-offer-select]')?.value,
-      });
     }
   });
 
@@ -217,9 +213,6 @@ const uid = `inq-${page}-${variant}`;
       const contact = String(data.get('contact') ?? '').trim();
       if (EMAIL_RE.test(contact)) data.set('replyto', contact);
 
-      const indoBox = form.querySelector<HTMLInputElement>('[data-indonesia-check]');
-      if (indoBox) data.set('indonesia', indoBox.checked ? 'Yes' : 'No');
-
       button.disabled = true;
       button.textContent = form.dataset.sending ?? idleLabel;
 
@@ -232,7 +225,7 @@ const uid = `inq-${page}-${variant}`;
           offer,
           page: root.dataset.page,
           form_location: root.dataset.inquiry,
-          ...(indoBox ? { indonesia: indoBox.checked } : {}),
+          form_page: root.dataset.page,
         });
       } catch (_) {
         errorBox.hidden = false;
