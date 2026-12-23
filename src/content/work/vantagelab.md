@@ -1,8 +1,8 @@
 ---
 title: VantageLab
 label: AI Crypto Dashboard · Solo Designer
-oneliner: Making sense of crypto market noise for a first-time designer in the blockchain space who refused to let complexity win.
-summary: "An AI-powered crypto dashboard for a UK startup. I was the only designer, from ideation to launch, and new to crypto."
+oneliner: "Crypto market data, turned into what's happening, why, and what to do next."
+summary: "An AI-powered crypto dashboard for a UK startup. I was the only designer, through to launch, and new to crypto."
 updatedDate: 2026-12-23
 tags:
   - AI

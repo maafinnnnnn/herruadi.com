@@ -65,8 +65,7 @@ Logos (in order of impact):
 ```
 Label:    F&B SaaS · Senior UI/UX Designer
 Title:    AYCE
-One-liner: Turning the chaos of kitchen operations into a system
-           so simple, it runs itself.
+One-liner: From an investor pitch to a product for real kitchens.
 Tags:     SaaS · Operations Design · 0-to-1
 URL:      /work/ayce
 ```
@@ -75,8 +74,7 @@ URL:      /work/ayce
 ```
 Label:    Property Management System · Product Design Lead
 Title:    Hoteely
-One-liner: Transforming hotel management chaos
-           into one clean, intuitive screen.
+One-liner: One hotel system, designed around what each role does next.
 Tags:     Enterprise · Dashboard Design · Middle East
 URL:      /work/hoteely
 ```
@@ -85,9 +83,7 @@ URL:      /work/hoteely
 ```
 Label:    AI Crypto Dashboard · Solo Designer
 Title:    Vantagelab
-One-liner: Making sense of crypto market noise — for a first-time
-           designer in the blockchain space who refused to
-           let complexity win.
+One-liner: Crypto market data, turned into what's happening, why, and what to do next.
 Tags:     AI · Data Visualization · UK Client
 URL:      /work/vantagelab
 ```
@@ -165,8 +161,8 @@ The switch wasn't planned. But once I crossed over,
 I never looked back.
 
 Nine years later, what keeps me here isn't the craft —
-it's the impact. A product I designed helping a kitchen
-run smoother. An app that actually solves someone's real
+it's the impact. A kitchen system that went from an idea
+to a real pilot. An app that actually solves someone's real
 problem. An agency that lands a client because the work
 looked and felt right. Small ripples, maybe. But ripples matter.
 

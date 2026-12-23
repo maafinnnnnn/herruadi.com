@@ -1,7 +1,7 @@
 ---
 title: AYCE
 label: F&B SaaS · Senior UI/UX Designer
-oneliner: Turning the chaos of kitchen operations into a system so simple, it runs itself.
+oneliner: "From an investor pitch to a product for real kitchens."
 summary: "AYCE started as an idea. The first version existed to win over investors. Once it did, I redesigned it into a product for real kitchens, now in pilot with restaurants in Brunei."
 updatedDate: 2026-12-23
 tags:
@@ -9,6 +9,7 @@ tags:
   - Operations Design
   - 0-to-1
 featured: true
+status: In pilot
 order: 1
 gradient: 'linear-gradient(135deg, #FF6B35 0%, #F7931E 100%)'
 thumb: /images/uploads/Thumb-Cover.png
