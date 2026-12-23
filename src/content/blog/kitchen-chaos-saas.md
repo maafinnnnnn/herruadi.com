@@ -1,9 +1,9 @@
 ---
-title: What a kitchen chaos taught me about SaaS product design
-description: Designing AYCE's kitchen operations system taught me something no design course could. A behind-the-scenes look at operational software design.
-summary: 'AYCE''s brief was to make its kitchen management interface "cleaner," but a day embedded in a working kitchen revealed the real issue: the software asked staff to make micro-decisions at the exact moments they had the least bandwidth. The fix reframed the problem from adding capability to removing decisions. That field research became the foundation for AYCE''s redesign.'
+title: "The design that won investors wasn't ready for the kitchen"
+description: "AYCE started as an idea, and its first design had one job: help investors understand it. Once that worked, I redesigned it for real kitchens. This is why a pitch version and a working version need different designs."
+summary: "AYCE started as an idea, and its first design had one job: help investors understand it. Once that worked, I redesigned it for real kitchens. This is why a pitch version and a working version need different designs."
 pubDate: 2026-09-12
-updatedDate: ''
+updatedDate: 2026-12-23
 category: Field Notes
 tags:
   - field-notes
@@ -14,60 +14,50 @@ heroImage: /images/uploads/Hero.png
 heroImageAlt: in the busy kitchen
 ---
 
-Before I designed a single screen for AYCE, I spent a day standing in a working restaurant kitchen during the lunch service rush.
+When I joined AYCE, it was still an idea: one system for a restaurant's menu, ingredients, prep, stock and purchases.
 
-It was louder than I expected. Hotter. More chaotic. And more instructive than anything I could have learned from a product brief.
+The first version had one job. It had to help investors understand the product. It did that. Then came the harder part: turning it into something a restaurant could actually use.
 
-Orders came in simultaneously from three different channels. The kitchen staff communicated in a shorthand that had evolved over years of working together. It was a language of nods and numbers that was invisible to anyone new. The manager moved between stations holding a tablet in one hand and having a conversation with a server while checking inventory on a different device with the other. Every decision was made in seconds. Every mistake had a cost that rippled across the whole operation. The margin for error was effectively zero.
+## Two versions, two jobs
 
-I went in expecting to understand the software requirements. What I actually learned was a principle that has changed how I think about every SaaS product I've worked on since: **operational software isn't about adding capability. It's about removing decisions.**
+A pitch version has to explain an idea. Someone presents it, answers questions, and fills in the gaps.
 
-## What the Brief Said and What the Problem Actually Was
+A working product has nobody standing next to it. It has to help a person decide what to do next, on its own.
 
-When AYCE first briefed me, the ask was familiar: make the kitchen management interface cleaner and more intuitive. Standard design brief language. The kind of sentence that sounds clear but means almost nothing until you've seen the actual context it's used in.
+That's why I didn't treat the redesign as a cleanup. Making the pitch version prettier would have given us a prettier pitch.
 
-I accepted the brief and then immediately questioned its framing.
+## Follow the data first
 
-"Clean" is a design output. "Intuitive" is another way of saying "I want people to stop complaining about it." Neither tells you anything about what's actually going wrong, or why. So before I designed anything, I spent two days just watching and asking. Following staff through their shifts. Counting the number of times someone had to look away from what they were doing to interact with the software. Noting the moments of visible frustration. The pauses, the repeated taps, the times someone called across the kitchen for help navigating a flow.
+Before redesigning any screen, I traced how things move. Ingredients become prep items. Prep becomes stock. Stock gets purchased again.
 
-What I found wasn't what I expected. The interface wasn't especially ugly. It wasn't even that confusing in isolation. Sitting with it on a slow afternoon, you could figure it out. The problem only revealed itself when you watched someone using it under real conditions, during a rush, when five things needed attention simultaneously and you had ten seconds to deal with each of them.
+On a sitemap, those look like separate menus. In practice they're one chain. If an early number is wrong, everything after it is wrong too.
 
-The software was asking staff to make micro-decisions at exactly the moments when they had the least mental bandwidth available to make them.
+## The screen that taught me the most
 
-![Decision fatigue in operations](/images/uploads/unsplash_JCHlsKSgbSk.png)
+Menu Performance shows which dishes sell and which ones make money.
 
-## The Anatomy of Decision Fatigue in Operations
+The earlier version put every dish on a scatter plot, split into Stars, Plowhorses, Puzzles and Dogs. It's an established way to analyse a menu, and it looks smart. But you have to learn the model before you can read the screen.
 
-Every screen had three options where one definitive action would have done. Every flow required a confirmation before another confirmation. It was a design pattern that exists to prevent errors but in practice just added friction to every single interaction. The dashboard showed fourteen pieces of information when, in the middle of service, you needed exactly one: _is there a problem right now, and if so, where?_
+In the redesign, the groups say what they mean: Top performers, Popular but low profit, Profitable but low sales, Underperforming. Each one shows its share of the menu's contribution margin. Select a group, and the list beside it shows only those dishes.
 
-The system wasn't broken in the traditional sense. It was designed for the wrong moment. It was designed for a calm user sitting at a desk with time to think, time to read, time to navigate. But the actual users were kitchen staff managing controlled chaos. Those are two completely different people in completely different cognitive states. They need completely different interfaces.
+The idea behind the data stayed the same. What changed was how much work the reader has to do.
 
-> Operational software doesn't fail because it's hard to learn. It fails because it's hard to use when you're under maximum pressure. Those are completely different design problems, and they require completely different solutions.
+## Three questions for every dashboard
 
-![The redesign principle](/images/uploads/unsplash_plxIS_ANlCI.png)
+This is the pattern I now bring to every dashboard:
 
-## The Redesign Principle That Changed Everything
+1. What is happening?
+2. Why?
+3. What do I do next?
 
-Once I understood the real problem, the redesign became clear. The question wasn't "how do we organize this information better?" It wasn't even "how do we simplify the visual design?" The actual question was: _which decisions need to happen here, by this person, at this precise moment, and which ones can we eliminate, automate, or safely defer?_
+If a screen only answers the first one, it's a report. People still have to do the thinking themselves.
 
-Most of them could be eliminated. The software was making staff manually manage things the system could track automatically. Status updates that should have been automatic required manual input. Confirmation dialogs that protected against errors that never actually occurred added three seconds to every action. Default states were wrong, which meant every interaction started from a position that required correction before anything useful could happen.
+## What I'd do next
 
-We fixed every default to reflect the most common correct state. We automated status updates that the system could infer from context. We cut every confirmation that didn't prevent a real, documented error. We rebuilt the primary view around the single thing that mattered most during active service. We moved everything else, including the reporting, the configuration, and the historical data, to secondary screens that were accessible but not competing for attention during high-demand moments.
+AYCE is in pilot with restaurants in Brunei. We didn't run a formal usability test on this screen, and that's the first thing I'd do next. Clear to me isn't the same as clear to a kitchen lead.
 
-The result was a system that kitchen staff described as "finally making sense", which, from an operational software user, is one of the highest compliments a designer can receive. It means the software stopped getting in the way of the actual work.
+## If you just won with a prototype
 
-![Operational design in practice](/images/uploads/1.1%20Data%20ready%20-%20After.png)
+Don't ship it as it is. Go screen by screen and ask: is this here to convince someone, or to help someone?
 
-## What Operational Design Actually Means in Practice
-
-Here's the principle I carry from this project into every operational product I work on now: the measure of good operational software is not how much it can do. It's how invisible it becomes during actual use.
-
-When staff stop thinking about the interface, when the software disappears into the background of the work itself, that's when it's doing its job. When the system is invisible enough that people can focus entirely on what they're actually trying to accomplish, not on navigating the tool that's supposed to help them accomplish it, that's the success state.
-
-This sounds simple. It is not. It requires a fundamental willingness to say no, to features, to screens, to options, to flexibility, in service of the specific user at the specific moment they need to act. It requires humility about what your software can and cannot do better than a person. It requires designing for the worst-case scenario, not the demo scenario.
-
-The best SaaS design doesn't impress in product demos. It disappears during real use.
-
-If your users are thinking about your UI while doing their actual work, the UI has already failed them. Design for the moment of maximum stress. Remove every decision you can. Make the correct default state obvious enough that it never needs to be chosen. It just happens.
-
-That's what a kitchen taught me about software.
+Keep the second kind. Redesign the first.

@@ -1,9 +1,9 @@
 ---
 title: Designing for crypto when you know nothing about crypto
 description: What happens when you have to design for a domain you don't understand. A story about learning fast, asking better questions, and not faking expertise.
-summary: Vantagelab needed a crypto analytics dashboard redesigned, and I knew almost nothing about on-chain data. Instead of opening Figma, I spent two weeks studying trader workflows and asking the basic questions experts had stopped asking. This piece is about treating domain ignorance as a research advantage, not a gap.
+summary: Vantagelab needed a crypto analytics dashboard redesigned, and I knew almost nothing about on-chain data. Instead of opening Figma, I started with desk research on similar products and asked the basic questions experts had stopped asking. This piece is about treating domain ignorance as a research advantage, not a gap.
 pubDate: 2026-09-12
-updatedDate: ''
+updatedDate: 2026-12-23
 category: Field Notes
 tags:
   - field-notes
@@ -26,13 +26,13 @@ Vantagelab was building an AI-powered crypto analytics dashboard for traders in 
 
 The real challenge wasn't making something look better. It was understanding what "better" actually meant to someone who lives and breathes on-chain data for a living. That's someone whose relationship with information is fundamentally different from a typical SaaS user.
 
-![Two weeks before a single frame](/images/uploads/unsplash_4UGmm3WRUoQ.png)
+![Research before a single frame](/images/uploads/unsplash_4UGmm3WRUoQ.png)
 
-## Two Weeks Before a Single Frame
+## Research Before a Single Frame
 
-Before I opened Figma, I gave myself two weeks to do nothing but understand the domain.
+Before I opened Figma, I did desk research on similar products to find my way into the domain.
 
-I read documentation. Not marketing documentation, but actual protocol documentation and trading guides. I watched experienced traders explain their workflows on video. I studied how different types of users approached the same data and arrived at completely different decisions. I had long calls with the client where I asked them to walk me through their morning routine: what do you look at first, what number tells you whether today is a good day or a bad one, what would you need to see if you had ten seconds to check the dashboard?
+I read documentation. Not marketing documentation, but actual protocol documentation and trading guides. I watched experienced traders explain their workflows on video. I compared how similar products present the same data. I had long calls with the client where I asked them to walk me through their morning routine: what do you look at first, what number tells you whether today is a good day or a bad one, what would you need to see if you had ten seconds to check the dashboard?
 
 Most designers would be embarrassed to admit they don't know the domain. I leaned into it.
 
@@ -46,7 +46,7 @@ Questions like _"why does this specific number matter and not that one?"_ or _"i
 
 Crypto dashboards have a specific and consistent problem: they show everything because they can. Every metric, every chart, every indicator running simultaneously. For a certain type of power user, someone who has spent years building mental models of what all this data means, that density can be comfortable. For anyone else, or even for that expert in a high-pressure moment, it becomes noise.
 
-The original brief was to make the interface cleaner. After sitting with real users and watching how they actually worked, the brief evolved into something more specific: _make it faster to understand what matters right now._
+The original brief was to make the interface cleaner. After the research and the conversations with the client, the brief evolved into something more specific: _make it faster to understand what matters right now._
 
 That shift, from a visual design outcome to a functional clarity goal, changed everything about how I approached the information architecture. We weren't just organizing data; we were building a decision support tool. That's a fundamentally different design problem. It changes how you think about hierarchy, how you think about primary versus secondary information, how you think about the cognitive load of each screen state.
 
