@@ -1,7 +1,7 @@
 ---
 title: Hoteely
 label: Property Management System · Product Design Lead
-oneliner: Transforming hotel management chaos into one clean, intuitive screen.
+oneliner: "One hotel system, designed around what each role does next."
 summary: "A receptionist, a housekeeper and an owner look at the same hotel and need different things from it. As Product Design Lead from May 2022 to June 2023, I designed a property management system around what each of them has to do next."
 updatedDate: 2026-12-23
 tags:

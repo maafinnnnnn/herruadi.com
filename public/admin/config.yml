@@ -74,6 +74,7 @@ collections:
       - { name: title, label: "Project Name", widget: string }
       - { name: label, label: "Role / Label", widget: string, hint: 'e.g. "F&B SaaS · Senior UI/UX Designer"' }
       - { name: oneliner, label: "One-liner", widget: text }
+      - { name: status, label: "Status", widget: string, default: "Shipped", required: false }
       - name: summary
         label: Summary
         widget: text

@@ -1,6 +1,6 @@
 ---
 title: "The design that won investors wasn't ready for the kitchen"
-description: "AYCE started as an idea, and its first design had one job: help investors understand it. Once that worked, I redesigned it for real kitchens. This is why a pitch version and a working version need different designs."
+description: "AYCE's first design won over investors. Then I redesigned it for real kitchens. Why a pitch and a working product need different designs."
 summary: "AYCE started as an idea, and its first design had one job: help investors understand it. Once that worked, I redesigned it for real kitchens. This is why a pitch version and a working version need different designs."
 pubDate: 2026-09-12
 updatedDate: 2026-12-23

@@ -28,6 +28,7 @@ const work = defineCollection({
     title: z.string(),
     label: z.string(),
     oneliner: z.string(),
+    status: z.string().optional().default('Shipped'),
     summary: z.string(),
     updatedDate: optionalDate,
     tags: z.array(z.string()),

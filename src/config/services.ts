@@ -165,7 +165,7 @@ export const process = {
   title: 'How I work',
   steps: [
     { number: '01', name: 'Diagnose.', body: 'I interrogate the brief before designing anything: who is affected, what it costs, and what "done" actually means.' },
-    { number: '02', name: 'Rebuild.', body: 'Flows, interface and spec, tested with the people who will use them.' },
+    { number: '02', name: 'Rebuild.', body: 'Flows, interface and spec, reviewed with your team before handover.' },
     { number: '03', name: 'Hand over.', body: 'Your team leaves with the reasoning, not just the files.' },
   ],
 };
