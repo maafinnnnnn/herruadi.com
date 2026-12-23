@@ -75,6 +75,8 @@ URL:      /work/ayce
 Label:    Property Management System · Product Design Lead
 Title:    Hoteely
 One-liner: One hotel system, designed around what each role does next.
+Symptom:  One product had to serve everyone, from the front desk to the owner.
+Build:    A dashboard that starts with today and what each role does next.
 Tags:     Enterprise · Dashboard Design · Middle East
 URL:      /work/hoteely
 ```
@@ -84,6 +86,8 @@ URL:      /work/hoteely
 Label:    AI Crypto Dashboard · Solo Designer
 Title:    Vantagelab
 One-liner: Crypto market data, turned into what's happening, why, and what to do next.
+Symptom:  Too much market data for new users to act on.
+Build:    Clarity, without dumbing the data down.
 Tags:     AI · Data Visualization · UK Client
 URL:      /work/vantagelab
 ```
