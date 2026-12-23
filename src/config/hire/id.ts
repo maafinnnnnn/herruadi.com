@@ -277,7 +277,7 @@ export const hireId: HireContent = {
     lead: 'Saya sudah mengerjakan produk SaaS, fintech, enterprise, dan EdTech untuk klien di Indonesia, Brunei, Singapura, UK, US, dan Arab Saudi.',
     stats: [
       { value: '9+', label: 'tahun pengalaman' },
-      { value: '30%', label: 'waktu workflow operator turun (AYCE)' },
+      { value: '6', label: 'negara asal klien' },
     ],
     portfolioTitle: 'Portfolio',
     portfolio: [
@@ -299,7 +299,7 @@ export const hireId: HireContent = {
       {
         name: 'AYCE',
         meta: 'F&B SaaS, Brunei · Senior UI/UX Designer',
-        body: 'Memegang produk dari ideation sampai pilot. Waktu workflow operator turun 30%. Memperkenalkan MCP di handoff design-to-dev.',
+        body: 'Memegang produk dari ideation sampai pilot. Pilot dengan restoran di Brunei. Memperkenalkan MCP di handoff design-to-dev.',
       },
       {
         name: 'Innoark',

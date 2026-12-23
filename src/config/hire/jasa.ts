@@ -215,7 +215,7 @@ export const jasaId: HireContent = {
     lead: 'Sebelum membuat website untuk bisnis, saya 9+ tahun mendesain produk digital untuk SaaS, fintech, F&B, dan hotel di Indonesia, Brunei, Singapura, UK, US, dan Arab Saudi. Pengalaman itu yang saya bawa: tampilan yang gampang dipakai, bukan cuma cantik.',
     stats: [
       { value: '9+', label: 'tahun mendesain produk digital' },
-      { value: '30%', label: 'waktu kerja operator lebih cepat (AYCE)' },
+      { value: '6', label: 'negara asal klien' },
     ],
     portfolioTitle: 'Contoh kerjaan',
     portfolio: [
@@ -279,7 +279,7 @@ export const jasaId: HireContent = {
     ],
     experienceTitle: 'Latar belakang',
     experience: [
-      { name: 'AYCE', meta: 'Sistem F&B, Brunei', body: 'Merancang sistem operasional restoran dari ide sampai uji coba. Waktu kerja operator turun 30%.' },
+      { name: 'AYCE', meta: 'Sistem F&B, Brunei', body: 'Merancang sistem operasional restoran dari ide sampai uji coba. Pilot dengan restoran di Brunei.' },
       { name: 'Innoark', meta: 'Singapura', body: 'Aplikasi web untuk monitoring proses manufaktur, termasuk design system.' },
       { name: 'Glovory / Hoteely', meta: 'Hotel dan EdTech', body: 'Sistem manajemen hotel dan aplikasi sekolah.' },
       { name: 'PT Sarana Pembayaran Syariah', meta: 'Product Design Lead', body: 'Produk fintech dengan alur verifikasi pengguna.' },

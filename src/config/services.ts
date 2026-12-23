@@ -175,7 +175,7 @@ export const proof = {
   recentTitle: 'Recent work (2026)',
   recent: ['Project management system for a SaaS team', 'ERP for small and medium businesses'],
   /** One outcome line per case study, keyed by work-collection id. Only where we have a real metric. */
-  outcomes: { ayce: 'Operator workflow time down 30%' } as Record<string, string>,
+  outcomes: { ayce: 'In pilot with restaurants in Brunei' } as Record<string, string>,
 };
 
 // ---------- Testimonials ----------

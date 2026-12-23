@@ -37,18 +37,13 @@ const work = defineCollection({
     thumb: z.string().optional(),
     liveUrl: optionalUrl,
     challenge: z.string(),
-    approach: z.string(),
-    fieldResearch: z
-      .object({
-        body: z.string(),
-        postSlug: z.string(),
-      })
-      .optional(),
+    decisions: z.array(z.object({ title: z.string(), body: z.string() })),
+    storySlug: z.string().optional(),
     outcome: z.string(),
     galleryCount: z.number().optional().default(3),
     galleryRatio: z.string().optional().default('1440/1024'),
     gallery: z
-      .array(z.object({ src: z.string(), label: z.string().optional() }))
+      .array(z.object({ src: z.string(), label: z.string().optional(), caption: z.string().optional() }))
       .optional()
       .default([]),
   }),

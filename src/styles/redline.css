@@ -926,6 +926,30 @@ nav.tb-nav a.cta:hover {
   color: var(--ink3);
   margin-top: 10px;
 }
+.gallery-figure .gallery-caption {
+  display: block;
+  font-family: var(--sans);
+  font-size: 15px;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--ink2);
+  margin-top: 6px;
+}
+
+/* ============ DECISIONS ============ */
+.decision-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 28px;
+}
+.decision-title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
 
 /* ============ LIGHTBOX ============ */
 .lightbox {
@@ -1446,6 +1470,12 @@ button.sig-link:disabled {
 .doc-prose ol {
   padding-left: 1.4rem;
   margin-bottom: 1.5rem;
+}
+.doc-prose ul {
+  list-style: disc;
+}
+.doc-prose ol {
+  list-style: decimal;
 }
 .doc-prose li {
   margin-bottom: 0.5rem;

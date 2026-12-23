@@ -107,7 +107,7 @@ Featured Articles:
 2. "Designing for crypto when you know nothing about crypto"
    Category: Field Notes
 
-3. "What a kitchen chaos taught me about SaaS product design"
+3. "The design that won investors wasn't ready for the kitchen"
    Category: Field Notes
 
 CTA: Read all articles →
@@ -299,7 +299,7 @@ Status:   To be written
 
 #### Article 3
 ```
-Title:    What a kitchen chaos taught me about SaaS product design
+Title:    The design that won investors wasn't ready for the kitchen
 Category: Field Notes
 Status:   To be written
 ```
