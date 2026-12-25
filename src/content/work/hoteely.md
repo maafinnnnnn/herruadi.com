@@ -9,6 +9,7 @@ tags:
   - Dashboard Design
   - Middle East
 featured: false
+status: Design delivered
 order: 2
 gradient: 'linear-gradient(135deg, #0EA5E9 0%, #0369A1 100%)'
 thumb: /images/projects/hoteely/Assets/Thumb.png
