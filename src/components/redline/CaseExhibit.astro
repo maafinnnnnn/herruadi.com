@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import { exhibits } from '../../config/exhibits';
+
+interface Props {
+  id: string;
+}
+const ex = exhibits[Astro.props.id];
+---
+
+{ex && (
+  <figure class="case-exhibit">
+    <div class="exhibit-crop">
+      <Image src={ex.image} alt={ex.alt} widths={[640, ex.image.width]} sizes="(max-width: 900px) 100vw, 540px" loading="lazy" />
+      <span
+        class="exhibit-mark"
+        aria-hidden="true"
+        style={`left:${ex.mark.x}%;top:${ex.mark.y}%;width:${ex.mark.w}%;height:${ex.mark.h}%`}
+      ></span>
+    </div>
+    <figcaption>
+      {ex.struck && <><s>{ex.struck}</s>{' → '}</>}{ex.note}
+    </figcaption>
+  </figure>
+)}

@@ -9,7 +9,7 @@
 @keyframes rr-bar  { 0% { background-size: 0% 100%; } 55% { background-size: 100% 100%; } 100% { background-size: 100% 1.5px; } }
 @keyframes rr-note { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 @keyframes rr-word { from { opacity: .08; transform: translateY(.28em); } to { opacity: 1; transform: none; } }
-@keyframes rr-hl   { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes rr-hl   { from { background-size: 0% var(--hl-size, 100%); } to { background-size: 100% var(--hl-size, 100%); } }
 
 /* final-state styling (always applied) */
 .rr-strike {

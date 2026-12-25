@@ -393,6 +393,14 @@ nav.tb-nav a.cta:hover {
   margin-top: 36px;
   max-width: 12ch;
 }
+/* The default .rr-hl block fills the whole glyph box, which is taller than
+   this tight leading and covered the letters on the line above. Here it is
+   exactly one line tall, centred on the capitals. */
+.verdict .rr-hl {
+  --hl-size: calc(1em * var(--hero-leading) + 1px);
+  background-size: 100% var(--hl-size);
+  background-position: 0 var(--hl-y, 50%);
+}
 .hero-side {
   flex: 0 1 260px;
   display: flex;
@@ -561,7 +569,8 @@ nav.tb-nav a.cta:hover {
   padding: 28px 16px;
   margin: 0 -16px;
   display: grid;
-  grid-template-columns: 90px 1fr 260px;
+  position: relative;
+  grid-template-columns: 90px minmax(0, 1fr) minmax(0, 540px);
   gap: 14px 28px;
   transition: background 150ms ease;
 }
@@ -573,7 +582,7 @@ nav.tb-nav a.cta:hover {
 }
 @media (max-width: 900px) {
   .case {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
 }
@@ -630,18 +639,88 @@ nav.tb-nav a.cta:hover {
 .case-link:hover {
   color: var(--acc-ink);
 }
-.case-status {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-}
 .status-pill {
   font-family: var(--mono);
   font-size: 10.5px;
   letter-spacing: 0.08em;
   color: var(--ink3);
   text-transform: uppercase;
+}
+
+.case-rev .status-pill {
+  display: block;
+  margin-top: 12px;
+}
+/* The whole row opens the case study, not just the text link. */
+.case .case-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* ---- Case exhibit: a piece of the real UI, close to actual size, with
+   the accent frame on the one decision the caption names. Runs flush to
+   the row's top and outer edge, so it reads as a cutting, not a card. ---- */
+.case-exhibit {
+  margin: -28px -16px 0 0;
+}
+.exhibit-crop {
+  position: relative;
+  aspect-ratio: 640 / 400;
+  overflow: hidden;
+  background: var(--bg2);
+}
+.exhibit-crop img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.exhibit-mark {
+  position: absolute;
+  outline: 3px solid var(--acc);
+  outline-offset: 0;
+}
+.case-exhibit figcaption {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding-top: 12px;
+}
+.case-exhibit s {
+  color: var(--ink3);
+  text-decoration-thickness: 1.5px;
+}
+@media (max-width: 900px) {
+  /* Picture first, edge to edge, so a phone shows the work before the text. */
+  .case-exhibit {
+    order: -1;
+    margin: -28px -16px 6px;
+  }
+  .case-exhibit figcaption {
+    padding: 10px 16px 0;
+  }
+  .case-rev {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .case-rev b {
+    font-size: 44px;
+    margin-top: 0;
+  }
+  .case-rev .status-pill {
+    margin: 0 0 0 auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .exhibit-mark {
+    transition: outline-offset 150ms ease;
+  }
+  .case:hover .exhibit-mark {
+    outline-offset: 4px;
+  }
 }
 
 /* ============ NOTE / POST ROW (blog, "next" pointers) ============ */

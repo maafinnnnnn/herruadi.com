@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import RedlineLayout from '../layouts/RedlineLayout.astro';
+import CaseExhibit from '../components/redline/CaseExhibit.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
 
 const allWork = await getCollection('work');
@@ -22,7 +23,7 @@ const sorted = allWork.sort((a, b) => a.data.order - b.data.order);
   <section>
     {sorted.map((project, i) => (
       <article class="case">
-        <div class="case-rev mono">REV<b>{String(i + 1).padStart(2, '0')}</b></div>
+        <div class="case-rev mono">REV<b>{String(i + 1).padStart(2, '0')}</b><span class="status-pill">{project.data.status}</span></div>
         <div>
           <p class="case-meta">{project.data.label}</p>
           <h2 class="case-title">{project.data.title}</h2>
@@ -34,9 +35,7 @@ const sorted = allWork.sort((a, b) => a.data.order - b.data.order);
           </p>
           <a class="case-link" href={`/work/${project.id}/`}>Read the case study →</a>
         </div>
-        <div class="case-status">
-          <span class="status-pill">{project.data.status}</span>
-        </div>
+        <CaseExhibit id={project.id} />
       </article>
     ))}
   </section>
