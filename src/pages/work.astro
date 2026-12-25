@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import CaseExhibit from '../components/redline/CaseExhibit.astro';
+import UiExhibits from '../components/redline/UiExhibits.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
 
 const allWork = await getCollection('work');
@@ -35,6 +36,8 @@ const sorted = allWork.sort((a, b) => a.data.order - b.data.order);
       </article>
     ))}
   </section>
+
+  <UiExhibits />
 
   <RedlineCTA servicesLinkPage="work" />
 </RedlineLayout>
