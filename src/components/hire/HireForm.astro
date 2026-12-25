@@ -12,7 +12,6 @@ const { form } = content;
 <section class="h-section h-form" id={form.anchor} aria-labelledby="hire-form" data-hide-sticky>
   <div class="h-form-grid">
     <div class="h-head">
-      <p class="h-label">{form.eyebrow}</p>
       <h2 id="hire-form" class="h-h2 reveal">{form.title}</h2>
     </div>
     <InquiryForm page={content.page ?? 'hire'} offers={form.offers} defaultOffer={form.defaultOffer} copy={form.copy} />

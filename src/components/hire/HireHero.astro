@@ -47,20 +47,9 @@ const headlineParts = hero.headline.split(/(mid-level)/);
     </div>
   </div>
 
-  <div class="h-marquee" aria-label={keywords.join(', ')} role="group">
-    <div class="h-marquee-track" aria-hidden="true">
-      {[0, 1].map(() => (
-        <ul class="h-marquee-list">
-          {keywords.map((k) => (
-            <li>{k}</li>
-          ))}
-        </ul>
-      ))}
-    </div>
-    <ul class="h-marquee-static">
-      {keywords.map((k) => (
-        <li>{k}</li>
-      ))}
-    </ul>
-  </div>
+  <ul class="h-keywords">
+    {keywords.map((k) => (
+      <li>{k}</li>
+    ))}
+  </ul>
 </section>

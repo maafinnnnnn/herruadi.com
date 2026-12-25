@@ -738,8 +738,7 @@ nav.tb-nav a.cta:hover {
   gap: 6px 20px;
   align-items: center;
 }
-.note:hover .note-arrow,
-.post-row:hover .post-arrow {
+.note:hover .note-arrow {
   translate: 4px 0;
 }
 .note:last-child {
@@ -765,8 +764,7 @@ nav.tb-nav a.cta:hover {
   line-height: 1.35;
   letter-spacing: -0.005em;
 }
-.note-arrow,
-.post-arrow {
+.note-arrow {
   transition: translate 150ms ease;
 }
 .note-arrow {
@@ -778,28 +776,84 @@ nav.tb-nav a.cta:hover {
 
 .post-row {
   border-top: 1px solid var(--rule-strong);
-  padding: 22px 0;
+  padding: 24px 0;
   display: grid;
-  grid-template-columns: 130px 1fr auto;
-  gap: 6px 24px;
-  align-items: center;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 16px 28px;
+  align-items: start;
 }
-.post-row:last-child {
+.post-row:last-of-type {
   border-bottom: 2px solid var(--rule-strong);
 }
-@media (max-width: 800px) {
-  .post-row {
-    grid-template-columns: 1fr;
-    gap: 8px;
-  }
+.post-thumb {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg2);
+}
+.post-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 10px;
 }
 .post-date {
   font-family: var(--mono);
   font-size: var(--t-label);
   color: var(--ink3);
 }
-.post-row > span {
-  display: block;
+.post-row:hover .post-title {
+  color: var(--acc-ink);
+}
+/* The newest post opens the list at full size. */
+.post-row.is-lead {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  border-top: 0;
+  padding: 0 0 32px;
+}
+.post-row.is-lead .post-thumb {
+  aspect-ratio: 16 / 9;
+}
+.post-row.is-lead .post-title {
+  font-stretch: 70%;
+  font-weight: 800;
+  font-size: var(--t-d3);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+.post-row.is-lead .post-desc {
+  font-size: var(--t-body);
+}
+@media (max-width: 800px) {
+  .post-row.is-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .post-row {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px 16px;
+    padding: 20px 0;
+  }
+  .post-row:not(.is-lead) .post-thumb {
+    aspect-ratio: 1;
+  }
+  .post-row:not(.is-lead) .post-desc {
+    display: none;
+  }
+  .post-row:not(.is-lead) .post-title {
+    font-size: var(--t-lead);
+    margin: 0;
+  }
 }
 .post-cat {
   display: block;
@@ -807,8 +861,7 @@ nav.tb-nav a.cta:hover {
   font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--acc-ink);
-  margin-bottom: 6px;
+  color: var(--ink);
 }
 .post-title {
   display: block;
@@ -820,16 +873,10 @@ nav.tb-nav a.cta:hover {
 }
 .post-desc {
   display: block;
-  font-size: var(--t-sm);
+  font-size: var(--t-body);
   color: var(--ink2);
   line-height: 1.55;
   max-width: 60ch;
-}
-.post-arrow {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  color: var(--acc-ink);
-  white-space: nowrap;
 }
 
 /* ============ MANIFESTO ============ */
@@ -866,27 +913,6 @@ nav.tb-nav a.cta:hover {
   margin-top: 6px;
   max-width: 80ch;
 }
-.stamp .sund {
-  font-family: var(--sans);
-  font-weight: 850;
-}
-.stamp .eng {
-  font-size: var(--t-lead);
-  color: var(--ink2);
-  margin-top: 12px;
-}
-
-/* form success reuses .stamp — keep a readable size there */
-#form-success.stamp {
-  text-align: left;
-  max-width: 100%;
-}
-#form-success .sund {
-  font-size: var(--t-d4);
-  text-transform: none;
-  font-stretch: 100%;
-}
-
 /* ============ OUTCOME / RESULT PANEL ============ */
 .callout {
   background: var(--panel);
@@ -1262,6 +1288,11 @@ nav.tb-nav a.cta:hover {
   resize: vertical;
   min-height: 90px;
 }
+.form-field [aria-invalid='true'] {
+  border-bottom-color: var(--acc-ink);
+  border-bottom-width: 3px;
+  padding-bottom: 8.5px;
+}
 .form-hint {
   font-family: var(--mono);
   font-size: var(--t-label);
@@ -1283,15 +1314,18 @@ button.sig-link {
   margin-top: 14px;
 }
 .form-error {
-  text-align: center;
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  color: var(--acc-ink);
-  margin-top: 14px;
+  margin-top: 16px;
+  padding: 16px 0;
+  border-top: 2px solid var(--acc);
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-body);
+  line-height: 1.5;
+  color: var(--ink);
 }
 .field-error {
   font-family: var(--mono);
   font-size: var(--t-label);
+  line-height: 1.5;
   color: var(--acc-ink);
   margin-top: 8px;
 }
@@ -1374,8 +1408,13 @@ button.sig-link {
   font-size: var(--t-title);
   line-height: 1.45;
   color: var(--ink);
-  padding: 22px 0 22px 18px;
-  border-left: 3px solid var(--acc);
+  padding: 24px 0;
+  border-top: 2px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+.inq-modal .inquiry-success {
+  padding-top: 0;
+  border-top: 0;
 }
 .inquiry-success:focus {
   outline: none;
@@ -1487,13 +1526,107 @@ button.sig-link:disabled {
   background: var(--bg2);
 }
 
+.post-headline {
+  max-width: 22ch;
+}
+.post-headline.is-long {
+  font-size: var(--t-d2);
+  max-width: 26ch;
+}
+.post-lead {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+/* ============ ARTICLE LAYOUT ============
+   Same 260px side column as /about: the outline sits beside the text on
+   wide screens and is left out on phones. */
+.post-body {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 48px;
+  padding: 56px 0;
+}
+.post-aside nav {
+  position: sticky;
+  top: 96px;
+}
+.post-toc-title {
+  font-weight: 700;
+  font-size: var(--t-body);
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--rule-strong);
+}
+.post-toc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.post-toc a {
+  display: block;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--t-sm);
+  line-height: 1.4;
+  color: var(--ink2);
+}
+.post-toc a:hover,
+.post-toc a[aria-current] {
+  color: var(--ink);
+}
+.post-toc a[aria-current] {
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .post-body {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 40px 0;
+  }
+  .post-aside {
+    display: none;
+  }
+}
+.post-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 24px 0 64px;
+  border-top: 1px solid var(--rule);
+}
+.post-share {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.post-share .social-chip {
+  background: none;
+  cursor: pointer;
+}
+
 /* ============ ARTICLE PROSE ============ */
 .doc-prose {
   font-family: var(--sans);
   font-size: var(--t-lead);
   line-height: 1.75;
   color: var(--ink2);
+}
+/* Text keeps a comfortable measure; pictures use the whole column. */
+.doc-prose > :not(p:has(img), img, figure, table) {
   max-width: 68ch;
+}
+.doc-prose > p:first-child {
+  font-size: var(--t-title);
+  line-height: 1.55;
+  color: var(--ink);
+}
+.doc-prose h2,
+.doc-prose h3 {
+  scroll-margin-top: 96px;
+}
+.doc-prose > :first-child {
+  margin-top: 0 !important;
 }
 .doc-prose h2 {
   font-family: var(--sans);
@@ -1570,7 +1703,6 @@ button.sig-link:disabled {
   aspect-ratio: 16 / 9;
   margin: 2rem 0;
   border: 1px solid var(--rule);
-  border-radius: 8px;
   background: repeating-linear-gradient(135deg, var(--bg2) 0 10px, var(--bg) 10px 20px);
   display: flex;
   flex-direction: column;
@@ -1732,13 +1864,11 @@ html.inq-lock {
   /* Tailwind's preflight zeroes margins; dialogs need auto to centre. */
   margin: auto;
   padding: 0;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 10px;
+  border: 2px solid var(--rule-strong);
   background: var(--bg);
   color: var(--ink);
   overflow-y: auto;
   overscroll-behavior: contain;
-  box-shadow: 0 10px 0 var(--ink);
 }
 .inq-modal::backdrop {
   background: rgba(15, 18, 17, 0.55);
@@ -1777,9 +1907,9 @@ html.inq-lock {
   justify-content: center;
   width: 44px;
   height: 44px;
-  margin: -6px -8px 0 0;
-  border: 1.5px solid var(--rule-strong);
-  border-radius: 6px;
+  margin: -6px 0 0;
+  border: 1px solid var(--chrome-line);
+  border-radius: 4px;
   background: transparent;
   color: var(--ink);
   cursor: pointer;

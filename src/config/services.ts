@@ -308,6 +308,11 @@ export const servicesForm: { offers: string[]; defaultOffer: string; copy: Inqui
     },
     contactPlaceholder: 'Email or WhatsApp number',
     messagePlaceholder: "A few sentences is enough. What's broken, and what happens if it stays that way?",
+    errors: {
+      name: 'Please enter your name.',
+      contact: 'Please leave an email or WhatsApp number.',
+      message: 'Please tell me what you are trying to solve.',
+    },
     submit: 'Send it over →',
     sending: 'Sending…',
     footnote: "No pitch deck needed. I'll reply within 2 business days.",

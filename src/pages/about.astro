@@ -45,7 +45,6 @@ import { personSchema } from '../config/person';
       position: relative;
       margin: 14px;
       border: 1px solid var(--chrome-line);
-      border-radius: 4px;
       background: var(--chrome);
       padding: 10px 12px;
       width: calc(100% - 28px);
@@ -80,38 +79,67 @@ import { personSchema } from '../config/person';
       color: var(--ink);
       font-weight: 700;
     }
-    .about-section-label {
-      font-family: var(--mono);
-      font-size: var(--t-label);
-      letter-spacing: 0.06em;
-      color: var(--ink3);
+    .about-prose p:last-child {
+      margin-bottom: 0;
+    }
+    .is-last {
+      border-bottom: 2px solid var(--rule-strong);
+    }
+    .about-h2 {
+      font-family: var(--sans);
+      font-stretch: 70%;
+      font-weight: 800;
+      font-size: var(--t-d3);
+      line-height: 1;
+      letter-spacing: -0.01em;
       text-transform: uppercase;
-      margin-bottom: 22px;
+    }
+    .about-question {
+      font-family: var(--sans);
+      font-stretch: 85%;
+      font-weight: 700;
+      font-size: var(--t-d4);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      max-width: 26ch;
+      margin-bottom: 28px;
+    }
+    .about-point {
+      text-decoration: underline;
+      text-decoration-color: var(--acc);
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
     }
     .human-fields {
+      margin: 0;
+      border-top: 2px solid var(--rule-strong);
+    }
+    .human-fields > div {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px 32px;
-      margin-top: 8px;
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 6px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .human-fields > div:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
     }
     @media (max-width: 700px) {
-      .human-fields {
-        grid-template-columns: 1fr;
+      .human-fields > div {
+        grid-template-columns: minmax(0, 1fr);
       }
     }
     .human-fields dt {
-      font-family: var(--mono);
-      font-size: var(--t-label);
-      letter-spacing: 0.06em;
-      color: var(--ink3);
-      text-transform: uppercase;
-      margin-bottom: 6px;
+      font-weight: 700;
+      font-size: var(--t-body);
     }
     .human-fields dd {
       margin: 0;
       font-size: var(--t-body);
       color: var(--ink2);
-      line-height: 1.7;
+      line-height: 1.65;
+      max-width: 60ch;
     }
   </style>
 
@@ -131,7 +159,6 @@ import { personSchema } from '../config/person';
       </div>
     </div>
     <div>
-      <p class="about-section-label">Who I Am</p>
       <div class="about-prose">
         <p>
           I started as a frontend developer, close enough to design to fall in love with it, far
@@ -156,11 +183,11 @@ import { personSchema } from '../config/person';
   </section>
 
   <!-- ============ HOW I WORK ============ -->
-  <section class="about-body" style="grid-template-columns: 1fr;">
+  <section class="about-body" aria-labelledby="about-how">
+    <h2 class="about-h2" id="about-how">How I work</h2>
     <div>
-      <p class="about-section-label">How I Work</p>
+      <p class="about-question">My process starts with one question: <span class="about-point">is this actually the problem?</span></p>
       <div class="about-prose">
-        <p class="emphasis">My process starts with one question: is this actually the problem?</p>
         <p>
           Before I open Figma, I want to understand what we're really solving. I break down the
           problem, challenge the assumptions, and make sure we're building the right thing, not
@@ -179,28 +206,22 @@ import { personSchema } from '../config/person';
   </section>
 
   <!-- ============ THE HUMAN SIDE ============ -->
-  <section class="about-body" style="grid-template-columns: 1fr; border-bottom: 2px solid var(--line-strong);">
-    <div>
-      <p class="about-section-label">The Human Side</p>
-      <dl class="human-fields">
-        <div>
-          <dt>Family</dt>
-          <dd>A dad who does the school run every morning for my 4-year-old. Honestly, the best part of my day.</dd>
-        </div>
-        <div>
-          <dt>Off the clock</dt>
-          <dd>Two wheels, Bandung's streets, roads I've never taken before. I keep telling myself I'll pick up music again soon.</dd>
-        </div>
-        <div>
-          <dt>The bigger dream</dt>
-          <dd>A design studio, and a free learning space for people who want to build in tech but can't afford the privilege of education. Not someday. Just not today yet.</dd>
-        </div>
-        <div>
-          <dt>Status</dt>
-          <dd>Reviewing new engagements for Q1 2027.</dd>
-        </div>
-      </dl>
-    </div>
+  <section class="about-body is-last" aria-labelledby="about-human">
+    <h2 class="about-h2" id="about-human">The human side</h2>
+    <dl class="human-fields">
+      <div>
+        <dt>Family</dt>
+        <dd>A dad who does the school run every morning for my 4-year-old. Honestly, the best part of my day.</dd>
+      </div>
+      <div>
+        <dt>Off the clock</dt>
+        <dd>Two wheels, Bandung's streets, roads I've never taken before. I keep telling myself I'll pick up music again soon.</dd>
+      </div>
+      <div>
+        <dt>The bigger dream</dt>
+        <dd>A design studio, and a free learning space for people who want to build in tech but can't afford the privilege of education. Not someday. Just not today yet.</dd>
+      </div>
+    </dl>
   </section>
 
   <RedlineCTA servicesLinkPage="about" />

@@ -1,0 +1,68 @@
+---
+import RedlineLayout from '../layouts/RedlineLayout.astro';
+
+const links = [
+  { href: '/work/', title: 'Work', body: 'Three case studies, with the decisions behind the screens' },
+  { href: '/services/', title: 'Services', body: 'Three ways to work together' },
+  { href: '/blog/', title: 'Blog', body: 'Field notes on design and business' },
+  { href: '/contact/', title: 'Contact', body: 'Tell me what you were looking for' },
+];
+---
+
+<RedlineLayout title="Page not found · Herru Adi" description="This page does not exist on herruadi.com.">
+  <meta name="robots" content="noindex" slot="head" />
+  <section class="page-hero nf-hero">
+    <h1 class="page-title"><s class="nf-struck">The page you wanted</s><br /><span class="nf-found">is not here.</span></h1>
+    <p class="page-lead">The link may be old, or the address has a typo. One of these should help.</p>
+  </section>
+  <nav aria-label="Where to go next" class="nf-links">
+    {links.map((l) => (
+      <a class="nf-link" href={l.href}>
+        <span class="nf-title">{l.title}</span>
+        <span class="nf-body">{l.body}</span>
+        <span class="note-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </nav>
+</RedlineLayout>
+
+<style>
+  .nf-struck {
+    color: var(--ink3);
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: 0.07em;
+  }
+  .nf-links {
+    padding-bottom: 88px;
+  }
+  .nf-link {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr) auto;
+    gap: 4px 24px;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .nf-link:hover .note-arrow {
+    translate: 4px 0;
+  }
+  .nf-title {
+    font-stretch: 70%;
+    font-weight: 800;
+    font-size: var(--t-d4);
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  .nf-body {
+    color: var(--ink2);
+  }
+  @media (max-width: 700px) {
+    .nf-link {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .nf-body {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+</style>

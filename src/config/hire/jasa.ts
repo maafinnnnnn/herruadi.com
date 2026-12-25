@@ -372,6 +372,11 @@ export const jasaId: HireContent = {
       },
       contactPlaceholder: 'Nomor WhatsApp atau email',
       messagePlaceholder: 'Contoh: usaha katering, mau website untuk terima pesanan. Atau: butuh sistem catat pembayaran vendor.',
+      errors: {
+        name: 'Isi nama kamu dulu ya.',
+        contact: 'Isi nomor WhatsApp atau email supaya saya bisa balas.',
+        message: 'Ceritakan sedikit soal bisnis kamu ya.',
+      },
       submit: 'Kirim →',
       sending: 'Mengirim…',
       footnote: 'Gratis dan tanpa kewajiban. Saya balas di hari kerja yang sama atau besoknya.',

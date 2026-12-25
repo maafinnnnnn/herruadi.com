@@ -1,12 +1,10 @@
 ---
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { getCollection, render } from 'astro:content';
 import RedlineLayout from '../../layouts/RedlineLayout.astro';
 import RedlineCTA from '../../components/redline/RedlineCTA.astro';
 import StructuredData from '../../components/StructuredData.astro';
 import { personSchema } from '../../config/person';
-import { isPlaceholderSummary } from '../../lib/content';
+import { heroFileExists, isPlaceholderSummary } from '../../lib/content';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -17,7 +15,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter((h) => h.depth === 2);
 
 const allPosts = await getCollection('blog');
 const toSlug = (s: string) => s.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
@@ -50,7 +49,7 @@ const updatedDateFormatted = post.data.updatedDate
   : undefined;
 const updatedDateISO = post.data.updatedDate ? new Date(post.data.updatedDate).toISOString() : undefined;
 
-const heroExists = Boolean(post.data.heroImage) && existsSync(join(process.cwd(), 'public', post.data.heroImage ?? ''));
+const heroExists = heroFileExists(post.data.heroImage);
 
 const pageUrl = Astro.url.href;
 const twitterUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(pageUrl)}&text=${encodeURIComponent(post.data.title)}`;
@@ -111,13 +110,8 @@ const blogPostingSchema = {
           </>
         )}
       </div>
-      <h1 class="page-title" style="max-width: 22ch;">{post.data.title}</h1>
-      {!isPlaceholderSummary(post.data.summary) && <p class="page-lead">{post.data.summary}</p>}
-      {post.data.tags.length > 0 && (
-        <p class="tags" style="margin-top:20px;">
-          {post.data.tags.map((tag) => <span>#{tag}</span>)}
-        </p>
-      )}
+      <h1 class:list={['page-title', 'post-headline', { 'is-long': post.data.title.length > 60 }]}>{post.data.title}</h1>
+      {!isPlaceholderSummary(post.data.summary) && <p class="page-lead post-lead">{post.data.summary}</p>}
     </section>
 
     <!-- ============ HERO IMAGE ============ -->
@@ -125,7 +119,7 @@ const blogPostingSchema = {
       {heroExists ? (
         <img
           class="post-hero-img"
-          src={post.data.heroImage}
+          src={`/thumbs/blog/${post.id}.jpg`}
           alt={post.data.heroImageAlt || post.data.title}
           width="1600"
           height="900"
@@ -139,7 +133,19 @@ const blogPostingSchema = {
     </div>
 
     <!-- ============ ARTICLE BODY ============ -->
-    <div style="padding:44px 0;">
+    <div class="post-body">
+      <aside class="post-aside">
+        {sections.length > 1 && (
+          <nav aria-labelledby="post-toc">
+            <h2 class="post-toc-title" id="post-toc">In this article</h2>
+            <ol class="post-toc">
+              {sections.map((s) => (
+                <li><a href={`#${s.slug}`}>{s.text}</a></li>
+              ))}
+            </ol>
+          </nav>
+        )}
+      </aside>
       <div class="doc-prose">
         <Content />
       </div>
@@ -147,9 +153,13 @@ const blogPostingSchema = {
   </article>
 
   <!-- ============ SHARE ============ -->
-  <div style="padding-bottom:48px; border-top:1px solid var(--line); padding-top:36px;">
-    <p class="eyebrow" style="margin-bottom:18px;">Share this article</p>
-    <div style="display:flex; flex-wrap:wrap; gap:10px;">
+  <div class="post-end">
+    {post.data.tags.length > 0 && (
+      <p class="tags">
+        {post.data.tags.map((tag) => <span>{tag}</span>)}
+      </p>
+    )}
+    <div class="post-share">
       <a href={twitterUrl} target="_blank" rel="noopener noreferrer" class="social-chip">Share on X</a>
       <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" class="social-chip">Share on LinkedIn</a>
       <button id="copy-link-btn" class="social-chip" style="cursor:pointer; background:none;">
@@ -180,6 +190,24 @@ const blogPostingSchema = {
 </RedlineLayout>
 
 <script>
+  // Mark the section being read in the side list.
+  const tocLinks = new Map(
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('.post-toc a')).map((a) => [decodeURIComponent(a.hash.slice(1)), a])
+  );
+  if (tocLinks.size && 'IntersectionObserver' in window) {
+    const heads = Array.from(document.querySelectorAll<HTMLElement>('.doc-prose h2'));
+    const mark = () => {
+      const current = heads.filter((h) => h.getBoundingClientRect().top < 160).pop();
+      tocLinks.forEach((a, id) => {
+        if (id === current?.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+    };
+    const io = new IntersectionObserver(mark, { rootMargin: '-150px 0px 0px 0px', threshold: [0, 1] });
+    heads.forEach((h) => io.observe(h));
+    mark();
+  }
+
   document.querySelectorAll<HTMLImageElement>('.doc-prose img').forEach((img) => {
     const showPlaceholder = () => {
       const src = img.getAttribute('src') ?? '';

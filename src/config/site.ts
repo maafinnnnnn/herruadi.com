@@ -34,6 +34,8 @@ export interface InquiryFormCopy {
   errorWa: string;
   contactPlaceholder: string;
   messagePlaceholder: string;
+  /** Shown under a required field that was left empty. */
+  errors: { name: string; contact: string; message?: string };
   submit: string;
   sending: string;
   footnote: string;

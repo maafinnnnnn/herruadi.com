@@ -12,7 +12,7 @@ tags:
   - design-sprint
   - ux-methods
 heroImage: /images/uploads/design-methods.png
-heroImageAlt: design-methods
+heroImageAlt: A hand holding up a red book with the word design across its cover
 ---
 
 ## The question nobody asks out loud
@@ -35,7 +35,7 @@ Here's a more accurate way to hold them:
 
 **Design Sprint** sits a level below, as a specific tactic. It's a compressed, time-boxed technique (typically five days) for validating a direction fast, before committing serious budget or engineering time. It's not a replacement for Design Thinking or Double Diamond. It's a way to run a fast lap through similar thinking when the situation demands speed over depth.
 
-![design thinking & double diamond](/images/uploads/Desing%20thinking%20%26%20Double%20diamond.png)
+![Design Thinking shown as five linked stages, next to Double Diamond shown as two diamonds between a challenge and an outcome](/images/uploads/design-thinking-double-diamond.png)
 
 ## The actual decision guide
 
@@ -59,7 +59,7 @@ Running a full Double Diamond cycle on a decision that needed to happen this wee
 
 Treating Design Thinking or Double Diamond as a checklist to complete, rather than a lens to think through, produces the worst outcome of all: a process that looks rigorous in a case study and never actually centers the user.
 
-![Regret](/images/uploads/unsplash_IqSaG9zv2e0.png)
+![A stone figure sitting with its head buried in its arms](/images/uploads/unsplash_IqSaG9zv2e0.png)
 
 ## Where I've seen this go wrong
 
@@ -69,7 +69,7 @@ That worked fine until a feature built exactly to spec went live, and users simp
 
 The lesson wasn't "next time use Double Diamond" or "next time run a Sprint." It was simpler and less comfortable than that: a document that reads as complete isn't the same as a problem that's been validated, and skipping that check doesn't save time, it just moves the cost of finding out to after launch, where it's more expensive to fix.
 
-![cry-baby](/images/uploads/cry-baby.png)
+![A crying toddler held over an adult's shoulder](/images/uploads/cry-baby.png)
 
 ## The short version
 

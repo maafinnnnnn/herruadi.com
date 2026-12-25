@@ -11,7 +11,7 @@ tags:
   - operations
   - ayce
 heroImage: /images/uploads/Hero.png
-heroImageAlt: in the busy kitchen
+heroImageAlt: Two cooks working the line in a busy, smoky restaurant kitchen
 ---
 
 When I joined AYCE, it was still an idea: one system for a restaurant's menu, ingredients, prep, stock and purchases.

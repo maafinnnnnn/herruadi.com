@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
+import { heroFileExists } from '../lib/content';
 
 const allPosts = await getCollection('blog');
 const posts = allPosts.sort(
@@ -42,21 +43,34 @@ const categories = [
 
   <!-- ============ POSTS ============ -->
   <section>
-    {posts.map((post) => (
+    {posts.map((post, i) => (
       <a
-        class="post-row"
+        class:list={['post-row', { 'is-lead': i === 0 }]}
         href={`/blog/${post.id}/`}
         data-category={toSlug(post.data.category)}
       >
-        <span class="post-date mono">
-          {new Date(post.data.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+        <span class="post-thumb">
+          {heroFileExists(post.data.heroImage) && (
+            <img
+              src={`/thumbs/blog/${post.id}${i === 0 ? '' : '-sm'}.jpg`}
+              alt=""
+              width={i === 0 ? 1600 : 560}
+              height={i === 0 ? 900 : 350}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          )}
         </span>
-        <span>
-          <span class="post-cat">{post.data.category}</span>
+        <span class="post-text">
+          <span class="post-meta">
+            <span class="post-cat">{post.data.category}</span>
+            <time class="post-date" datetime={new Date(post.data.pubDate).toISOString()}>
+              {new Date(post.data.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </time>
+          </span>
           <span class="post-title">{post.data.title}</span>
           <span class="post-desc">{post.data.description}</span>
         </span>
-        <span class="post-arrow">read →</span>
       </a>
     ))}
 

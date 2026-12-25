@@ -1,140 +1,108 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import sharp from 'sharp';
 
-// Redline design tokens (dark values — OG cards always render dark
-// regardless of the viewer's site theme, same as a printed exhibit).
+// Share cards. Same Signal look as the site in dark mode: condensed Archivo in
+// capitals, one orange block, square pictures. Fonts are static cuts kept in
+// src/assets/og-fonts because satori can't read the site's variable woff2, so
+// the build no longer depends on Google Fonts being reachable.
 export const OG = {
-  paper: '#14160f',
-  paperDeep: '#1b1e14',
-  ink: '#eaede1',
-  inkSoft: '#a2a893',
-  inkFaint: '#656b58',
-  line: '#333827',
-  redline: '#ff6e55',
-  display: 'Big Shoulders Display',
-  mono: 'IBM Plex Mono',
-  body: 'IBM Plex Sans',
+  bg: '#0c0e0d',
+  bg2: '#161a18',
+  ink: '#e9ece8',
+  ink2: '#abb2ad',
+  acc: '#ff7033',
+  onAcc: '#0f1211',
+  display: 'Archivo Condensed',
+  body: 'Archivo',
 };
 
-export function readImageDataUri(publicRelativePath: string, mime = 'image/jpeg'): string | null {
-  const filePath = join(process.cwd(), 'public', publicRelativePath);
-  if (!existsSync(filePath)) return null;
-  const buf = readFileSync(filePath);
-  return `data:${mime};base64,${buf.toString('base64')}`;
+const W = 1200;
+const H = 630;
+
+type Node = { type: string; props: Record<string, unknown> };
+type Child = Node | string | (Node | string)[];
+
+export const el = (style: Record<string, unknown>, children?: Child, type = 'div'): Node => ({
+  type,
+  props: { style: { display: 'flex', ...style }, ...(children === undefined ? {} : { children }) },
+});
+
+/** A public or src image, cropped to size and inlined for satori. */
+export async function ogImage(path: string, width: number, height: number, position = 'centre'): Promise<string | null> {
+  const file = join(process.cwd(), path);
+  if (!existsSync(file)) return null;
+  const buf = await sharp(readFileSync(file))
+    .rotate()
+    .resize(width * 2, height * 2, { fit: 'cover', position })
+    .flatten({ background: '#ffffff' })
+    .jpeg({ quality: 86 })
+    .toBuffer();
+  return `data:image/jpeg;base64,${buf.toString('base64')}`;
 }
 
-// Small bordered avatar + name, used bottom-left on every OG template.
-export function ogAvatarRow(photoDataUri: string | null) {
-  return {
-    type: 'div',
-    props: {
-      style: { display: 'flex', alignItems: 'center', gap: 28 },
-      children: [
+export const img = (src: string, width: number, height: number): Node => ({
+  type: 'img',
+  props: { src, width, height, style: { width, height } },
+});
+
+/** Display lines. `point` gets the orange block, like the homepage headline. */
+export function ogTitle(lines: { text: string; point?: boolean }[], size: number): Node {
+  return el(
+    { flexDirection: 'column', alignItems: 'flex-start' },
+    lines.map(({ text, point }) =>
+      el(
         {
-          type: 'div',
-          props: {
-            style: {
-              display: 'flex',
-              width: 132,
-              height: 132,
-              border: `4px solid ${OG.ink}`,
-              overflow: 'hidden',
-              alignItems: 'center',
-              justifyContent: 'center',
-              background: OG.paperDeep,
-            },
-            children: photoDataUri
-              ? {
-                  type: 'img',
-                  props: { src: photoDataUri, width: 132, height: 132, style: { objectFit: 'cover' } },
-                }
-              : {
-                  type: 'span',
-                  props: {
-                    style: { fontFamily: OG.display, fontWeight: 800, fontSize: 48, color: OG.ink },
-                    children: 'HA',
-                  },
-                },
-          },
+          fontFamily: OG.display,
+          fontWeight: 900,
+          fontSize: size,
+          lineHeight: 0.92,
+          letterSpacing: size * -0.012,
+          textTransform: 'uppercase',
+          whiteSpace: 'nowrap',
+          color: point ? OG.onAcc : OG.ink,
+          ...(point ? { background: OG.acc, padding: `0 ${size * 0.08}px`, marginLeft: 0 } : {}),
         },
-        {
-          type: 'span',
-          props: {
-            style: { fontFamily: OG.display, fontWeight: 700, fontSize: 60, color: OG.ink },
-            children: 'Herru Adi',
-          },
-        },
-      ],
-    },
-  };
+        text
+      )
+    )
+  );
 }
 
-export function ogDomain(text = 'herruadi.com') {
-  return {
-    type: 'span',
-    props: {
-      style: {
-        fontFamily: OG.mono,
-        fontSize: 48,
-        letterSpacing: 1,
-        // inkFaint fails WCAG AA (~3.3:1) at this size on paper-dark;
-        // inkSoft clears AA comfortably (~7.4:1) while staying muted.
-        color: OG.inkSoft,
-      },
-      children: text,
-    },
-  };
+export const ogText = (text: string, size: number, color = OG.ink2, extra: Record<string, unknown> = {}): Node =>
+  el({ fontFamily: OG.body, fontWeight: 500, fontSize: size, lineHeight: 1.3, color, ...extra }, text);
+
+/** Name left, address right, above one rule. */
+export const ogFoot = (domain = 'herruadi.com'): Node =>
+  el({ justifyContent: 'space-between', alignItems: 'flex-end', borderTop: `3px solid ${OG.ink}`, paddingTop: 18 }, [
+    ogText('Herru Adi', 32, OG.ink),
+    ogText(domain, 32),
+  ]);
+
+/** Type on the left; an optional full-height picture on the right. */
+export function ogCard(body: Node[], picture?: { src: string; width: number } | null): Node {
+  return el({ width: W, height: H, background: OG.bg }, [
+    el({ flexDirection: 'column', justifyContent: 'space-between', flex: 1, padding: '56px 60px 44px' }, body),
+    ...(picture ? [img(picture.src, picture.width, H)] : []),
+  ]);
 }
 
-export function ogAccentBar() {
-  return {
-    type: 'div',
-    props: {
-      style: { display: 'flex', position: 'absolute', left: 0, right: 0, bottom: 0, height: 8, background: OG.redline },
-    },
-  };
-}
-
-export function ogEyebrow(text: string, fontSize = 60) {
-  return {
-    type: 'span',
-    props: {
-      style: {
-        fontFamily: OG.mono,
-        fontSize,
-        letterSpacing: 4,
-        textTransform: 'uppercase',
-        color: OG.redline,
-      },
-      children: text,
-    },
-  };
-}
-
-export async function renderOgPng(tree: unknown, fonts: unknown): Promise<Response> {
+export async function renderOgPng(tree: unknown): Promise<Response> {
   const satori = (await import('satori')).default;
   const { Resvg } = await import('@resvg/resvg-js');
+  const font = (name: string) => readFileSync(join(process.cwd(), 'src/assets/og-fonts', name));
 
-  const svg = await satori(tree as any, { width: 1200, height: 630, fonts: fonts as any });
+  const svg = await satori(tree as any, {
+    width: W,
+    height: H,
+    fonts: [
+      { name: OG.display, data: font('archivo-condensed-850.ttf'), weight: 900, style: 'normal' },
+      { name: OG.body, data: font('archivo-500.ttf'), weight: 500, style: 'normal' },
+    ],
+  });
   const png = new Resvg(svg).render().asPng();
 
   return new Response(new Uint8Array(png), {
     headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=31536000, immutable' },
   });
-}
-
-export async function getOgFonts() {
-  const { getGoogleFont } = await import('./og-fonts');
-  const [displayBold, displayBlack, mono, body] = await Promise.all([
-    getGoogleFont('Big Shoulders Display', 700),
-    getGoogleFont('Big Shoulders Display', 900),
-    getGoogleFont('IBM Plex Mono', 500),
-    getGoogleFont('IBM Plex Sans', 500),
-  ]);
-  return [
-    { name: 'Big Shoulders Display', data: displayBold, weight: 700 as const, style: 'normal' as const },
-    { name: 'Big Shoulders Display', data: displayBlack, weight: 900 as const, style: 'normal' as const },
-    { name: 'IBM Plex Mono', data: mono, weight: 500 as const, style: 'normal' as const },
-    { name: 'IBM Plex Sans', data: body, weight: 500 as const, style: 'normal' as const },
-  ];
 }

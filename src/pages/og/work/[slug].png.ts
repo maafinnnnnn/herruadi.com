@@ -1,65 +1,51 @@
 import { getCollection } from 'astro:content';
-import { OG, readImageDataUri, ogAvatarRow, ogDomain, ogAccentBar, ogEyebrow, getOgFonts, renderOgPng } from '../../../lib/og-template';
+import { exhibits } from '../../../config/exhibits';
+import { OG, ogCard, ogFoot, ogImage, ogText, ogTitle, el, img, renderOgPng } from '../../../lib/og-template';
 
 export const prerender = true;
+
+// The Case Log crop, with the same orange frame, is the picture on the card.
+const FILES: Record<string, string> = {
+  ayce: 'ayce-menu-performance.png',
+  hoteely: 'hoteely-calendar.png',
+  vantagelab: 'vantagelab-daily-dose.png',
+};
+const CROP = { w: 608, h: 380 };
 
 export async function getStaticPaths() {
   const projects = await getCollection('work');
   return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
 }
 
-export async function GET({ props }: { props: { project: Awaited<ReturnType<typeof getCollection>>[number] } }) {
+export async function GET({ props }: { props: { project: any } }) {
   const { project } = props;
-  const photo = readImageDataUri('/images/about.jpg');
-  const fonts = await getOgFonts();
+  const ex = exhibits[project.id];
+  const src = FILES[project.id] ? await ogImage(`src/assets/exhibits/${FILES[project.id]}`, CROP.w, CROP.h) : null;
 
-  const tree = {
-    type: 'div',
-    props: {
-      style: {
-        display: 'flex',
-        flexDirection: 'column',
-        width: '1200px',
-        height: '630px',
-        background: OG.paper,
-        padding: '64px 72px',
-        position: 'relative',
-      },
-      children: [
-        ogEyebrow('Case Study'),
-        {
-          type: 'div',
-          props: {
-            style: { display: 'flex', flex: 1, flexDirection: 'column', justifyContent: 'center', gap: 16 },
-            children: [
-              {
-                type: 'span',
-                props: {
-                  style: { fontFamily: OG.display, fontWeight: 900, fontSize: 135, color: OG.ink, lineHeight: 1 },
-                  children: project.data.title,
-                },
-              },
-              {
-                type: 'span',
-                props: {
-                  style: { fontFamily: OG.body, fontSize: 46, color: OG.inkSoft, maxWidth: 1000 },
-                  children: project.data.label,
-                },
-              },
-            ],
-          },
-        },
-        {
-          type: 'div',
-          props: {
-            style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center' },
-            children: [ogAvatarRow(photo), ogDomain()],
-          },
-        },
-        ogAccentBar(),
-      ],
-    },
-  };
-
-  return renderOgPng(tree, fonts);
+  return renderOgPng(
+    ogCard([
+      el({ justifyContent: 'space-between', gap: 40 }, [
+        el({ flexDirection: 'column', gap: 24, width: src ? 432 : 1000 }, [
+          ogTitle([{ text: project.data.title }], src && project.data.title.length > 8 ? 92 : 136),
+          ogText(project.data.oneliner, 34, OG.ink),
+        ]),
+        ...(src
+          ? [
+              el({ position: 'relative', width: CROP.w, height: CROP.h }, [
+                img(src, CROP.w, CROP.h),
+                el({
+                  position: 'absolute',
+                  left: (ex.mark.x / 100) * CROP.w,
+                  top: (ex.mark.y / 100) * CROP.h,
+                  width: (ex.mark.w / 100) * CROP.w,
+                  height: (ex.mark.h / 100) * CROP.h,
+                  border: `4px solid ${OG.acc}`,
+                }),
+              ]),
+            ]
+          : []),
+      ]),
+      ogFoot(),
+    ])
+  );
 }

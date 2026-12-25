@@ -26,40 +26,30 @@
 }
 
 /* ---------- shared type ---------- */
-.h-label,
 .h-eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
-}
-.h-label::before,
-.h-eyebrow::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  background: var(--acc);
-  flex-shrink: 0;
 }
 .h-h2 {
   font-family: var(--sans);
   font-stretch: 68%;
   font-weight: 850;
-  font-size: clamp(2rem, 4.5vw, 3.35rem);
+  font-size: var(--t-d3);
   line-height: 0.96;
   letter-spacing: -0.005em;
   text-transform: uppercase;
-  margin-top: 16px;
   max-width: 24ch;
 }
 .h-h3 {
   font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   font-weight: 500;
   color: var(--ink3);
@@ -68,7 +58,7 @@
   border-top: 1px solid var(--rule-strong);
 }
 .h-lead {
-  font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+  font-size: var(--t-lead);
   line-height: 1.5;
   color: var(--ink2);
   max-width: 56ch;
@@ -97,7 +87,7 @@
   border-radius: 6px;
   font-family: var(--sans);
   font-weight: 700;
-  font-size: 15px;
+  font-size: var(--t-body);
   letter-spacing: -0.005em;
   line-height: 1.2;
   text-align: center;
@@ -144,7 +134,7 @@
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--t-body);
   padding: 10px 2px;
   border-bottom: 1.5px solid var(--ink);
 }
@@ -201,6 +191,11 @@
   color: var(--ink);
   user-select: none;
 }
+.h-display .rr-hl {
+  --hl-size: calc(1em * 0.88 + 1px);
+  background-size: 100% var(--hl-size);
+  background-position: 0 var(--hl-y, 50%);
+}
 .h-hero-copy {
   padding: 28px 0 36px;
   max-width: 880px;
@@ -209,7 +204,7 @@
   font-family: var(--sans);
   font-stretch: 78%;
   font-weight: 800;
-  font-size: clamp(1.75rem, 3.7vw, 3rem);
+  font-size: var(--t-d4);
   line-height: 1.04;
   letter-spacing: -0.012em;
   margin-top: 16px;
@@ -219,7 +214,7 @@
   white-space: nowrap;
 }
 .h-sub {
-  font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+  font-size: var(--t-lead);
   line-height: 1.5;
   color: var(--ink2);
   max-width: 54ch;
@@ -233,14 +228,14 @@
   margin-top: 20px;
 }
 .h-proof {
-  font-size: 11.5px;
+  font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
   margin-top: 20px;
 }
 .h-model {
-  font-size: 13.5px;
+  font-size: var(--t-sm);
   color: var(--ink3);
   margin-top: 6px;
 }
@@ -258,7 +253,7 @@
     padding: 22px 0 28px;
   }
   .h-hook {
-    font-size: clamp(2rem, 3.3vw, 2.6rem);
+    font-size: var(--t-d3);
     margin-top: 12px;
     max-width: none;
   }
@@ -273,66 +268,22 @@
   }
 }
 
-/* keyword strip */
-.h-marquee {
-  overflow: hidden;
-  border-top: 1px solid var(--rule-strong);
-  padding: 15px 0;
-}
-.h-marquee-track {
+/* what the work covers, one quiet line */
+.h-keywords {
   display: flex;
-  width: max-content;
-  animation: h-marquee 34s linear infinite;
-}
-.h-marquee:hover .h-marquee-track,
-.h-marquee:focus-within .h-marquee-track {
-  animation-play-state: paused;
-}
-.h-marquee-list,
-.h-marquee-static {
-  display: flex;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 6px 0;
   list-style: none;
   margin: 0;
-  padding: 0;
-}
-.h-marquee-list li,
-.h-marquee-static li {
-  display: inline-flex;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule-strong);
+  font-size: var(--t-sm);
   color: var(--ink2);
 }
-.h-marquee-list li::after,
-.h-marquee-static li::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  margin: 0 26px;
-  background: var(--acc);
-  transform: rotate(45deg);
-}
-.h-marquee-static {
-  display: none;
-  flex-wrap: wrap;
-  row-gap: 10px;
-}
-@keyframes h-marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .h-marquee-track {
-    display: none;
-  }
-  .h-marquee-static {
-    display: flex;
-  }
+.h-keywords li:not(:last-child)::after {
+  content: '/';
+  margin: 0 12px;
+  color: var(--ink3);
 }
 
 /* ============================================================
@@ -349,7 +300,7 @@
   margin: 0;
   aspect-ratio: 4 / 5;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 0;
   overflow: hidden;
   background: var(--bg2);
 }
@@ -369,17 +320,17 @@
   gap: 2px;
   padding: 10px 12px;
   border: 1px solid var(--chrome-line);
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--chrome);
 }
 .h-portrait-name {
   font-family: var(--sans);
   font-stretch: 70%;
   font-weight: 800;
-  font-size: 15px;
+  font-size: var(--t-body);
 }
 .h-portrait-role {
-  font-size: 10.5px;
+  font-size: var(--t-label);
   letter-spacing: 0.06em;
   color: var(--chrome-ink2);
 }
@@ -390,7 +341,7 @@
 }
 .h-pain {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   gap: 8px;
   padding: 22px 0;
   border-top: 1px solid var(--rule);
@@ -399,15 +350,17 @@
   border-bottom: 1px solid var(--rule);
 }
 .h-pain-no {
-  font-size: 12px;
-  color: var(--acc-ink);
-  padding-top: 5px;
+  font-family: var(--sans);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: var(--t-d3);
+  line-height: 0.9;
 }
 .h-pain h3 {
   font-family: var(--sans);
   font-stretch: 85%;
   font-weight: 750;
-  font-size: 1.3rem;
+  font-size: var(--t-title);
   line-height: 1.2;
 }
 .h-pain p {
@@ -422,24 +375,28 @@
 .h-pkgs {
   list-style: none;
   margin: 0;
-  padding: 16px 0;
+  padding: 28px 0 16px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 0 14px;
   align-items: stretch;
 }
 .h-pkg {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  /* Name, price, hours, fit, button, label and list share rows across the
+     cards, so the buttons line up however long the copy above them is. */
+  display: grid;
+  grid-row: span 7;
+  grid-template-rows: subgrid;
+  align-content: start;
   padding: 26px 22px 24px;
   background: var(--bg2);
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 0;
 }
 .h-pkg.is-popular {
-  margin: -16px 0;
-  padding-top: 42px;
+  margin: -28px 0 -16px;
+  padding-top: 54px;
   padding-bottom: 40px;
   background: var(--panel);
   color: var(--panel-ink);
@@ -454,11 +411,11 @@
   top: 14px;
   left: 22px;
   padding: 5px 9px;
-  border-radius: 4px;
+  border-radius: 0;
   background: var(--acc);
   color: #0f1211;
   font-family: var(--mono);
-  font-size: 10px;
+  font-size: var(--t-label);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -467,7 +424,7 @@
   font-family: var(--sans);
   font-stretch: 78%;
   font-weight: 800;
-  font-size: 1.45rem;
+  font-size: var(--t-title);
   line-height: 1.1;
 }
 .h-pkg-price {
@@ -479,8 +436,8 @@
 }
 .h-pkg-from {
   flex-basis: 100%;
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
 }
@@ -493,12 +450,12 @@
   font-family: var(--sans);
   font-stretch: 66%;
   font-weight: 850;
-  font-size: clamp(2.6rem, 4.4vw, 3.3rem);
+  font-size: var(--t-d3);
   line-height: 0.95;
   letter-spacing: -0.01em;
 }
 .h-pkg-unit {
-  font-size: 15px;
+  font-size: var(--t-body);
   font-weight: 600;
   color: var(--ink3);
 }
@@ -507,16 +464,15 @@
 }
 .h-pkg-hours {
   margin-top: 10px;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   color: var(--ink3);
 }
 .h-pkg-for {
   margin: 14px 0 22px;
-  font-size: 15px;
+  font-size: var(--t-body);
   line-height: 1.5;
   color: var(--ink2);
-  min-height: 4.5em; /* three lines, so the four buttons line up on desktop */
 }
 .h-pkg.is-popular .h-pkg-for {
   color: color-mix(in oklab, var(--panel-ink) 85%, transparent);
@@ -529,8 +485,8 @@
   margin: 24px 0 12px;
   padding-top: 18px;
   border-top: 1px solid var(--rule);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
 }
@@ -549,7 +505,7 @@
   display: flex;
   gap: 11px;
   align-items: flex-start;
-  font-size: 14.5px;
+  font-size: var(--t-sm);
   line-height: 1.45;
 }
 .h-checks .h-icon {
@@ -570,9 +526,7 @@
   padding: 0;
 }
 .h-notes li {
-  padding-left: 16px;
-  border-left: 2px solid var(--acc);
-  font-size: 14.5px;
+  font-size: var(--t-sm);
   line-height: 1.55;
   color: var(--ink2);
   max-width: 78ch;
@@ -584,7 +538,7 @@
   grid-template-columns: 1fr 1fr;
   margin-top: 24px;
   border: 1.5px solid var(--ink);
-  border-radius: 12px;
+  border-radius: 0;
   overflow: hidden;
 }
 .h-banner-col {
@@ -601,7 +555,7 @@
   font-family: var(--sans);
   font-stretch: 75%;
   font-weight: 800;
-  font-size: 1.6rem;
+  font-size: var(--t-d4);
   line-height: 1.1;
 }
 .h-banner p {
@@ -645,7 +599,7 @@
   font-family: var(--sans);
   font-stretch: 75%;
   font-weight: 800;
-  font-size: 1.5rem;
+  font-size: var(--t-d4);
   margin: 32px 0 18px;
 }
 .h-compare-cards {
@@ -655,7 +609,7 @@
   margin-top: 32px;
   padding: 22px 24px;
   border: 1px solid var(--rule);
-  border-radius: 10px;
+  border-radius: 0;
   background: var(--bg2);
 }
 .h-checks--cols {
@@ -669,8 +623,8 @@
   }
 }
 .h-common-title {
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
   margin-bottom: 14px;
@@ -680,7 +634,7 @@
 .h-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 15px;
+  font-size: var(--t-body);
 }
 .h-table th,
 .h-table td {
@@ -694,12 +648,12 @@
   font-family: var(--sans);
   font-stretch: 80%;
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: var(--t-lead);
   border-bottom: 2px solid var(--rule-strong);
 }
 .h-table tbody th {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-label);
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -732,7 +686,11 @@
   color: var(--ink);
   font-weight: 500;
 }
+.h-versus thead td {
+  border-bottom: 2px solid var(--rule-strong);
+}
 .h-versus thead th.is-direct {
+  font-weight: 800;
   box-shadow: inset 0 3px 0 var(--acc);
 }
 
@@ -749,6 +707,7 @@
 .h-stat {
   display: flex;
   flex-direction: column-reverse;
+  justify-content: flex-end;
   gap: 8px;
   padding: 26px 0 28px;
 }
@@ -761,12 +720,12 @@
   font-family: var(--sans);
   font-stretch: 62%;
   font-weight: 850;
-  font-size: clamp(3.4rem, 9vw, 6.4rem);
+  font-size: var(--t-d2);
   line-height: 0.85;
 }
 .h-stat-label {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: var(--t-label);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
@@ -778,31 +737,28 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 36px 16px;
+}
+.h-card {
+  grid-column: span 2;
+}
+/* Five pieces: two large on top, three below. */
+.h-cards--5 .h-card:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 .h-card a {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--bg2);
-  transition: transform 180ms ease, border-color 180ms ease;
-}
-.h-card a:hover {
-  transform: translateY(-3px);
-  border-color: var(--ink);
-  color: var(--ink);
+  display: block;
 }
 .h-card-thumb {
+  position: relative;
   display: block;
   aspect-ratio: 1440 / 1024;
   overflow: hidden;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
+  background: var(--bg2);
+}
+.h-card-thumb.is-crop {
+  aspect-ratio: 640 / 400;
 }
 .h-card-thumb img {
   display: block;
@@ -811,28 +767,35 @@
   object-fit: cover;
 }
 .h-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 16px 44px 18px 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding-top: 14px;
 }
 .h-card-title {
   font-family: var(--sans);
-  font-stretch: 80%;
+  font-stretch: 78%;
   font-weight: 800;
-  font-size: 1.2rem;
+  font-size: var(--t-title);
   line-height: 1.15;
 }
 .h-card-desc {
-  font-size: 14px;
+  grid-column: 1;
+  font-size: var(--t-sm);
   color: var(--ink2);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 .h-card-arrow {
-  position: absolute;
-  right: 16px;
-  bottom: 18px;
+  grid-column: 2;
+  grid-row: 1;
   color: var(--ink);
+  transition: translate 150ms ease;
+}
+.h-card a:hover .h-card-arrow {
+  translate: 3px -3px;
+}
+.h-more {
+  margin-top: 28px;
 }
 .h-exp {
   list-style: none;
@@ -858,12 +821,12 @@
   font-family: var(--sans);
   font-stretch: 85%;
   font-weight: 750;
-  font-size: 1.1rem;
+  font-size: var(--t-lead);
   line-height: 1.2;
 }
 .h-exp-meta {
-  font-size: 10.5px;
-  letter-spacing: 0.05em;
+  font-size: var(--t-label);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink3);
   line-height: 1.5;
@@ -881,7 +844,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 22px;
   counter-reset: step;
 }
@@ -891,20 +855,23 @@
 }
 .h-step-no {
   display: block;
-  font-size: 12px;
-  color: var(--acc-ink);
+  font-family: var(--sans);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: var(--t-d3);
+  line-height: 0.9;
   margin-bottom: 14px;
 }
 .h-step h3 {
   font-family: var(--sans);
   font-stretch: 85%;
   font-weight: 750;
-  font-size: 1.15rem;
+  font-size: var(--t-title);
   line-height: 1.2;
 }
 .h-step p {
   margin-top: 8px;
-  font-size: 14.5px;
+  font-size: var(--t-sm);
   color: var(--ink2);
   line-height: 1.5;
 }
@@ -938,7 +905,7 @@
   gap: 10px;
   padding: 26px;
   border: 1px solid var(--rule);
-  border-radius: 12px;
+  border-radius: 0;
   background: var(--bg2);
 }
 .h-faq-avatar {
@@ -953,7 +920,7 @@
   font-family: var(--sans);
   font-stretch: 75%;
   font-weight: 800;
-  font-size: 1.7rem;
+  font-size: var(--t-d4);
   line-height: 1.05;
   margin-top: 6px;
 }
@@ -967,15 +934,11 @@
   justify-content: center;
 }
 
-.h-acc-item {
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  background: var(--bg2);
-  margin-bottom: 10px;
-  transition: border-color 180ms ease;
+.h-acc {
+  border-top: 2px solid var(--rule-strong);
 }
-.h-acc-item[data-open='true'] {
-  border-color: var(--ink);
+.h-acc-item {
+  border-bottom: 1px solid var(--rule);
 }
 .h-acc-q {
   margin: 0;
@@ -987,15 +950,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  padding: 18px 20px;
+  min-height: 56px;
+  padding: 14px 0;
   background: none;
   border: 0;
-  border-radius: 12px;
+  border-radius: 0;
   color: var(--ink);
   text-align: left;
   font-family: var(--sans);
-  font-weight: 650;
-  font-size: 1.04rem;
+  font-weight: 700;
+  font-size: var(--t-body);
   line-height: 1.35;
   cursor: pointer;
 }
@@ -1017,7 +981,7 @@
   overflow: hidden;
 }
 .h-acc-inner p {
-  padding: 0 20px 20px;
+  padding: 0 40px 20px 0;
   color: var(--ink2);
   line-height: 1.65;
   max-width: 62ch;
@@ -1041,7 +1005,7 @@
 }
 .h-closing-inner {
   padding: clamp(36px, 6vw, 64px) clamp(24px, 5vw, 56px);
-  border-radius: 16px;
+  border-radius: 0;
   background: var(--panel);
   color: var(--panel-ink);
 }
@@ -1049,14 +1013,14 @@
   font-family: var(--sans);
   font-stretch: 66%;
   font-weight: 850;
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: var(--t-d2);
   line-height: 0.92;
   text-transform: uppercase;
   white-space: nowrap;
 }
 .h-closing-lead {
   margin-top: 18px;
-  font-size: 1.1rem;
+  font-size: var(--t-lead);
   color: color-mix(in oklab, var(--panel-ink) 78%, transparent);
   max-width: 48ch;
 }
@@ -1070,7 +1034,7 @@
 .h-btn--lg {
   min-height: 56px;
   padding: 0 24px;
-  font-size: 17px;
+  font-size: var(--t-lead);
 }
 .h-closing .h-btn--ghost {
   color: var(--panel-ink);
@@ -1102,11 +1066,11 @@
     justify-content: center;
     gap: 10px;
     min-height: 52px;
-    border-radius: 8px;
+    border-radius: 0;
     background: var(--acc);
     color: #0f1211;
     font-weight: 700;
-    font-size: 16px;
+    font-size: var(--t-body);
     box-shadow: 0 6px 0 var(--ink);
     transform: translateY(160%);
     visibility: hidden;
@@ -1132,23 +1096,22 @@
    RESPONSIVE
    ============================================================ */
 @media (max-width: 1100px) {
-  .h-pkg-for {
-    min-height: 0;
-  }
   .h-pkgs {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 0;
-    gap: 16px;
+    gap: 0 16px;
+    row-gap: 0;
+  }
+  .h-pkg {
+    margin-bottom: 16px;
   }
   .h-pkg.is-popular {
-    margin: 0;
-    padding-top: 42px;
+    margin: 0 0 16px;
+    padding-top: 54px;
     padding-bottom: 24px;
   }
-  .h-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
   .h-steps {
+    grid-auto-flow: row;
     grid-template-columns: 1fr;
     gap: 0;
   }
@@ -1211,7 +1174,7 @@
   .h-compare-card {
     padding: 18px 18px 8px;
     border: 1px solid var(--rule);
-    border-radius: 10px;
+    border-radius: 0;
     background: var(--bg2);
   }
   .h-compare-card.is-popular {
@@ -1223,7 +1186,7 @@
     font-family: var(--sans);
     font-stretch: 78%;
     font-weight: 800;
-    font-size: 1.25rem;
+    font-size: var(--t-title);
   }
   .h-compare-card dl {
     margin: 0;
@@ -1233,14 +1196,14 @@
     border-top: 1px solid var(--rule);
   }
   .h-compare-card dt {
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
+    font-size: var(--t-label);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink3);
   }
   .h-compare-card dd {
     margin: 4px 0 0;
-    font-size: 15px;
+    font-size: var(--t-body);
   }
 
   /* versus: one card per row */
@@ -1262,7 +1225,7 @@
   .h-versus tr {
     margin-bottom: 12px;
     border: 1px solid var(--rule);
-    border-radius: 10px;
+    border-radius: 0;
     overflow: hidden;
     background: var(--bg2);
   }
@@ -1271,7 +1234,7 @@
     border: 0;
     color: var(--ink);
     font-family: var(--sans);
-    font-size: 1rem;
+    font-size: var(--t-body);
     font-weight: 750;
     text-transform: none;
     letter-spacing: 0;
@@ -1285,8 +1248,8 @@
     display: block;
     margin-bottom: 4px;
     font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
+    font-size: var(--t-label);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink3);
     font-weight: 500;
@@ -1306,15 +1269,18 @@
     grid-template-columns: 1fr;
   }
   .h-stat-value {
-    font-size: clamp(3rem, 16vw, 4.6rem);
+    font-size: var(--t-d2);
+  }
+}
+@media (max-width: 720px) {
+  .h-card,
+  .h-cards--5 .h-card:nth-child(-n + 2) {
+    grid-column: 1 / -1;
   }
 }
 @media (max-width: 520px) {
-  .h-cards {
-    grid-template-columns: 1fr;
-  }
   .h-pain {
-    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
   }
   .h-closing-actions {
     flex-direction: column;
@@ -1356,30 +1322,4 @@
   .h-pkgs.h-pkgs--3 {
     grid-template-columns: 1fr;
   }
-}
-
-/* Portfolio cards with transparent mockup thumbnails (/jasa-website).
-   The thumb sits on a theme-aware surface so one PNG works in light and dark. */
-.h-card-thumb {
-  background: var(--bg2, var(--bg));
-}
-.h-card-badge {
-  align-self: flex-start;
-  margin-bottom: 4px;
-  padding: 3px 9px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--ink2);
-}
-.h-cards.h-cards--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-@media (max-width: 1100px) {
-  .h-cards.h-cards--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 720px) {
-  .h-cards.h-cards--3 { grid-template-columns: 1fr; }
 }

@@ -107,7 +107,7 @@ const quotes = testimonials.items.map((t) => ({
   .svc-quotes {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    gap: 32px 40px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -120,9 +120,8 @@ const quotes = testimonials.items.map((t) => ({
   .svc-quote {
     display: flex;
     flex-direction: column;
-    padding: 24px;
-    border: 1px solid var(--rule);
-    border-radius: 8px;
+    padding-top: 24px;
+    border-top: 2px solid var(--rule-strong);
   }
   .svc-quote-logo {
     display: flex;
@@ -155,17 +154,15 @@ const quotes = testimonials.items.map((t) => ({
     flex: 1;
   }
   .svc-quote blockquote p {
-    font-size: var(--t-body);
-    line-height: 1.6;
+    font-size: var(--t-lead);
+    line-height: 1.5;
     color: var(--ink);
   }
   .svc-quote-who {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-top: 20px;
-    padding-top: 16px;
-    border-top: 1px solid var(--rule);
+    margin-top: 24px;
   }
   .svc-quote-who :global(.svc-quote-photo) {
     flex-shrink: 0;

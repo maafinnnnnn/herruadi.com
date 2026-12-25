@@ -442,6 +442,10 @@ export const hireId: HireContent = {
       errorWa: 'Chat lewat WhatsApp',
       contactPlaceholder: 'Email atau nomor WhatsApp',
       messagePlaceholder: 'Beberapa kalimat cukup. Produknya apa, dan butuh bantuan di bagian mana?',
+      errors: {
+        name: 'Isi nama kamu dulu ya.',
+        contact: 'Isi email atau nomor WhatsApp supaya saya bisa balas.',
+      },
       submit: 'Kirim →',
       sending: 'Mengirim…',
       footnote: 'Saya balas di hari kerja yang sama atau besoknya. Belum ada komitmen apa pun.',

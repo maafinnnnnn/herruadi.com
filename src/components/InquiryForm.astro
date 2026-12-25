@@ -37,7 +37,8 @@ const uid = `inq-${page}-${variant}`;
 
     <div class="form-field">
       <label for={`${uid}-name`}>{copy.labels.name} <span class="required" aria-hidden="true">*</span></label>
-      <input id={`${uid}-name`} name="name" type="text" required autocomplete="name" />
+      <input id={`${uid}-name`} name="name" type="text" required autocomplete="name" aria-describedby={`${uid}-name-error`} />
+      <p class="field-error" id={`${uid}-name-error`} data-error-text={copy.errors.name} hidden></p>
     </div>
 
     <div class="form-field">
@@ -49,7 +50,9 @@ const uid = `inq-${page}-${variant}`;
         required
         autocomplete="email"
         placeholder={copy.contactPlaceholder}
+        aria-describedby={`${uid}-contact-error`}
       />
+      <p class="field-error" id={`${uid}-contact-error`} data-error-text={copy.errors.contact} hidden></p>
     </div>
 
     <div class="form-field">
@@ -77,7 +80,8 @@ const uid = `inq-${page}-${variant}`;
 
     <div class="form-field">
       <label for={`${uid}-message`}>{copy.labels.message} {!copy.messageOptional && <span class="required" aria-hidden="true">*</span>}</label>
-      <textarea id={`${uid}-message`} name="message" required={!copy.messageOptional} rows="4" placeholder={copy.messagePlaceholder}></textarea>
+      <textarea id={`${uid}-message`} name="message" required={!copy.messageOptional} rows="4" placeholder={copy.messagePlaceholder} aria-describedby={copy.errors.message && `${uid}-message-error`}></textarea>
+      {copy.errors.message && <p class="field-error" id={`${uid}-message-error`} data-error-text={copy.errors.message} hidden></p>}
     </div>
 
     <div class="submit-row">
@@ -200,10 +204,34 @@ const uid = `inq-${page}-${variant}`;
     if (!form || !button || !errorBox || !successBox) return;
     const idleLabel = button.textContent ?? '';
 
-    // Native validation runs first (required fields), so this only fires on a valid form.
+    // Our own message under each empty field replaces the browser bubble.
+    // Without JavaScript the native `required` checks still apply.
+    form.noValidate = true;
+    const required = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]'));
+    const check = (field: HTMLInputElement | HTMLTextAreaElement) => {
+      const box = document.getElementById(`${field.id}-error`);
+      const ok = field.value.trim() !== '';
+      field.setAttribute('aria-invalid', String(!ok));
+      if (box) {
+        box.textContent = ok ? '' : box.dataset.errorText ?? '';
+        box.hidden = ok;
+      }
+      return ok;
+    };
+    required.forEach((field) =>
+      field.addEventListener('input', () => {
+        if (field.getAttribute('aria-invalid') === 'true') check(field);
+      })
+    );
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       errorBox.hidden = true;
+      const missing = required.filter((field) => !check(field));
+      if (missing.length) {
+        missing[0].focus();
+        return;
+      }
 
       const data = new FormData(form);
       const offer = String(data.get('offer') ?? '');

@@ -5,6 +5,7 @@ import StructuredData from '../components/StructuredData.astro';
 import { Image } from 'astro:assets';
 import InquiryForm from '../components/InquiryForm.astro';
 import InquiryModal from '../components/InquiryModal.astro';
+import { exhibits } from '../config/exhibits';
 import Testimonials from '../components/Testimonials.astro';
 import portrait from '../assets/hire/herru-portrait.jpg';
 import { personSchema } from '../config/person';
@@ -227,12 +228,21 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       <a href="/work/">See all work →</a>
     </div>
     <ol class="svc-cases">
-      {work.map((project, i) => (
+      {work.map((project) => (
         <li class="svc-case">
-          <span class="svc-case-num">{String(i + 1).padStart(2, '0')}</span>
+          {exhibits[project.id] && (
+            <Image
+              class="svc-case-img"
+              src={exhibits[project.id].image}
+              alt=""
+              widths={[320, 640]}
+              sizes="(max-width: 860px) 100vw, 260px"
+              loading="lazy"
+            />
+          )}
           <div class="svc-case-main">
-            <p class="case-meta">{project.data.label}</p>
             <h3 class="svc-case-title">{project.data.title}</h3>
+            <p class="svc-case-label">{project.data.label}</p>
           </div>
           <div class="svc-case-body">
             <p>{project.data.oneliner}</p>
@@ -261,7 +271,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   )}
 
   <!-- ============ 7. FAQ ============ -->
-  <section class="svc-section" aria-labelledby="svc-faq">
+  <section class="svc-section svc-split" aria-labelledby="svc-faq">
     <h2 id="svc-faq" class="svc-h2">{faq.title}</h2>
     <div class="svc-faq">
       {faq.items.map((item) => (
@@ -390,7 +400,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     flex-direction: column;
     padding: 26px 24px 24px;
     border: 1.5px solid var(--rule-strong);
-    border-radius: 8px;
   }
   .svc-card.is-featured {
     border-color: var(--acc);
@@ -410,7 +419,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .svc-card-kicker {
     padding: 3px 8px;
-    border-radius: 3px;
     background: var(--acc);
     color: #0f1211;
   }
@@ -490,7 +498,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     margin-top: 20px;
     padding: 22px 24px;
     border: 1.5px dashed var(--ink3);
-    border-radius: 8px;
     background: var(--bg2);
   }
   @media (max-width: 860px) {
@@ -610,8 +617,8 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .svc-case {
     display: grid;
-    grid-template-columns: 44px minmax(180px, 0.8fr) minmax(0, 1.6fr) auto;
-    align-items: center;
+    grid-template-columns: 260px minmax(180px, 0.9fr) minmax(0, 1.2fr) auto;
+    align-items: start;
     gap: 8px 28px;
     padding: 18px 0;
   }
@@ -620,35 +627,37 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   @media (max-width: 860px) {
     .svc-case {
-      grid-template-columns: 36px minmax(0, 1fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .svc-case-body,
     .svc-case-link {
-      grid-column: 2;
+      justify-self: start;
     }
   }
-  .svc-case-num {
-    font-family: var(--sans);
-    font-stretch: 62%;
-    font-weight: 850;
-    font-size: var(--t-d4);
-    line-height: 0.9;
+  .svc-case :global(.svc-case-img) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 640 / 400;
+    object-fit: cover;
+    background: var(--bg2);
   }
-  .svc-case-main .case-meta {
-    margin-bottom: 4px;
+  .svc-case-label {
+    margin-top: 6px;
+    font-size: var(--t-sm);
+    line-height: 1.45;
+    color: var(--ink2);
+    text-wrap: balance;
   }
   .svc-case-title {
     font-family: var(--sans);
     font-stretch: 62%;
     font-weight: 850;
     text-transform: uppercase;
-    font-size: var(--t-title);
-    line-height: 1.05;
+    font-size: var(--t-d4);
+    line-height: 0.95;
     letter-spacing: -0.01em;
   }
   .svc-case-body p {
-    font-size: var(--t-sm);
+    font-size: var(--t-body);
     line-height: 1.55;
     color: var(--ink2);
   }
@@ -698,9 +707,19 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
 
   /* ---------- 7. faq ---------- */
+  .svc-split {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 24px 48px;
+  }
+  @media (max-width: 860px) {
+    .svc-split {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
   .svc-faq {
     border-top: 2px solid var(--rule-strong);
-    max-width: 860px;
   }
   .svc-faq-item {
     border-bottom: 1px solid var(--rule);
