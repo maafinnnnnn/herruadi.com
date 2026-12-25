@@ -1,0 +1,151 @@
+---
+import { Image } from 'astro:assets';
+import type { Teardown } from '../../config/teardowns';
+
+interface Props {
+  teardown: Teardown;
+  eager?: boolean;
+}
+const { teardown: t, eager = false } = Astro.props;
+const [W, H] = t.size;
+const box = ([x, y, w, h]: number[]) =>
+  `left:${(x / W) * 100}%;top:${(y / H) * 100}%;width:${(w / W) * 100}%;height:${(h / H) * 100}%`;
+// Phone crop: scale the same image up inside a window of the crop's shape.
+const win = ([, , w, h]: number[]) => `aspect-ratio:${w}/${h}`;
+const pan = ([x, y, w, h]: number[]) =>
+  `width:${(W / w) * 100}%;left:${(-x / w) * 100}%;top:${(-y / h) * 100}%`;
+const widths = [750, 1122, t.image.width].filter((w, i, a) => w <= t.image.width && a.indexOf(w) === i);
+---
+
+<figure class="teardown">
+  <div class="td-screen">
+    <Image
+      src={t.image}
+      alt={t.alt}
+      widths={widths}
+      sizes="(max-width: 1180px) 100vw, 1124px"
+      loading={eager ? 'eager' : 'lazy'}
+    />
+    {t.notes.map((n, i) => (
+      <span class:list={['td-mark', n.side]} style={box(n.mark)} aria-hidden="true"><b>{i + 1}</b></span>
+    ))}
+  </div>
+  <ol class="td-notes">
+    {t.notes.map((n, i) => (
+      <li>
+        <div class="td-crop" style={win(n.crop)} aria-hidden="true">
+          <Image src={t.image} alt="" widths={widths} sizes="200vw" loading="lazy" style={pan(n.crop)} />
+        </div>
+        <div class="td-text">
+          <b class="td-num" aria-hidden="true">{i + 1}</b>
+          <div>
+            <p class="td-title">{n.title}</p>
+            <p class="td-body">{n.body}</p>
+          </div>
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .teardown {
+    margin: 0;
+  }
+  .td-screen {
+    position: relative;
+  }
+  .td-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .td-mark {
+    position: absolute;
+    outline: 3px solid var(--acc);
+    transition: opacity 150ms ease;
+  }
+  .td-mark b,
+  .td-num {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    background: var(--acc);
+    color: #0f1211;
+    font-stretch: 62%;
+    font-weight: 850;
+    font-size: 20px;
+    line-height: 1;
+  }
+  /* The number hangs beside the frame, clear of the UI inside and above it. */
+  .td-mark b {
+    position: absolute;
+    right: 100%;
+    top: -3px;
+  }
+  .td-mark.right b {
+    right: auto;
+    left: 100%;
+  }
+  .td-notes {
+    list-style: none;
+    margin: 0;
+    padding: 24px 0 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+  .td-crop {
+    display: none;
+  }
+  .td-text {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .td-title {
+    font-weight: 700;
+    font-size: 17px;
+    line-height: 28px;
+  }
+  .td-body {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--ink2);
+    max-width: 38ch;
+  }
+  /* Pointing at a note keeps only its frame. */
+  @media (hover: hover) {
+    .teardown:has(li:nth-child(1):hover) .td-mark:not(:nth-of-type(1)),
+    .teardown:has(li:nth-child(2):hover) .td-mark:not(:nth-of-type(2)),
+    .teardown:has(li:nth-child(3):hover) .td-mark:not(:nth-of-type(3)) {
+      opacity: 0;
+    }
+  }
+  @media (max-width: 760px) {
+    .td-mark b {
+      display: none;
+    }
+    .td-mark {
+      outline-width: 2px;
+    }
+    .td-notes {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 36px;
+      padding-top: 36px;
+    }
+    .td-crop {
+      display: block;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .td-crop img {
+      position: absolute;
+      max-width: none;
+      height: auto;
+    }
+  }
+</style>

@@ -2,8 +2,11 @@
 import { getCollection } from 'astro:content';
 import RedlineLayout from '../../layouts/RedlineLayout.astro';
 import RedlineCTA from '../../components/redline/RedlineCTA.astro';
+import CaseCompare from '../../components/redline/CaseCompare.astro';
+import CaseTeardown from '../../components/redline/CaseTeardown.astro';
 import StructuredData from '../../components/StructuredData.astro';
 import { personSchema } from '../../config/person';
+import { caseVisuals } from '../../config/teardowns';
 import { isPlaceholderSummary } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -20,6 +23,12 @@ const { data } = project;
 const allWork = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const currentIndex = allWork.findIndex((p) => p.id === project.id);
 const next = allWork[(currentIndex + 1) % allWork.length];
+
+const { teardown, compare, covers = [], toldInTeardown = [] } = caseVisuals[project.id] ?? {};
+const decisions = data.decisions.filter((d) => !toldInTeardown.includes(d.title));
+const teardownIsHero = teardown?.slot === 'hero';
+const gallery = data.gallery.filter((shot) => !covers.includes(shot.src));
+const showGallery = gallery.length > 0 || data.gallery.length === 0;
 
 const galleryPlaceholders = Array.from({ length: data.galleryCount });
 const [galleryW, galleryH] = data.galleryRatio.split('/');
@@ -81,7 +90,9 @@ const creativeWorkSchema = {
   </section>
 
   <div style="padding:32px 0;">
-    {data.thumb ? (
+    {teardown && teardownIsHero ? (
+      <CaseTeardown teardown={teardown} eager />
+    ) : data.thumb ? (
       <img class="gallery-hero-img" src={data.thumb} alt={`${data.title} product overview`} width="1440" height="1024" />
     ) : (
       <div class="gallery-hero">Add mockup image here</div>
@@ -98,7 +109,7 @@ const creativeWorkSchema = {
   <section style="padding:32px 0; border-top:1px solid var(--rule-strong);">
     <p class="eyebrow" style="margin-bottom:20px;">Decisions</p>
     <ol class="decision-list">
-      {data.decisions.map((decision) => (
+      {decisions.map((decision) => (
         <li>
           <h2 class="decision-title">{decision.title}</h2>
           <p style="font-size:17px; line-height:1.7; color:var(--ink2); max-width:65ch;">{decision.body}</p>
@@ -107,12 +118,27 @@ const creativeWorkSchema = {
     </ol>
   </section>
 
+  {compare && (
+    <section style="padding:32px 0 40px; border-top:1px solid var(--rule-strong);">
+      <p class="eyebrow" style="margin-bottom:20px;">Before and after</p>
+      <CaseCompare compare={compare} />
+    </section>
+  )}
+
+  {teardown && !teardownIsHero && (
+    <section style="padding:32px 0 40px; border-top:1px solid var(--rule-strong);">
+      <p class="eyebrow" style="margin-bottom:20px;">One screen, up close</p>
+      <CaseTeardown teardown={teardown} />
+    </section>
+  )}
+
   <!-- ============ THE WORK ============ -->
+  {showGallery && (
   <section style="padding:32px 0 40px; border-top:1px solid var(--rule-strong);">
     <p class="eyebrow" style="margin-bottom:20px;">The Work</p>
     <div class="gallery-grid">
-      {data.gallery.length > 0
-        ? data.gallery.map((shot, i) => {
+      {gallery.length > 0
+        ? gallery.map((shot, i) => {
             const exhibit = shot.label ? `EXHIBIT ${String(i + 1).padStart(2, '0')} · ${shot.label}` : '';
             const lightboxText = [exhibit, shot.caption].filter(Boolean).join(' · ');
             return (
@@ -146,8 +172,9 @@ const creativeWorkSchema = {
         : galleryPlaceholders.map(() => <div class="gallery-box">Add mockup image here</div>)}
     </div>
   </section>
+  )}
 
-  {data.gallery.length > 0 && (
+  {gallery.length > 0 && (
     <div class="lightbox" id="lightbox" data-open="false" aria-hidden="true">
       <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">

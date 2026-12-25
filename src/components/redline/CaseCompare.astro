@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import type { Compare } from '../../config/teardowns';
+
+interface Props {
+  compare: Compare;
+}
+const { compare: c } = Astro.props;
+const shared = { widths: [1122, c.after.width], sizes: '(max-width: 760px) 180vw, 1124px', loading: 'lazy' as const };
+---
+
+<figure class="compare" data-compare>
+  <div class="cmp-stage">
+    <Image src={c.after} alt={c.afterAlt} {...shared} />
+    <div class="cmp-before"><Image src={c.before} alt={c.beforeAlt} {...shared} /></div>
+    <span class="cmp-line" aria-hidden="true"><i>↔</i></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Compare the earlier version with the redesign" />
+  </div>
+  <figcaption>
+    <span><s>Earlier version</s>{c.beforeNote}</span>
+    <span><b>Redesign</b>{c.afterNote}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .compare {
+    --p: 50%;
+    margin: 0;
+  }
+  .cmp-stage {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+  }
+  .cmp-stage img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+  .cmp-before {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    clip-path: inset(0 calc(100% - var(--p)) 0 0);
+  }
+  .cmp-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--p);
+    width: 4px;
+    margin-left: -2px;
+    background: var(--acc);
+  }
+  .cmp-line i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    background: var(--acc);
+    color: #0f1211;
+    font-style: normal;
+    font-size: 20px;
+  }
+  .cmp-stage input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .cmp-stage:has(input:focus-visible) {
+    outline: 2px solid var(--acc);
+    outline-offset: 3px;
+  }
+  .compare figcaption {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    padding-top: 14px;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--ink2);
+  }
+  .compare figcaption span:last-child {
+    text-align: right;
+  }
+  .compare figcaption s,
+  .compare figcaption b {
+    display: block;
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--ink);
+  }
+  .compare figcaption s {
+    color: var(--ink3);
+    text-decoration-thickness: 2px;
+  }
+  /* Phones: a square window on the part that changed, at a readable size. */
+  @media (max-width: 760px) {
+    .cmp-stage {
+      aspect-ratio: 1;
+    }
+    .cmp-stage img {
+      position: absolute;
+      width: 160%;
+      left: -1%;
+      top: -8%;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-compare]').forEach((el) => {
+    const input = el.querySelector('input')!;
+    const set = (v: number) => {
+      input.value = String(v);
+      el.style.setProperty('--p', `${v}%`);
+    };
+    input.addEventListener('input', () => el.style.setProperty('--p', `${input.value}%`));
+    // Follow the pointer exactly; the native thumb is offset near the edges.
+    const follow = (e: PointerEvent) => {
+      const r = input.getBoundingClientRect();
+      set(Math.round(Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100))));
+    };
+    input.addEventListener('pointerdown', (e) => requestAnimationFrame(() => follow(e)));
+    input.addEventListener('pointermove', (e) => {
+      if (e.buttons) requestAnimationFrame(() => follow(e));
+    });
+  });
+</script>
