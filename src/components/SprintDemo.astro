@@ -1,0 +1,578 @@
+---
+// AI Feature Sprint demo on /services: ask a task list in plain words.
+// Rules live in src/lib/client/task-query.ts and run in the visitor's browser.
+// To remove the section, delete its one line in src/pages/services.astro.
+import { OFFERS } from '../config/services';
+
+const examples = ['overdue tasks from the Bandung team this week', "Rina's tasks", 'anything urgent?'];
+
+// The part a Sprint is really about. The demo marks the one it is using.
+const rules = [
+  { id: 'show', title: 'Show how it was read', body: 'Your words turn into filters you can see and change.' },
+  { id: 'ask', title: 'Ask when unsure', body: 'A word with two meanings gets a question, not a guess.' },
+  { id: 'admit', title: 'Say what it missed', body: 'Anything it could not use is named, never dropped quietly.' },
+];
+---
+
+<section class="sd svc-anchor" id="sprint-demo" aria-labelledby="sd-title" data-sprint-demo hidden>
+  <div class="sd-head">
+    <h2 id="sd-title">Try the kind of feature a Sprint builds</h2>
+    <p class="sd-lead">
+      Ask this task list in plain words. It is a simulation: simple rules in your browser, no AI model and
+      invented data. The behavior is the point, because that is what we agree on before anything gets built.
+    </p>
+  </div>
+
+  <div class="sd-grid">
+    <div class="sd-app">
+      <form class="sd-form" data-form>
+        <label for="sd-q">Ask about these tasks</label>
+        <div class="sd-ask">
+          <input id="sd-q" name="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" />
+          <button type="submit">Ask</button>
+        </div>
+      </form>
+      <p class="sd-examples">
+        Try
+        {examples.map((e) => <button type="button" data-example={e}>{e}</button>)}
+      </p>
+
+      <div class="sd-answer" aria-live="polite">
+        <div class="sd-chips" data-chips hidden></div>
+        <div class="sd-ask-back" data-question hidden></div>
+        <p class="sd-missed" data-missed hidden></p>
+      </div>
+
+      <div class="sd-table-top">
+        <p data-count role="status"></p>
+        <p>Today is Thu 14 Jan</p>
+      </div>
+      <div class="sd-table-wrap">
+        <table class="sd-table">
+          <caption class="sd-sr">Tasks matching your question</caption>
+          <thead>
+            <tr><th scope="col">Task</th><th scope="col">Owner</th><th scope="col">Team</th><th scope="col">Status</th><th scope="col">Due</th></tr>
+          </thead>
+          <tbody data-rows></tbody>
+        </table>
+        <div class="sd-empty" data-empty hidden></div>
+      </div>
+    </div>
+
+    <div class="sd-side">
+      <h3>Three rules decided first</h3>
+      <ol class="sd-rules">
+        {rules.map((r) => (
+          <li data-rule={r.id}>
+            <strong>{r.title}</strong>
+            <span>{r.body}</span>
+          </li>
+        ))}
+      </ol>
+      <a class="sd-cta" href="#start" data-form-cta data-offer={OFFERS.sprint} data-cta="sprint-demo">Bring your own feature →</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { KEY_LABELS, OPTIONS, TASKS, TODAY, apply, loosen, read } from '../lib/client/task-query';
+  import type { Filter, Question } from '../lib/client/task-query';
+
+  const root = document.querySelector<HTMLElement>('[data-sprint-demo]');
+  if (root) {
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const form = $<HTMLFormElement>('[data-form]');
+    const input = $<HTMLInputElement>('#sd-q');
+    const chips = $('[data-chips]');
+    const ask = $('[data-question]');
+    const missed = $('[data-missed]');
+    const rows = $('[data-rows]');
+    const empty = $('[data-empty]');
+    const table = $('.sd-table');
+
+    let filters: Filter[] = [];
+    let question: Question | undefined;
+    let note = '';
+
+    const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> = {}, ...kids: (Node | string)[]) => {
+      const node = Object.assign(document.createElement(tag), props);
+      node.append(...kids);
+      return node;
+    };
+    const day = (d: number) =>
+      new Date(Date.UTC(2027, 0, d)).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }).replace(',', '');
+    const describe = (f: Filter) => (f.key === 'text' ? `Title has "${f.value}"` : f.value);
+
+    function chip(f: Filter, i: number) {
+      const box = el('span', { className: 'sd-chip' });
+      const options = OPTIONS[f.key];
+      if (options) {
+        const select = el('select', { ariaLabel: `Change ${KEY_LABELS[f.key].toLowerCase()}` });
+        options.forEach((o) => select.append(el('option', { value: o, textContent: o, selected: o === f.value })));
+        select.addEventListener('change', () => {
+          filters[i] = { key: f.key, value: select.value };
+          render();
+          chips.querySelectorAll('select')[Math.min(i, chips.querySelectorAll('select').length - 1)]?.focus();
+        });
+        box.append(el('span', { className: 'sd-chip-key', textContent: KEY_LABELS[f.key] }), select);
+      } else {
+        box.append(el('span', { className: 'sd-chip-key', textContent: KEY_LABELS[f.key] }), el('span', { className: 'sd-chip-value', textContent: f.value }));
+      }
+      const remove = el('button', { type: 'button', ariaLabel: `Remove ${KEY_LABELS[f.key].toLowerCase()}: ${f.value}`, textContent: '×' });
+      remove.addEventListener('click', () => {
+        filters.splice(i, 1);
+        render();
+        (chips.querySelector<HTMLElement>('button') ?? input).focus();
+      });
+      box.append(remove);
+      return box;
+    }
+
+    function render() {
+      const list = apply(filters);
+
+      chips.replaceChildren(...filters.map(chip));
+      chips.hidden = filters.length === 0;
+      if (filters.length) {
+        const reset = el('button', { type: 'button', className: 'sd-reset', textContent: 'Show all tasks' });
+        reset.addEventListener('click', () => {
+          filters = [];
+          question = undefined;
+          note = '';
+          input.value = '';
+          render();
+          input.focus();
+        });
+        chips.append(reset);
+      }
+
+      ask.hidden = !question;
+      if (question) {
+        const answers = question.answers.map(({ label, filter }) => {
+          const b = el('button', { type: 'button', textContent: label });
+          b.addEventListener('click', () => {
+            question = undefined;
+            filters = [...filters.filter((f) => f.key !== filter.key), { ...filter }];
+            render();
+            input.focus();
+          });
+          return b;
+        });
+        ask.replaceChildren(el('p', { textContent: question.text }), el('div', {}, ...answers));
+      }
+
+      missed.hidden = !note;
+      missed.textContent = note;
+
+      rows.replaceChildren(
+        ...list.map((t) => {
+          const late = t.due < TODAY && t.status !== 'Done';
+          const cells: [string, string][] = [
+            ['Task', t.title],
+            ['Owner', t.owner],
+            ['Team', t.team],
+            ['Status', t.status],
+            ['Due', day(t.due)],
+          ];
+          const tr = el('tr', { className: late ? 'is-late' : '' });
+          cells.forEach(([name, value], i) => {
+            const td = el(i === 0 ? 'th' : 'td', { textContent: value });
+            if (i === 0) td.setAttribute('scope', 'row');
+            if (name === 'Due' && late) td.append(el('span', { className: 'sd-sr', textContent: ', overdue' }));
+            tr.append(td);
+          });
+          return tr;
+        })
+      );
+      table.hidden = list.length === 0;
+      empty.hidden = list.length > 0;
+      if (!list.length) {
+        const fix = loosen(filters);
+        empty.replaceChildren(el('p', { textContent: 'No task matches all of that.' }));
+        if (fix) {
+          const b = el('button', { type: 'button', textContent: `Drop "${describe(filters[fix.drop])}" to see ${fix.count}` });
+          b.addEventListener('click', () => {
+            filters.splice(fix.drop, 1);
+            render();
+            input.focus();
+          });
+          empty.append(b);
+        }
+      }
+      $('[data-count]').textContent = `${list.length} of ${TASKS.length} tasks`;
+
+      const active = question ? 'ask' : note ? 'admit' : filters.length ? 'show' : '';
+      root!.querySelectorAll<HTMLElement>('[data-rule]').forEach((li) => li.classList.toggle('is-on', li.dataset.rule === active));
+    }
+
+    function submit(text: string) {
+      const r = read(text);
+      filters = r.filters;
+      question = r.question;
+      const quoted = r.unread.map((w) => `"${w}"`);
+      const words = quoted.length > 1 ? `${quoted.slice(0, -1).join(', ')} and ${quoted[quoted.length - 1]}` : quoted[0];
+      const parts: string[] = [];
+      if (r.excludes) parts.push("I can't leave things out yet, so I only used the rest of your question.");
+      if (words) parts.push(`I couldn't use ${words}. I know teams, people, status and dates.`);
+      note = parts.join(' ');
+      render();
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submit(input.value);
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach((b) =>
+      b.addEventListener('click', () => {
+        input.value = b.dataset.example ?? '';
+        submit(input.value);
+      })
+    );
+
+    // Opens with the first example answered, so the idea is clear without typing.
+    root.hidden = false;
+    input.value = root.querySelector<HTMLButtonElement>('[data-example]')?.dataset.example ?? '';
+    submit(input.value);
+  }
+</script>
+
+<style is:global>
+  .sd {
+    padding: 64px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sd[hidden],
+  .sd [hidden] {
+    display: none !important;
+  }
+  .sd-head h2 {
+    font-stretch: 70%;
+    font-weight: 800;
+    font-size: var(--t-d3);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .sd-lead {
+    max-width: 66ch;
+    margin: 16px 0 32px;
+    color: var(--ink2);
+    line-height: 1.6;
+  }
+  .sd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 3fr);
+    gap: 32px 48px;
+  }
+  .sd-form label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .sd-ask {
+    display: flex;
+    border: 2px solid var(--rule-strong);
+  }
+  .sd-ask:focus-within {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px;
+  }
+  .sd-ask input {
+    flex: 1;
+    min-width: 0;
+    height: 56px;
+    padding: 0 16px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--t-lead);
+    outline: none;
+  }
+  .sd-ask button {
+    padding: 0 24px;
+    border: 0;
+    background: var(--ink);
+    color: var(--bg);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sd-examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 16px;
+    margin-top: 8px;
+    font-size: var(--t-sm);
+    color: var(--ink2);
+  }
+  .sd-examples button,
+  .sd-reset {
+    min-height: 40px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font-size: var(--t-sm);
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-color: var(--ink3);
+    text-underline-offset: 4px;
+    cursor: pointer;
+  }
+  .sd-examples button:hover,
+  .sd-reset:hover {
+    text-decoration-color: var(--acc);
+    text-decoration-thickness: 2px;
+  }
+
+  .sd-answer > * {
+    margin-top: 16px;
+  }
+  .sd-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .sd-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-left: 12px;
+    background: var(--bg2);
+    font-size: var(--t-sm);
+  }
+  .sd-chip-key {
+    color: var(--ink2);
+  }
+  .sd-chip-value {
+    padding-left: 6px;
+    font-weight: 700;
+  }
+  .sd-chip select {
+    field-sizing: content;
+    height: 40px;
+    padding: 0 18px 0 6px;
+    border: 0;
+    border-radius: 0;
+    appearance: none;
+    background: linear-gradient(45deg, transparent 50%, var(--ink) 50%) right 9px center / 5px 5px no-repeat,
+      linear-gradient(-45deg, transparent 50%, var(--ink) 50%) right 4px center / 5px 5px no-repeat;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .sd-chip select option {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .sd-chip button {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: none;
+    color: var(--ink2);
+    font-size: var(--t-lead);
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sd-chip button:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .sd-reset {
+    margin-left: 8px;
+  }
+  .sd-ask-back {
+    padding: 16px;
+    border: 2px solid var(--acc);
+  }
+  .sd-ask-back p {
+    font-weight: 700;
+  }
+  .sd-ask-back div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .sd-ask-back button,
+  .sd-empty button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: var(--t-sm);
+    cursor: pointer;
+  }
+  .sd-ask-back button:hover,
+  .sd-empty button:hover {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .sd-missed {
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .sd-table-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 24px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--rule-strong);
+    font-size: var(--t-sm);
+    color: var(--ink2);
+  }
+  .sd-table-top [data-count] {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  /* Holds its height, so the page doesn't jump between answers. */
+  .sd-table-wrap {
+    height: 330px;
+    overflow-y: auto;
+  }
+  .sd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--t-sm);
+    text-align: left;
+  }
+  .sd-table th,
+  .sd-table td {
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.4;
+    font-weight: 400;
+    color: var(--ink2);
+    vertical-align: top;
+  }
+  .sd-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+  }
+  .sd-table tbody th {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .sd-table td:last-child {
+    white-space: nowrap;
+  }
+  .sd-table .is-late td:last-child {
+    color: var(--acc-ink);
+    font-weight: 700;
+  }
+  .sd-empty {
+    padding: 32px 0;
+  }
+  .sd-empty p {
+    margin-bottom: 14px;
+    font-weight: 700;
+  }
+
+  .sd-side h3 {
+    font-weight: 700;
+    font-size: var(--t-body);
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--rule-strong);
+  }
+  .sd-rules {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sd-rules li {
+    position: relative;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink2);
+    font-size: var(--t-sm);
+    line-height: 1.5;
+  }
+  .sd-rules strong {
+    display: block;
+    font-size: var(--t-body);
+    color: var(--ink);
+    width: fit-content;
+    padding: 0 0.2em;
+    margin-left: -0.2em;
+    background: linear-gradient(var(--acc), var(--acc)) 0 0 / 0 100% no-repeat;
+    transition: background-size 220ms ease;
+  }
+  .sd-rules .is-on strong {
+    background-size: 100% 100%;
+    color: #0f1211;
+  }
+  .sd-cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 20px;
+    font-weight: 700;
+    border-bottom: 2px solid var(--acc);
+  }
+  .sd-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 960px) {
+    .sd-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .sd-ask input {
+      padding: 0 12px;
+      font-size: var(--t-body);
+    }
+    .sd-ask button {
+      padding: 0 18px;
+    }
+    /* One block per task: title, then the details on one or two lines. */
+    .sd-table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+    .sd-table,
+    .sd-table tbody {
+      display: block;
+    }
+    .sd-table tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sd-table tbody th,
+    .sd-table tbody td {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    .sd-table tbody th {
+      flex-basis: 100%;
+      margin-bottom: 2px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sd-rules strong {
+      transition: none;
+    }
+  }
+</style>

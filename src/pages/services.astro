@@ -6,6 +6,7 @@ import { Image } from 'astro:assets';
 import InquiryForm from '../components/InquiryForm.astro';
 import InquiryModal from '../components/InquiryModal.astro';
 import { exhibits } from '../config/exhibits';
+import SprintDemo from '../components/SprintDemo.astro';
 import Testimonials from '../components/Testimonials.astro';
 import portrait from '../assets/hire/herru-portrait.jpg';
 import { personSchema } from '../config/person';
@@ -184,6 +185,9 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
       <a class="svc-btn svc-audit-cta" href="#start" data-form-cta data-offer={OFFERS.audit} data-cta="audit">{auditStrip.cta}</a>
     </div>
   </section>
+
+  <!-- ============ 3b. SPRINT DEMO ============ -->
+  <SprintDemo />
 
   <!-- ============ 4. WHICH ONE FITS YOU ============ -->
   <section class="svc-section" aria-labelledby="svc-which">
