@@ -102,7 +102,7 @@ const creativeWorkSchema = {
   <!-- ============ THE CHALLENGE ============ -->
   <section style="padding:32px 0; border-top:1px solid var(--rule-strong);">
     <p class="eyebrow" style="margin-bottom:20px;">Symptom</p>
-    <p style="font-size:17px; line-height:1.7; color:var(--ink2); max-width:65ch;">{data.challenge}</p>
+    <p style="font-size:var(--t-lead); line-height:1.7; color:var(--ink2); max-width:65ch;">{data.challenge}</p>
   </section>
 
   <!-- ============ DECISIONS ============ -->
@@ -112,7 +112,7 @@ const creativeWorkSchema = {
       {decisions.map((decision) => (
         <li>
           <h2 class="decision-title">{decision.title}</h2>
-          <p style="font-size:17px; line-height:1.7; color:var(--ink2); max-width:65ch;">{decision.body}</p>
+          <p style="font-size:var(--t-lead); line-height:1.7; color:var(--ink2); max-width:65ch;">{decision.body}</p>
         </li>
       ))}
     </ol>
@@ -206,7 +206,6 @@ const creativeWorkSchema = {
   <section>
     <div class="section-head" style="padding:48px 0 18px;">
       <div>
-        <p class="tag mono upper">Next</p>
         <h2>Keep reading the log.</h2>
       </div>
     </div>

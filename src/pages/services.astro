@@ -94,7 +94,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   <section class="hero svc-hero">
     <div class="hero-grid">
       <div class="hero-main">
-        <p class="eyebrow">{hero.eyebrow}</p>
         <h1 class="verdict">{heroLead}<span class="rr-hl">{hero.highlight}</span></h1>
         <p class="page-lead svc-lead">{hero.sub}</p>
         <div class="svc-hero-actions">
@@ -306,11 +305,11 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
 
   /* ---------- hero ---------- */
-  /* Eyebrow sits directly above the headline here (no client brief block).
+  /* No client brief block above the headline here.
      Same type scale as the homepage .verdict; max-width is 16ch instead of
      12ch because "operations" alone fills 12ch, which stacked one word per line. */
   .svc-hero .verdict {
-    margin-top: 18px;
+    margin-top: 0;
     max-width: 16ch;
   }
   /* Smooth in-page jumps (hero to #ways), unless reduced motion. */
@@ -342,7 +341,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     align-items: center;
     min-height: 44px;
     font-weight: 700;
-    font-size: 15px;
+    font-size: var(--t-body);
     border-bottom: 2px solid var(--acc);
   }
 
@@ -355,7 +354,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     font-family: var(--sans);
     font-stretch: 70%;
     font-weight: 800;
-    font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+    font-size: var(--t-d3);
     line-height: 1;
     letter-spacing: -0.01em;
     text-transform: uppercase;
@@ -404,8 +403,8 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     align-items: center;
     gap: 10px;
     font-family: var(--mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
+    font-size: var(--t-label);
+    letter-spacing: 0.06em;
     color: var(--ink3);
     text-transform: uppercase;
   }
@@ -419,19 +418,19 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     font-family: var(--sans);
     font-stretch: 70%;
     font-weight: 850;
-    font-size: clamp(1.8rem, 2.6vw, 2.2rem);
+    font-size: var(--t-d4);
     line-height: 0.95;
     text-transform: uppercase;
     margin-top: 14px;
   }
   .svc-card-tagline {
     font-weight: 700;
-    font-size: 16px;
+    font-size: var(--t-body);
     line-height: 1.4;
     margin-top: 14px;
   }
   .svc-card-for {
-    font-size: 14.5px;
+    font-size: var(--t-sm);
     line-height: 1.6;
     color: var(--ink2);
     margin-top: 10px;
@@ -446,7 +445,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     gap: 10px;
   }
   .svc-card-list .check-item {
-    font-size: 14.5px;
+    font-size: var(--t-sm);
     line-height: 1.5;
   }
   .svc-card-meta {
@@ -474,7 +473,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     border: 1.5px solid var(--ink);
     border-radius: 6px;
     font-weight: 700;
-    font-size: 17px;
+    font-size: var(--t-lead);
     transition: transform 150ms ease, box-shadow 150ms ease;
   }
   .svc-btn:hover {
@@ -504,19 +503,19 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     font-family: var(--sans);
     font-stretch: 70%;
     font-weight: 850;
-    font-size: 1.7rem;
+    font-size: var(--t-d4);
     line-height: 1;
     text-transform: uppercase;
     margin-top: 6px;
   }
   .svc-audit-meta {
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: var(--t-label);
     color: var(--ink);
     margin-top: 8px;
   }
   .svc-audit-body {
-    font-size: 15px;
+    font-size: var(--t-body);
     line-height: 1.6;
     color: var(--ink2);
   }
@@ -536,7 +535,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     width: 100%;
     min-width: 640px;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: var(--t-body);
     line-height: 1.45;
   }
   .svc-table th,
@@ -549,13 +548,13 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   .svc-table thead th {
     font-family: var(--sans);
     font-weight: 800;
-    font-size: 16px;
+    font-size: var(--t-body);
   }
   .svc-table tbody th {
     font-family: var(--mono);
     font-weight: 400;
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
+    font-size: var(--t-label);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink3);
     width: 18%;
@@ -587,13 +586,13 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     font-family: var(--sans);
     font-stretch: 62%;
     font-weight: 850;
-    font-size: 56px;
+    font-size: var(--t-d3);
     line-height: 0.9;
     color: var(--ink);
   }
   .svc-steps p {
     margin-top: 12px;
-    font-size: 15.5px;
+    font-size: var(--t-body);
     line-height: 1.6;
     color: var(--ink2);
   }
@@ -633,7 +632,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     font-family: var(--sans);
     font-stretch: 62%;
     font-weight: 850;
-    font-size: 36px;
+    font-size: var(--t-d4);
     line-height: 0.9;
   }
   .svc-case-main .case-meta {
@@ -641,14 +640,15 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .svc-case-title {
     font-family: var(--sans);
-    font-stretch: 125%;
-    font-weight: 700;
-    font-size: 1.45rem;
+    font-stretch: 62%;
+    font-weight: 850;
+    text-transform: uppercase;
+    font-size: var(--t-title);
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.01em;
   }
   .svc-case-body p {
-    font-size: 14.5px;
+    font-size: var(--t-sm);
     line-height: 1.55;
     color: var(--ink2);
   }
@@ -658,7 +658,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     gap: 8px;
     margin-top: 6px;
     font-family: var(--mono);
-    font-size: 11.5px;
+    font-size: var(--t-label);
     color: var(--ink);
   }
   .svc-case-outcome::before {
@@ -683,7 +683,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     gap: 8px;
   }
   .svc-recent li {
-    font-size: 15.5px;
+    font-size: var(--t-body);
     padding-left: 18px;
     position: relative;
   }
@@ -713,7 +713,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     min-height: 56px;
     padding: 14px 0;
     font-weight: 700;
-    font-size: 16.5px;
+    font-size: var(--t-body);
     line-height: 1.35;
     cursor: pointer;
     list-style: none;
@@ -749,7 +749,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .svc-faq-item p {
     padding: 0 40px 20px 0;
-    font-size: 15.5px;
+    font-size: var(--t-body);
     line-height: 1.65;
     color: var(--ink2);
     max-width: 68ch;
@@ -757,7 +757,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
 
   .svc-id-note {
     padding: 20px 0;
-    font-size: 14px;
+    font-size: var(--t-sm);
     color: var(--ink2);
   }
   .svc-id-note a {
@@ -791,7 +791,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     object-fit: cover;
   }
   .svc-direct p {
-    font-size: 15px;
+    font-size: var(--t-body);
     line-height: 1.5;
     color: var(--ink);
     font-weight: 600;

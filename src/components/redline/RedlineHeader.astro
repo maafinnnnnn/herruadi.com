@@ -12,7 +12,6 @@ const { active = '', hideServices = false } = Astro.props;
   <div class="tb-row">
     <div class="tb-top">
       <div class="tb-name">
-        <span class="tb-label">Practitioner</span>
         <a href="/"><span class="tb-value">Herru Adi</span></a>
       </div>
       <button
@@ -35,14 +34,6 @@ const { active = '', hideServices = false } = Astro.props;
     </div>
 
     <div class="tb-collapse" id="tb-collapse" data-open="false">
-      <div class="tb-cell">
-        <span class="tb-label">Discipline</span>
-        <span class="tb-value small">Strategic Design</span>
-      </div>
-      <div class="tb-cell">
-        <span class="tb-label">Rev.</span>
-        <span class="tb-value small">09 YRS · 2026</span>
-      </div>
       <nav class="tb-nav">
         <a href="/work/" aria-current={active === 'work' ? 'page' : undefined}>Work</a>
         <a href="/about/" aria-current={active === 'about' ? 'page' : undefined}>About</a>
