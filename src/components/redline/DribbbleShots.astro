@@ -1,0 +1,98 @@
+---
+// Other work, linked to Dribbble. Same cards as "Contoh kerjaan" on
+// /jasa-website: picture, title with an arrow, one line. Data in src/config/shots.ts.
+import ProjectThumb from './ProjectThumb.astro';
+import HireIcon from '../hire/HireIcon.astro';
+import { shots, dribbbleProfile } from '../../config/shots';
+---
+
+<section class="shots" aria-labelledby="shots-title">
+  <h2 id="shots-title">More on Dribbble</h2>
+  <ul>
+    {shots.map((s) => (
+      <li>
+        <a href={s.href} target="_blank" rel="noopener noreferrer">
+          <ProjectThumb thumb={s.thumb} sizes="(max-width: 720px) 100vw, 560px" />
+          <span class="shot-title">{s.title}<HireIcon name="external" size={18} /></span>
+          <span class="shot-desc">{s.descriptor}</span>
+          <span class="shot-sr">(opens Dribbble in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <a class="case-link" href={dribbbleProfile} target="_blank" rel="noopener noreferrer">
+    See everything on Dribbble →<span class="shot-sr">(opens in a new tab)</span>
+  </a>
+</section>
+
+<style>
+  .shots {
+    border-top: 2px solid var(--rule-strong);
+    padding: 72px 0 96px;
+  }
+  .shots h2 {
+    font-stretch: 70%;
+    font-weight: 800;
+    font-size: var(--t-d3);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+  }
+  .shots ul {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px 32px;
+  }
+  .shots li a {
+    display: block;
+  }
+  .shot-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-top: 18px;
+    font-stretch: 78%;
+    font-weight: 800;
+    font-size: var(--t-title);
+    line-height: 1.15;
+  }
+  .shot-title :global(svg) {
+    flex: none;
+    transition: translate 150ms ease;
+  }
+  .shots li a:hover .shot-title :global(svg) {
+    translate: 3px -3px;
+  }
+  .shot-desc {
+    display: block;
+    margin-top: 6px;
+    font-size: var(--t-body);
+    color: var(--ink2);
+    line-height: 1.45;
+  }
+  .shot-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 720px) {
+    .shots {
+      padding: 56px 0 72px;
+    }
+    .shots h2 {
+      margin-bottom: 28px;
+    }
+    .shots ul {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+</style>

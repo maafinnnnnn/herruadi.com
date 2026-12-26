@@ -1,8 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
-import { Image } from 'astro:assets';
 import HireIcon from './HireIcon.astro';
-import { exhibits } from '../../config/exhibits';
+import ProjectThumb from '../redline/ProjectThumb.astro';
+import { thumbFor } from '../../config/thumbs';
 import type { HireContent } from '../../config/hire/types';
 
 interface Props {
@@ -19,17 +19,13 @@ const isProfile = (item: (typeof proof.portfolio)[number]) => item.ctaId === 'po
 const more = proof.portfolio.find(isProfile);
 const cards = proof.portfolio.filter((item) => !isProfile(item)).map((item) => {
   if (item.kind === 'external') {
-    return { ...item, thumb: undefined as string | undefined, image: item.thumb, crop: false, imageAlt: item.thumbAlt };
+    return { ...item, thumb: item.thumb && { image: item.thumb, alt: item.thumbAlt ?? '' } };
   }
   const entry = works.find((w) => w.id === item.id);
   return {
     kind: 'work' as const,
     title: entry?.data.title ?? item.id,
-    thumb: entry?.data.thumb,
-    // The same close-up as the Case Log, so the UI is readable at card size.
-    image: exhibits[item.id]?.image,
-    crop: Boolean(exhibits[item.id]),
-    imageAlt: exhibits[item.id]?.alt ?? '',
+    thumb: thumbFor(item.id),
     href: `/work/${item.id}/`,
     descriptor: item.descriptor,
     ctaId: item.ctaId,
@@ -57,20 +53,7 @@ const cards = proof.portfolio.filter((item) => !isProfile(item)).map((item) => {
     {cards.map((card) => (
       <li class="h-card reveal">
         <a href={card.href} target="_blank" rel="noopener noreferrer" data-cta={card.ctaId}>
-          <span class:list={['h-card-thumb', { 'is-crop': card.crop }]}>
-            {card.image ? (
-              <Image
-                src={card.image}
-                alt={card.imageAlt}
-                widths={[480, 720, 1160]}
-                sizes="(max-width: 720px) 100vw, 580px"
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <img src={card.thumb} alt="" width="1440" height="1024" loading="lazy" decoding="async" />
-            )}
-          </span>
+          <ProjectThumb thumb={card.thumb} sizes="(max-width: 720px) 100vw, 580px" />
           <span class="h-card-body">
             <span class="h-card-title">{card.title}</span>
             <span class="h-card-arrow" aria-hidden="true"><HireIcon name="external" size={18} /></span>

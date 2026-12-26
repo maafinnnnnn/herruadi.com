@@ -560,7 +560,6 @@ nav.tb-nav a.cta:hover {
   color: var(--ink2);
   line-height: 1.45;
 }
-.case .fields .field:last-child dd,
 .signoff-fields .field:first-child dd {
   color: var(--ink);
   font-weight: 600;
@@ -574,44 +573,7 @@ nav.tb-nav a.cta:hover {
   content: ' · ';
 }
 
-/* ============ CASE ROW (work) ============ */
-.case {
-  border-top: 1px solid var(--rule-strong);
-  padding: 28px 0;
-  display: grid;
-  position: relative;
-  grid-template-columns: 90px minmax(0, 1fr) minmax(0, 540px);
-  gap: 14px 28px;
-}
-.case:hover .case-title {
-  color: var(--acc-ink);
-}
-.case:last-child {
-  border-bottom: 2px solid var(--rule-strong);
-}
-@media (max-width: 900px) {
-  .case {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
-  }
-}
-.case-rev {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  color: var(--ink3);
-}
-.case-rev b {
-  display: block;
-  font-family: var(--sans);
-  font-stretch: 62%;
-  font-weight: 850;
-  font-size: var(--t-d3);
-  line-height: 0.85;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin-top: 4px;
-}
+/* ============ CASE ROWS (homepage, /work) ============ */
 .case-title {
   font-family: var(--sans);
   font-stretch: 62%;
@@ -621,18 +583,6 @@ nav.tb-nav a.cta:hover {
   letter-spacing: -0.01em;
   text-transform: uppercase;
   margin-bottom: 18px;
-}
-.case-meta {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  color: var(--ink3);
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  text-wrap: balance;
-}
-.case .fields {
-  margin-bottom: 16px;
 }
 .case-link {
   display: inline-flex;
@@ -649,24 +599,6 @@ nav.tb-nav a.cta:hover {
 }
 .case-link:hover {
   color: var(--acc-ink);
-}
-.status-pill {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  color: var(--ink3);
-  text-transform: uppercase;
-}
-
-.case-rev .status-pill {
-  display: block;
-  margin-top: 12px;
-}
-/* The whole row opens the case study, not just the text link. */
-.case .case-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
 }
 
 /* ---- Calm case row: one framed picture, one sentence, and air. No rules
@@ -711,70 +643,6 @@ nav.tb-nav a.cta:hover {
   .case-calm {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
-  }
-}
-
-/* ---- Case exhibit: a piece of the real UI, close to actual size, with
-   the accent frame on the one decision the caption names. Runs flush to
-   the row's top and outer edge, so it reads as a cutting, not a card. ---- */
-.case-exhibit {
-  margin: -28px 0 0;
-}
-.exhibit-crop {
-  position: relative;
-  aspect-ratio: 640 / 400;
-  overflow: hidden;
-  background: var(--bg2);
-}
-.exhibit-crop img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.exhibit-mark {
-  position: absolute;
-  outline: 3px solid var(--acc);
-  outline-offset: 0;
-}
-.case-exhibit figcaption {
-  font-family: var(--mono);
-  font-size: var(--t-label);
-  line-height: 1.6;
-  color: var(--ink);
-  padding-top: 12px;
-}
-.case-exhibit s {
-  color: var(--ink3);
-  text-decoration-thickness: 1.5px;
-}
-@media (max-width: 900px) {
-  /* Picture first, edge to edge, so a phone shows the work before the text. */
-  .case-exhibit {
-    order: -1;
-    margin: -28px 0 6px;
-  }
-  .case-exhibit figcaption {
-    padding: 10px 0 0;
-  }
-  .case-rev {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .case-rev b {
-    margin-top: 0;
-  }
-  .case-rev .status-pill {
-    margin: 0 0 0 auto;
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .exhibit-mark {
-    transition: outline-offset 150ms ease;
-  }
-  .case:hover .exhibit-mark {
-    outline-offset: 4px;
   }
 }
 
@@ -936,12 +804,14 @@ nav.tb-nav a.cta:hover {
   letter-spacing: 0.06em;
   color: var(--ink2);
 }
+/* The one centered section on the site, like an inscription. */
 .manifesto {
+  text-align: center;
   background: var(--acc);
   color: #0f1211;
   box-shadow: 0 0 0 100vmax var(--acc);
   clip-path: inset(0 -100vmax);
-  padding: 72px 0 64px;
+  padding: 96px 0;
 }
 .manifesto .sund {
   font-stretch: 62%;
@@ -950,7 +820,9 @@ nav.tb-nav a.cta:hover {
   line-height: var(--hero-leading);
   letter-spacing: var(--hero-tracking);
   text-transform: uppercase;
-  max-width: 14ch;
+}
+.manifesto .sund span {
+  display: block;
 }
 .manifesto .eng {
   font-size: var(--t-title);
@@ -959,8 +831,9 @@ nav.tb-nav a.cta:hover {
 }
 .manifesto .seal {
   font-size: var(--t-body);
-  margin-top: 6px;
+  margin: 6px auto 0;
   max-width: 80ch;
+  text-wrap: balance;
 }
 /* ============ OUTCOME / RESULT PANEL ============ */
 .callout {

@@ -1,9 +1,4 @@
-import dribbbleThumb from '../../assets/hire/dribbble-thumb.png';
-import gunakaThumb from '../../assets/hire/gunaka-thumb.png';
-import undanganThumb from '../../assets/hire/undangan-thumb.png';
-import backroomThumb from '../../assets/hire/backroom-thumb.png';
-import ayceThumb from '../../assets/hire/ayce-thumb.png';
-import hoteelyThumb from '../../assets/hire/hoteely-thumb.png';
+import { thumbs } from '../thumbs';
 import type { HireContent } from './types';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 
@@ -225,7 +220,7 @@ export const jasaId: HireContent = {
         descriptor: 'Aplikasi SPP dan data siswa untuk sekolah',
         href: 'https://gunaka.work-adivian.workers.dev/login',
         ctaId: 'portfolio-gunaka',
-        thumb: gunakaThumb,
+        thumb: thumbs.gunaka.image,
         thumbAlt: 'Tampilan aplikasi Gunaka untuk administrasi sekolah',
         badge: 'Produk sendiri',
       },
@@ -235,7 +230,7 @@ export const jasaId: HireContent = {
         descriptor: 'Website undangan, dibangun dari desain ilustrator',
         href: 'https://fadilla-nabila.vercel.app/',
         ctaId: 'portfolio-undangan',
-        thumb: undanganThumb,
+        thumb: thumbs.undangan.image,
         thumbAlt: 'Tampilan undangan pernikahan online di layar HP',
         badge: 'Pengembangan web',
       },
@@ -245,7 +240,7 @@ export const jasaId: HireContent = {
         descriptor: 'Dashboard admin untuk toko online',
         href: 'https://backroom-demo.work-adivian.workers.dev/dashboard',
         ctaId: 'portfolio-backroom',
-        thumb: backroomThumb,
+        thumb: thumbs.backroom.image,
         thumbAlt: 'Dashboard admin toko Backroom',
         badge: 'Desain + kode',
       },
@@ -255,7 +250,7 @@ export const jasaId: HireContent = {
         descriptor: 'Sistem kasir dan operasional restoran · Brunei',
         href: 'https://ayce.app/',
         ctaId: 'portfolio-ayce',
-        thumb: ayceThumb,
+        thumb: thumbs.ayce.image,
         thumbAlt: 'Tampilan sistem operasional restoran AYCE',
       },
       {
@@ -264,7 +259,7 @@ export const jasaId: HireContent = {
         descriptor: 'Sistem manajemen hotel dan villa',
         href: 'https://dribbble.com/shots/27216081-Hoteely-Comprehensive-Property-Management-System-PMS-SaaS',
         ctaId: 'portfolio-hoteely',
-        thumb: hoteelyThumb,
+        thumb: thumbs.hoteely.image,
         thumbAlt: 'Tampilan sistem manajemen hotel Hoteely',
       },
       {
@@ -273,8 +268,6 @@ export const jasaId: HireContent = {
         descriptor: 'Lihat desain lainnya di Dribbble',
         href: 'https://dribbble.com/herruadi',
         ctaId: 'portfolio-dribbble',
-        thumb: dribbbleThumb,
-        thumbAlt: 'Shot Dribbble bertuliskan "Your data is complex. Your UI doesn\'t have to be."',
       },
     ],
     experienceTitle: 'Latar belakang',

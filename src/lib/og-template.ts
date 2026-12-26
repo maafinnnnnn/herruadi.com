@@ -29,13 +29,13 @@ export const el = (style: Record<string, unknown>, children?: Child, type = 'div
 });
 
 /** A public or src image, cropped to size and inlined for satori. */
-export async function ogImage(path: string, width: number, height: number, position = 'centre'): Promise<string | null> {
+export async function ogImage(path: string, width: number, height: number, position = 'centre', background = '#ffffff'): Promise<string | null> {
   const file = join(process.cwd(), path);
   if (!existsSync(file)) return null;
   const buf = await sharp(readFileSync(file))
     .rotate()
     .resize(width * 2, height * 2, { fit: 'cover', position })
-    .flatten({ background: '#ffffff' })
+    .flatten({ background })
     .jpeg({ quality: 86 })
     .toBuffer();
   return `data:image/jpeg;base64,${buf.toString('base64')}`;

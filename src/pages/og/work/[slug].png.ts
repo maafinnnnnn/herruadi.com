@@ -1,15 +1,10 @@
 import { getCollection } from 'astro:content';
-import { exhibits } from '../../../config/exhibits';
+import { thumbFor } from '../../../config/thumbs';
 import { OG, ogCard, ogFoot, ogImage, ogText, ogTitle, el, img, renderOgPng } from '../../../lib/og-template';
 
 export const prerender = true;
 
-// The Case Log crop, with the same orange frame, is the picture on the card.
-const FILES: Record<string, string> = {
-  ayce: 'ayce-menu-performance.png',
-  hoteely: 'hoteely-calendar.png',
-  vantagelab: 'vantagelab-daily-dose.png',
-};
+// The same thumbnail as on the site.
 const CROP = { w: 608, h: 380 };
 
 export async function getStaticPaths() {
@@ -19,8 +14,7 @@ export async function getStaticPaths() {
 
 export async function GET({ props }: { props: { project: any } }) {
   const { project } = props;
-  const ex = exhibits[project.id];
-  const src = FILES[project.id] ? await ogImage(`src/assets/exhibits/${FILES[project.id]}`, CROP.w, CROP.h) : null;
+  const src = thumbFor(project.id) ? await ogImage(`src/assets/thumbs/${project.id}.webp`, CROP.w, CROP.h, 'centre', '#dfe3de') : null;
 
   return renderOgPng(
     ogCard([
@@ -31,17 +25,7 @@ export async function GET({ props }: { props: { project: any } }) {
         ]),
         ...(src
           ? [
-              el({ position: 'relative', width: CROP.w, height: CROP.h }, [
-                img(src, CROP.w, CROP.h),
-                el({
-                  position: 'absolute',
-                  left: (ex.mark.x / 100) * CROP.w,
-                  top: (ex.mark.y / 100) * CROP.h,
-                  width: (ex.mark.w / 100) * CROP.w,
-                  height: (ex.mark.h / 100) * CROP.h,
-                  border: `4px solid ${OG.acc}`,
-                }),
-              ]),
+              img(src, CROP.w, CROP.h),
             ]
           : []),
       ]),

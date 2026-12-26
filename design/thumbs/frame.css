@@ -1,0 +1,33 @@
+/* Frames shared by every thumbnail. Change them here and rebuild, so all pictures stay alike. */
+@font-face{font-family:Roboto;src:url(fonts/roboto.woff2)}
+@font-face{font-family:Heros;src:url(fonts/texgyreheros-regular.otf);font-weight:400}
+@font-face{font-family:Heros;src:url(fonts/texgyreheros-bold.otf);font-weight:700}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2);font-weight:100 1000}
+@font-face{font-family:"DM Mono";src:url(fonts/dm-mono.woff2)}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2);font-weight:100 900}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900}
+@font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2);font-weight:300 700}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:transparent}
+body{-webkit-font-smoothing:antialiased}
+.canvas{position:relative;width:1440px;height:900px;overflow:hidden}
+.k{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+
+/* Browser window: a light Chrome-like frame, no logo of any browser. */
+.win{position:absolute;left:130px;top:96px;width:1180px;height:900px;border-radius:18px;overflow:hidden;background:#fff;border:1px solid #c3c8ce;box-shadow:0 24px 60px rgb(15 18 17/.2)}
+.strip{height:56px;background:#dfe3e8;display:flex;align-items:flex-end;padding-left:24px}
+.lights{display:flex;gap:11px;align-self:center;margin-right:24px}
+.lights i{width:16px;height:16px;border-radius:50%;background:#ff5f57}.lights i:nth-child(2){background:#febc2e}.lights i:nth-child(3){background:#28c840}
+.tab{position:relative;height:44px;width:300px;background:#fff;border-radius:13px 13px 0 0;display:flex;align-items:center;gap:12px;padding:0 16px;color:#1f2328;font:400 17px/1 Roboto}
+.tab::before,.tab::after{content:'';position:absolute;bottom:0;width:13px;height:13px;background:radial-gradient(circle at 0 0,transparent 12.5px,#fff 13px)}
+.tab::before{left:-13px}.tab::after{right:-13px;transform:scaleX(-1)}
+.fav{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;overflow:hidden;color:#fff;font:700 14px/1 Inter}
+.tab .x{margin-left:auto;color:#50565e}
+.plus{align-self:center;margin:6px 0 0 24px;color:#50565e}
+.tool{height:58px;display:flex;align-items:center;gap:24px;padding:0 22px;color:#50565e;border-bottom:1px solid #e3e6ea}
+.pill{flex:1;height:40px;border-radius:20px;background:#eef1f5;display:flex;align-items:center;gap:13px;padding:0 17px;color:#1f2328;font:400 17px/1 Roboto}
+.view{position:relative;height:690px;overflow:hidden}
+
+/* Phone */
+.phone{position:absolute;left:506px;top:88px;width:428px;height:900px;border-radius:66px;background:#0b0d0c;padding:13px;box-shadow:0 24px 60px rgb(15 18 17/.26)}
+.screen{height:100%;border-radius:53px;background:#fff;overflow:hidden}

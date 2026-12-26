@@ -1,7 +1,8 @@
 ---
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
-import CaseCover from '../components/redline/CaseCover.astro';
+import ProjectThumb from '../components/redline/ProjectThumb.astro';
+import { thumbs } from '../config/thumbs';
 import StructuredData from '../components/StructuredData.astro';
 import { personSchema } from '../config/person';
 import { testimonials } from '../config/services';
@@ -175,7 +176,7 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
 
     <div class="cases">
       <article class="case-calm">
-        <CaseCover id="ayce" />
+        <ProjectThumb thumb={thumbs.ayce} sizes="(max-width: 900px) 100vw, 660px" />
         <div class="case-calm-text">
           <p class="case-calm-meta">F&amp;B SaaS · In pilot</p>
           <h3 class="case-title">AYCE</h3>
@@ -184,7 +185,7 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
         </div>
       </article>
       <article class="case-calm">
-        <CaseCover id="hoteely" />
+        <ProjectThumb thumb={thumbs.hoteely} sizes="(max-width: 900px) 100vw, 660px" />
         <div class="case-calm-text">
           <p class="case-calm-meta">Property management system · Design delivered</p>
           <h3 class="case-title">Hoteely</h3>
@@ -193,7 +194,7 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
         </div>
       </article>
       <article class="case-calm">
-        <CaseCover id="vantagelab" />
+        <ProjectThumb thumb={thumbs.vantagelab} sizes="(max-width: 900px) 100vw, 660px" />
         <div class="case-calm-text">
           <p class="case-calm-meta">AI crypto dashboard · Shipped</p>
           <h3 class="case-title">VantageLab</h3>
@@ -225,9 +226,9 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
 
   <!-- ============ MANIFESTO STAMP ============ -->
   <section class="manifesto">
-    <p class="sund">&ldquo;Hidup harus berguna bagi sesama.&rdquo;</p>
-      <p class="eng">Life should be useful to others.</p>
-      <p class="seal">Not a tagline, the operating principle. Also my son's name: Gunaka Sasama.</p>
+    <p class="sund" lang="id">&ldquo;Hidup harus berguna <span>bagi sesama.&rdquo;</span></p>
+    <p class="eng">Life should be useful to others.</p>
+    <p class="seal">Not a tagline, the operating principle. Also my son's name: Gunaka Sasama.</p>
   </section>
 
   <!-- ============ FIELD NOTES ============ -->

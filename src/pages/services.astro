@@ -5,7 +5,8 @@ import StructuredData from '../components/StructuredData.astro';
 import { Image } from 'astro:assets';
 import InquiryForm from '../components/InquiryForm.astro';
 import InquiryModal from '../components/InquiryModal.astro';
-import { exhibits } from '../config/exhibits';
+import ProjectThumb from '../components/redline/ProjectThumb.astro';
+import { thumbFor } from '../config/thumbs';
 import SprintDemo from '../components/SprintDemo.astro';
 import Testimonials from '../components/Testimonials.astro';
 import portrait from '../assets/hire/herru-portrait.jpg';
@@ -234,16 +235,7 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     <ol class="svc-cases">
       {work.map((project) => (
         <li class="svc-case">
-          {exhibits[project.id] && (
-            <Image
-              class="svc-case-img"
-              src={exhibits[project.id].image}
-              alt=""
-              widths={[320, 640]}
-              sizes="(max-width: 860px) 100vw, 260px"
-              loading="lazy"
-            />
-          )}
+          <ProjectThumb thumb={thumbFor(project.id)} alt="" sizes="(max-width: 860px) 100vw, 300px" />
           <div class="svc-case-main">
             <h3 class="svc-case-title">{project.data.title}</h3>
             <p class="svc-case-label">{project.data.label}</p>
@@ -621,10 +613,10 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
   }
   .svc-case {
     display: grid;
-    grid-template-columns: 260px minmax(180px, 0.9fr) minmax(0, 1.2fr) auto;
-    align-items: start;
-    gap: 8px 28px;
-    padding: 18px 0;
+    grid-template-columns: 300px minmax(180px, 0.9fr) minmax(0, 1.2fr) auto;
+    align-items: center;
+    gap: 16px 32px;
+    padding: 32px 0;
   }
   .svc-case + .svc-case {
     border-top: 1px solid var(--rule);
@@ -636,13 +628,6 @@ const cross = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" strok
     .svc-case-link {
       justify-self: start;
     }
-  }
-  .svc-case :global(.svc-case-img) {
-    display: block;
-    width: 100%;
-    aspect-ratio: 640 / 400;
-    object-fit: cover;
-    background: var(--bg2);
   }
   .svc-case-label {
     margin-top: 6px;

@@ -1,4 +1,3 @@
-import dribbbleThumb from '../../assets/hire/dribbble-thumb.png';
 import type { HireContent } from './types';
 import { CONTACT_EMAIL, WHATSAPP_NUMBER } from '../site';
 
@@ -290,8 +289,6 @@ export const hireId: HireContent = {
         descriptor: 'Lihat shot lainnya di Dribbble',
         href: 'https://dribbble.com/herruadi',
         ctaId: 'portfolio-dribbble',
-        thumb: dribbbleThumb,
-        thumbAlt: 'Shot Dribbble bertuliskan "Your data is complex. Your UI doesn\'t have to be."',
       },
     ],
     experienceTitle: 'Daftar pengalaman',
