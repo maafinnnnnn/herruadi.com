@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
 import ProjectThumb from '../components/redline/ProjectThumb.astro';
@@ -115,9 +116,30 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
       line-height: 1.55;
     }
     .start-quote figcaption {
-      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
       font-size: var(--t-sm);
+      line-height: 1.45;
       color: var(--ink2);
+    }
+    .start-quote figcaption b {
+      color: var(--ink);
+    }
+    /* Same treatment as the testimonial cards: grey, color on hover. */
+    .start-quote-photo {
+      flex: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      filter: grayscale(100%);
+      transition: filter 150ms ease;
+    }
+    @media (hover: hover) {
+      .start-quote:hover .start-quote-photo {
+        filter: none;
+      }
     }
   </style>
 
@@ -220,7 +242,10 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
     </div>
     <figure class="start-quote">
       <blockquote><p>{`“${quote.quote}”`}</p></blockquote>
-      <figcaption>{quote.name}, {quote.title}, {quote.company}</figcaption>
+      <figcaption>
+        {quote.photo && <Image class="start-quote-photo" src={quote.photo} alt={`Photo of ${quote.name}`} width={48} height={48} densities={[1, 2]} loading="lazy" decoding="async" />}
+        <span><b>{quote.name}</b><br />{quote.title}, {quote.company}</span>
+      </figcaption>
     </figure>
   </section>
 
