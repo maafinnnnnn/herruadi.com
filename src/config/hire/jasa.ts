@@ -51,13 +51,11 @@ export const jasaId: HireContent = {
   },
 
   hero: {
-    eyebrow: 'Jasa Website & Aplikasi · Bandung, bisa remote',
     word: 'Website',
     headline: 'Jasa pembuatan website dan aplikasi untuk bisnis kamu, dari desain sampai online.',
-    sub: 'Satu orang yang sama mendesain dan membangun, jadi hasilnya rapi, cepat, dan gampang dipakai pelanggan kamu. Harga jelas sejak awal, mulai Rp 2,5 jt.',
+    sub: 'Satu orang yang sama mendesain dan membangun, jadi hasilnya rapi, cepat, dan gampang dipakai pelanggan kamu. Harga jelas sejak awal, mulai Rp\u00a02,5\u00a0jt.',
     primaryCta: 'Konsultasi gratis →',
     secondaryCta: 'Lihat portfolio',
-    proof: 'Product designer 9+ tahun · SaaS, fintech, F&B, hotel',
     modelNote: 'Harga per proyek, DP 50% di awal. Bukan template, didesain khusus untuk bisnis kamu.',
     keywords: [
       'Company Profile',

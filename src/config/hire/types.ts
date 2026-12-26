@@ -108,13 +108,11 @@ export interface HireContent {
   };
 
   hero: {
-    eyebrow: string;
     word: string;
     headline: string;
     sub: string;
     primaryCta: string;
     secondaryCta: string;
-    proof: string;
     modelNote: string;
     keywords: string[];
     /** Big decorative type above the H1. Two lines; the second gets the

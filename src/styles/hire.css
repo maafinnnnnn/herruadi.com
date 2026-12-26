@@ -197,8 +197,9 @@
   background-position: 0 var(--hl-y, 50%);
 }
 .h-hero-copy {
-  padding: 28px 0 36px;
-  max-width: 880px;
+  display: grid;
+  gap: 24px;
+  padding: 40px 0 56px;
 }
 .h-hook {
   font-family: var(--sans);
@@ -207,8 +208,8 @@
   font-size: var(--t-d4);
   line-height: 1.04;
   letter-spacing: -0.012em;
-  margin-top: 16px;
   max-width: 24ch;
+  text-wrap: balance;
 }
 .h-nb {
   white-space: nowrap;
@@ -217,27 +218,21 @@
   font-size: var(--t-lead);
   line-height: 1.5;
   color: var(--ink2);
-  max-width: 54ch;
-  margin-top: 18px;
+  max-width: 46ch;
 }
 .h-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 26px;
-  margin-top: 20px;
-}
-.h-proof {
-  font-size: var(--t-label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin-top: 20px;
+  margin-top: 32px;
 }
 .h-model {
   font-size: var(--t-sm);
   color: var(--ink3);
-  margin-top: 6px;
+  margin-top: 16px;
+  max-width: 46ch;
+  text-wrap: balance;
 }
 
 /* Desktop: keep the primary CTA above the fold at 1280x800. Mobile (<=720px)
@@ -249,22 +244,16 @@
   .h-display {
     --h-size: min(calc(98cqw / var(--h-fit, 5.6)), 136px);
   }
-  .h-hero-copy {
-    padding: 22px 0 28px;
-  }
   .h-hook {
     font-size: var(--t-d3);
-    margin-top: 12px;
-    max-width: none;
   }
-  .h-sub {
-    margin-top: 14px;
-  }
-  .h-proof {
-    margin-top: 16px;
-  }
-  .h-actions {
-    margin-top: 16px;
+}
+/* The promise on the left, the details and the way in on the right. */
+@media (min-width: 901px) {
+  .h-hero-copy {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 72px;
+    padding: 64px 0 88px;
   }
 }
 
@@ -275,7 +264,7 @@
   gap: 6px 0;
   list-style: none;
   margin: 0;
-  padding: 16px 0;
+  padding: 22px 0;
   border-top: 1px solid var(--rule-strong);
   font-size: var(--t-sm);
   color: var(--ink2);
@@ -742,10 +731,6 @@
 }
 .h-card {
   grid-column: span 2;
-}
-/* Five pieces: two large on top, three below. */
-.h-cards--5 .h-card:nth-child(-n + 2) {
-  grid-column: span 3;
 }
 .h-card a {
   display: block;
@@ -1246,9 +1231,6 @@
   .h-hero {
     padding-top: 18px;
   }
-  .h-hero-copy {
-    padding: 22px 0 26px;
-  }
   .h-pkgs {
     grid-template-columns: 1fr;
   }
@@ -1257,8 +1239,7 @@
   }
 }
 @media (max-width: 720px) {
-  .h-card,
-  .h-cards--5 .h-card:nth-child(-n + 2) {
+  .h-card {
     grid-column: 1 / -1;
   }
 }

@@ -3,6 +3,7 @@
 import type { ImageMetadata } from 'astro';
 import type { InquiryFormCopy } from './site';
 import adibPhoto from '../assets/services/Adib Rosli.png';
+import kingsleyPhoto from '../assets/services/kingsley-hause.png';
 import ayceLogo from '../assets/services/ayce-logo.svg';
 import bamouLogo from '../assets/services/bamou-logo.svg';
 import vantageLogo from '../assets/services/vantage-logo.svg';
@@ -226,9 +227,7 @@ export const testimonials = {
       title: 'Founder',
       company: 'Vantagelab',
       href: 'https://vantagelab.app/',
-      // The only photo we have is a wide scenic shot; at 48px the face isn't
-      // recognisable, so use initials until a proper headshot arrives.
-      photo: null,
+      photo: kingsleyPhoto,
       logo: vantageLogo,
     },
   ] as Testimonial[],

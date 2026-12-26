@@ -46,13 +46,11 @@ export const hireId: HireContent = {
   },
 
   hero: {
-    eyebrow: 'Product Designer (UI/UX) Dedicated · Bandung',
     word: 'Designer',
     headline: 'Pengalaman 9+ tahun dengan tarif mid-level. Tanpa margin outsourcing, tanpa beban BPJS dan THR.',
-    sub: 'Saya product designer (UI/UX) dengan 9+ tahun pengalaman yang bisa kamu rekrut langsung per bulan, tanpa outsourcing.',
+    sub: 'Saya product designer (UI/UX) di Bandung yang bisa kamu rekrut langsung per bulan.',
     primaryCta: 'Tanya ketersediaan →',
     secondaryCta: 'Lihat portfolio',
-    proof: '9+ tahun · SaaS, fintech, enterprise',
     modelNote: 'Kontrak dedicated per bulan, bukan lowongan karyawan full-time.', // DRAFT wording of a brief requirement
     keywords: [
       'Product Design',

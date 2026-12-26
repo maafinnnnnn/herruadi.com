@@ -49,11 +49,11 @@ const cards = proof.portfolio.filter((item) => !isProfile(item)).map((item) => {
   </dl>
 
   <h3 class="h-h3">{proof.portfolioTitle}</h3>
-  <ul class:list={['h-cards', { 'h-cards--5': cards.length === 5 }]}>
+  <ul class="h-cards">
     {cards.map((card) => (
       <li class="h-card reveal">
         <a href={card.href} target="_blank" rel="noopener noreferrer" data-cta={card.ctaId}>
-          <ProjectThumb thumb={card.thumb} sizes="(max-width: 720px) 100vw, 580px" />
+          <ProjectThumb thumb={card.thumb} sizes="(max-width: 720px) 100vw, 380px" />
           <span class="h-card-body">
             <span class="h-card-title">{card.title}</span>
             <span class="h-card-arrow" aria-hidden="true"><HireIcon name="external" size={18} /></span>

@@ -16,10 +16,9 @@ const headlineParts = hero.headline.split(/(mid-level)/);
 
 <section class="h-hero" aria-labelledby="hire-h1">
   <div class="h-hero-copy">
-    <p class="h-eyebrow">{hero.eyebrow}</p>
     <h1 id="hire-h1" class="h-hook">{headlineParts.map((part) => (part === 'mid-level' ? <span class="h-nb">{part}</span> : part))}</h1>
+    <div class="h-hero-side">
     <p class="h-sub">{hero.sub}</p>
-    <p class="h-proof mono">{hero.proof}</p>
     <div class="h-actions">
       <a
         class="sig-link h-cta"
@@ -38,6 +37,7 @@ const headlineParts = hero.headline.split(/(mid-level)/);
       </a>
     </div>
     <p class="h-model">{hero.modelNote}</p>
+    </div>
   </div>
 
   <div class="h-stage">
