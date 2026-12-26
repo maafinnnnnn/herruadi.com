@@ -1,7 +1,7 @@
 ---
 import RedlineLayout from '../layouts/RedlineLayout.astro';
 import RedlineCTA from '../components/redline/RedlineCTA.astro';
-import CaseExhibit from '../components/redline/CaseExhibit.astro';
+import CaseCover from '../components/redline/CaseCover.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { personSchema } from '../config/person';
 import { testimonials } from '../config/services';
@@ -173,47 +173,35 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
       <a href="/work/">Full case log →</a>
     </div>
 
-    <article class="case">
-      <div class="case-rev"><b>01</b><span class="status-pill">In pilot</span></div>
-      <div>
-        <p class="case-meta">F&amp;B SaaS · Senior UI/UX Designer · 0-to-1</p>
-        <h3 class="case-title">AYCE</h3>
-        <dl class="fields">
-          <div class="field"><dt>Symptom</dt><dd>A design built to win investors, not to run a kitchen.</dd></div>
-          <div class="field"><dt>Build</dt><dd>Plain labels, clear next steps, now in pilot.</dd></div>
-        </dl>
-        <a class="case-link" href="/work/ayce/">Read the case study →</a>
-      </div>
-      <CaseExhibit id="ayce" />
-    </article>
-
-    <article class="case">
-      <div class="case-rev"><b>02</b><span class="status-pill">Design delivered</span></div>
-      <div>
-        <p class="case-meta">Property Management System · Product Design Lead · Middle East</p>
-        <h3 class="case-title">Hoteely</h3>
-        <dl class="fields">
-          <div class="field"><dt>Symptom</dt><dd>One product had to serve everyone, from the front desk to the owner.</dd></div>
-          <div class="field"><dt>Build</dt><dd>A dashboard that starts with today and what each role does next.</dd></div>
-        </dl>
-        <a class="case-link" href="/work/hoteely/">Read the case study →</a>
-      </div>
-      <CaseExhibit id="hoteely" />
-    </article>
-
-    <article class="case">
-      <div class="case-rev"><b>03</b><span class="status-pill">Shipped</span></div>
-      <div>
-        <p class="case-meta">AI Crypto Dashboard · Solo Designer · UK Client</p>
-        <h3 class="case-title">VantageLab</h3>
-        <dl class="fields">
-          <div class="field"><dt>Symptom</dt><dd>Too much market data for new users to act on.</dd></div>
-          <div class="field"><dt>Build</dt><dd>Clarity, without dumbing the data down.</dd></div>
-        </dl>
-        <a class="case-link" href="/work/vantagelab/">Read the case study →</a>
-      </div>
-      <CaseExhibit id="vantagelab" />
-    </article>
+    <div class="cases">
+      <article class="case-calm">
+        <CaseCover id="ayce" />
+        <div class="case-calm-text">
+          <p class="case-calm-meta">F&amp;B SaaS · In pilot</p>
+          <h3 class="case-title">AYCE</h3>
+          <p class="case-calm-line">A design built to win investors, not to run a kitchen.</p>
+          <a class="case-link" href="/work/ayce/">Read the case study →</a>
+        </div>
+      </article>
+      <article class="case-calm">
+        <CaseCover id="hoteely" />
+        <div class="case-calm-text">
+          <p class="case-calm-meta">Property management system · Design delivered</p>
+          <h3 class="case-title">Hoteely</h3>
+          <p class="case-calm-line">One product had to serve everyone, from the front desk to the owner.</p>
+          <a class="case-link" href="/work/hoteely/">Read the case study →</a>
+        </div>
+      </article>
+      <article class="case-calm">
+        <CaseCover id="vantagelab" />
+        <div class="case-calm-text">
+          <p class="case-calm-meta">AI crypto dashboard · Shipped</p>
+          <h3 class="case-title">VantageLab</h3>
+          <p class="case-calm-line">Too much market data for new users to act on.</p>
+          <a class="case-link" href="/work/vantagelab/">Read the case study →</a>
+        </div>
+      </article>
+    </div>
   </section>
 
   <!-- ============ START HERE ============ -->

@@ -669,6 +669,51 @@ nav.tb-nav a.cta:hover {
   inset: 0;
 }
 
+/* ---- Calm case row: one framed picture, one sentence, and air. No rules
+   between rows; the space does the separating. ---- */
+.cases {
+  display: grid;
+  gap: 96px;
+  padding: 24px 0 112px;
+}
+.case-calm {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 56px;
+  align-items: center;
+}
+.case-calm-meta {
+  font-size: var(--t-sm);
+  color: var(--ink2);
+  margin-bottom: 12px;
+}
+.case-calm-line {
+  max-width: 30ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink2);
+  margin-bottom: 14px;
+}
+.case-calm .case-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.case-calm:hover .case-title {
+  color: var(--acc-ink);
+}
+@media (max-width: 900px) {
+  .cases {
+    gap: 64px;
+    padding: 8px 0 72px;
+  }
+  .case-calm {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
 /* ---- Case exhibit: a piece of the real UI, close to actual size, with
    the accent frame on the one decision the caption names. Runs flush to
    the row's top and outer edge, so it reads as a cutting, not a card. ---- */
