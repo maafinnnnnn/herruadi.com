@@ -266,6 +266,8 @@ export const jasaId: HireContent = {
         descriptor: 'Lihat desain lainnya di Dribbble',
         href: 'https://dribbble.com/herruadi',
         ctaId: 'portfolio-dribbble',
+        thumb: thumbs.dribbble.image,
+        thumbAlt: thumbs.dribbble.alt,
       },
     ],
     experienceTitle: 'Latar belakang',

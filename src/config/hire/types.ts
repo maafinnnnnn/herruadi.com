@@ -50,7 +50,7 @@ export interface HirePortfolioExternal {
   descriptor: string;
   href: string;
   ctaId: string;
-  /** Not needed for the Dribbble profile, which is shown as a link. */
+  /** Leave out to show the item as a text link under the grid. */
   thumb?: ImageMetadata;
   thumbAlt?: string;
   /** Small label shown above the title, e.g. "Produk sendiri". */

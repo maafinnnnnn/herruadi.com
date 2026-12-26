@@ -14,8 +14,8 @@ const { proof, ui } = content;
 // Titles and thumbnails come from the case studies themselves, so the
 // cards stay in sync when a case study is edited in the CMS.
 const works = await getCollection('work');
-// The Dribbble profile is a link, not a piece of work, so it sits under the grid.
-const isProfile = (item: (typeof proof.portfolio)[number]) => item.ctaId === 'portfolio-dribbble';
+// Without a thumbnail, the Dribbble profile is a text link under the grid.
+const isProfile = (item: (typeof proof.portfolio)[number]) => item.kind === 'external' && !item.thumb;
 const more = proof.portfolio.find(isProfile);
 const cards = proof.portfolio.filter((item) => !isProfile(item)).map((item) => {
   if (item.kind === 'external') {

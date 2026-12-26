@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import ayce from '../assets/thumbs/ayce.webp';
 import ayceOnboarding from '../assets/thumbs/ayce-onboarding.webp';
 import backroom from '../assets/thumbs/backroom.webp';
+import dribbble from '../assets/thumbs/dribbble.webp';
 import gunaka from '../assets/thumbs/gunaka.webp';
 import hebe from '../assets/thumbs/hebe.webp';
 import hoteely from '../assets/thumbs/hoteely.webp';
@@ -29,6 +30,7 @@ export const thumbs = {
   twincity: { image: twincity, alt: 'TwinCity My Points screen: every way to earn or spend points, with the total underneath' },
   hebe: { image: hebe, alt: 'Hebe product page for tomatoes: price per kilo, quantity, Add to Cart and Request Quote' },
   omnichat: { image: omnichat, alt: 'OmniChat inbox: a bar above the message box says who the conversation is assigned to' },
+  dribbble: { image: dribbble, alt: 'Desain Herru Adi di Dribbble dengan tulisan "Your data is complex. Your UI doesn\'t have to be."' },
   gunaka: { image: gunaka, alt: 'Tampilan aplikasi Gunaka untuk administrasi sekolah' },
   backroom: { image: backroom, alt: 'Dashboard admin toko Backroom' },
   undangan: { image: undangan, alt: 'Tampilan undangan pernikahan online di layar HP' },

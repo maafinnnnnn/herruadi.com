@@ -197,6 +197,11 @@ def backroom():
     logo = '<svg width=20 height=20 viewBox="0 0 32 32" fill=none><path d="M3 12A13.500 13.500 0 0 1 29 12M3 20A13.500 13.500 0 0 0 29 20" stroke=#067a57 stroke-width=5 /><path d="M7 16 16 10 25 16 16 22Z" fill=#067a57 /></svg>'
     return '', window('Backroom', 'backroom/dashboard', fav('transparent', logo), '<img src="src/backroom.png" style="width:1178px;display:block">')
 
+@thumb('dribbble')
+def dribbble():
+    css = '.app{height:690px;background:#5f57f5;color:#fff;padding:92px 88px;font:600 124px/1.02 Barlow;letter-spacing:-.02em}'
+    return css, window('Herru Adi', 'dribbble.com/herruadi', fav('#5f57f5', 'H'), "<div class=app>Your data is complex.<br><i>Your UI</i> doesn't<br>have to be.</div>")
+
 @thumb('twincity')
 def twincity():
     row = lambda a, b, c: f'<div class=r><div>{a}<small>{b}</small></div><span>{c}</span></div>'

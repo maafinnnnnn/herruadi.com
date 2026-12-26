@@ -5,6 +5,8 @@
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2);font-weight:100 1000}
 @font-face{font-family:"DM Mono";src:url(fonts/dm-mono.woff2)}
 @font-face{font-family:Geist;src:url(fonts/geist.woff2);font-weight:100 900}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:Barlow;src:url(fonts/barlow-latin-600-italic.woff2);font-weight:600;font-style:italic}
 @font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900}
 @font-face{font-family:"Space Grotesk";src:url(fonts/space-grotesk.woff2);font-weight:300 700}
 *{box-sizing:border-box;margin:0;padding:0}
