@@ -43,6 +43,50 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
       color: var(--acc-ink);
       margin-top: 18px;
     }
+    .hero-col {
+      flex: 0 1 300px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .hero-col .hero-side {
+      flex: none;
+    }
+    .hero-lead {
+      margin-bottom: 20px;
+      font-size: var(--t-title);
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .hero-cta {
+      width: 100%;
+      padding: 0 12px;
+      font-size: var(--t-body);
+      white-space: nowrap;
+    }
+    @media (max-width: 900px) {
+      .hero-col {
+        flex: none;
+        width: 100%;
+        flex-direction: column-reverse;
+        gap: 48px;
+      }
+      .hero-cta {
+        max-width: 340px;
+      }
+    }
+    .home-id-note {
+      padding: 24px 0;
+      font-size: var(--t-sm);
+      color: var(--ink2);
+    }
+    .home-id-note a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
     .yrs-num {
       font-family: var(--sans);
       font-stretch: 62%;
@@ -172,6 +216,8 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
         </h1>
       </div>
 
+      <!-- Offer sits under the notes on desktop (first screen), right after the headline on mobile. -->
+      <div class="hero-col">
       <aside class="hero-side">
         <div class="block">
           <p class="tb-label">Standing Question</p>
@@ -186,6 +232,11 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
           <span class="yrs-label">YRS PRACTICE</span>
         </div>
       </aside>
+      <div class="hero-offer">
+        <p class="hero-lead">I help teams work out what to build, and why, before they pay to build it.</p>
+        <a class="sig-link hero-cta" href="/services/#audit" data-home-cta="hero_audit">Get a Product Audit, from $450</a>
+      </div>
+      </div>
     </div>
   </section>
 
@@ -281,7 +332,22 @@ const quote = testimonials.items.find((t) => t.company === 'Vantagelab')!;
   </section>
 
   <RedlineCTA servicesLinkPage="home" />
+
+  <!-- Indonesian teams go to /hire. No price here, on purpose. -->
+  <p class="home-id-note" lang="id">
+    Tim kamu di Indonesia? <a href="/hire/" data-home-cta="hire_link">Mulai di sini</a>
+  </p>
 </RedlineLayout>
+
+<script>
+  import { track } from '../lib/client/web3forms';
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-home-cta]').forEach((link) => {
+    link.addEventListener('click', () => {
+      track('cta_click', { offer: link.dataset.homeCta, page: 'home' });
+    });
+  });
+</script>
 
 <script is:inline>
   (function () {

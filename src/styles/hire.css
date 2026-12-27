@@ -211,9 +211,6 @@
   max-width: 24ch;
   text-wrap: balance;
 }
-.h-nb {
-  white-space: nowrap;
-}
 .h-sub {
   font-size: var(--t-lead);
   line-height: 1.5;

@@ -47,8 +47,8 @@ export const hireId: HireContent = {
 
   hero: {
     word: 'Designer',
-    headline: 'Pengalaman 9+ tahun dengan tarif mid-level. Tanpa margin outsourcing, tanpa beban BPJS dan THR.',
-    sub: 'Saya product designer (UI/UX) di Bandung yang bisa kamu rekrut langsung per bulan.',
+    headline: 'Product designer 9+ tahun, masuk langsung ke tim kamu. Tanpa margin outsourcing, tanpa beban BPJS dan THR.',
+    sub: 'Saya Herru, desainer UI/UX di Bandung yang bisa kamu rekrut langsung per bulan.',
     primaryCta: 'Tanya ketersediaan →',
     secondaryCta: 'Lihat portfolio',
     modelNote: 'Kontrak dedicated per bulan, bukan lowongan karyawan full-time.', // DRAFT wording of a brief requirement
